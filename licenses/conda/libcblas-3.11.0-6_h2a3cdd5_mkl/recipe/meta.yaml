@@ -1,0 +1,70 @@
+# This file created by conda-build 26.1.0
+# ------------------------------------------------
+
+package:
+  name: libcblas
+  version: 3.11.0
+source:
+  - url: https://github.com/Reference-LAPACK/lapack/archive/v3.11.0.tar.gz
+    sha256: 4b9ba79bfd4921ca820e83979db76ab3363155709444a787979e81c22285ffa9
+    patches:
+      - patches/0001-Test-BLAS-and-LAPACKE-in-addition-to-LAPACK.patch
+      - patches/0002-read-pipe-as-binary.patch
+      - patches/0003-add-DLL-import-export-machinery-for-RowMajorStrg.patch
+      - patches/0004-fixed-bug-in-array-bounds-in-complex-syl01-test.patch
+      - patches/0005-Use-dynamic-allocation-in-SYL01-tests.patch
+  - url: https://github.com/isuruf/vecLibFort/archive/99af8640e98c829b41c3235e3706760cd5696fe4.tar.gz
+    sha256: 80de7c6e83d1d84d016b4cb299f2c15f5a82b9d36865dd5c16bf221fe9a303ad
+    folder: vecLibFort
+build:
+  string: 6_h2a3cdd5_mkl
+  run_exports:
+    - libcblas >=3.11.0,<4.0a0
+  track_features: null
+  number: 6
+requirements:
+  host:
+    - libblas 3.11.0 6*_mkl
+    - libhwloc 2.12.2 default_h4379cf1_1000
+    - libiconv 1.18 hc1393d2_2
+    - liblzma 5.8.2 hfd05255_0
+    - libwinpthread 12.0.0.r4.gg4f2fc60ca h57928b3_10
+    - libxml2 2.15.2 h5d26750_0
+    - libxml2-16 2.15.2 h692994f_0
+    - libzlib 1.3.2 hfd05255_2
+    - llvm-openmp 22.1.1 h4fa8253_0
+    - mkl 2025.3.1 hac47afa_11
+    - tbb 2022.3.0 h3155e25_2
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.3 h41ae7f8_34
+    - vc14_runtime 14.44.35208 h818238b_34
+    - vcomp14 14.44.35208 h818238b_34
+  run:
+    - libblas 3.11.0 6_hf2e6a31_mkl
+  run_constrained:
+    - blas 2.306   mkl
+    - liblapack  3.11.0   6*_mkl
+    - liblapacke 3.11.0   6*_mkl
+test:
+  commands:
+    - if not exist %LIBRARY_BIN%/libcblas.dll exit 1
+about:
+  home: https://github.com/conda-forge/blas-feedstock
+  license: BSD-3-Clause
+  license_file:
+    - LICENSE.txt
+  summary: Metapackage to select the BLAS variant. Use conda's pinning mechanism in
+    your environment to control which variant you want.
+extra:
+  recipe-maintainers:
+    - h-vetinari
+    - isuruf
+    - jakirkham
+    - ocefpaf
+    - pelson
+  feedstock-name: blas
+  final: true
+  copy_test_source_files: true
+  flow_run_id: azure_20260326.2.1
+  remote_url: https://github.com/conda-forge/blas-feedstock
+  sha: ab5471117bf3cfef3059c24dc8c9cfcf4d606c45

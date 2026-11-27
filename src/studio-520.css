@@ -1,0 +1,596 @@
+html:root {
+  --accent: #087882;
+  --accent-soft: #e0f4f5;
+  /* Text on --accent-soft (pressed buttons, active tabs) and the orbital views' colours (src/studio-500.css):
+     bonding, antibonding, lone pairs, the second orbital of a comparison. Before 5.6.3 these were fixed light-theme
+     colours, nearly invisible in the dark theme. */
+  --accent-ink: #0b5f62;
+  --bonding: #1f8a46;
+  --antibonding: #c0392b;
+  --lone-pair: #6b4fae;
+  --compare-positive: #2e9d5b;
+  --compare-negative: #a2449b;
+  --phase-positive: #246eb5;
+  --phase-negative: #b35b14;
+  --studio-accent: #087882;
+  --studio-tint: #d8eef0;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: #262626;
+  --surface-soft: #1d1d1d;
+  --border: #484848;
+  --ink: #f2f2f2;
+  --muted: #bdbdbd;
+  --accent: #80d4da;
+  --accent-soft: #294346;
+  --on-accent: #11292b;
+  --studio-accent: #80d4da;
+  --studio-tint: #284346;
+  --panel: var(--surface);
+  --accent-ink: #a6e6ea;
+  --bonding: #74d394;
+  --antibonding: #ff9387;
+  --lone-pair: #c6adff;
+  --compare-positive: #74d394;
+  --compare-negative: #e690de;
+  --phase-positive: #7fb6ec;
+  --phase-negative: #f0a463;
+  background: var(--surface-soft);
+}
+.octet-surface,
+.studio-octet-overlay {
+  --brand: var(--studio-accent);
+  --brand-bright: var(--studio-accent);
+  --brand-mist: var(--studio-tint);
+  --link: var(--studio-accent);
+}
+.octet-surface .canvas:not([data-select]) {
+  --select: var(--studio-accent);
+  --select-tint: color-mix(in srgb, var(--studio-accent) 23%, transparent);
+}
+html[data-theme='dark'] :is(.octet-surface, .studio-octet-overlay, .octet-surface .canvas.paper-dark) {
+  --surface: #262626;
+  --surface-raised: #2b2b2b;
+  --ink: #f2f2f2;
+  --ink-muted: #c2c2c2;
+  --ink-faint: #a1a1a1;
+  --on-brand: #11292b;
+  --tooltip: #353535;
+  --swatch-edge: #969696;
+  --selection: #80d4da30;
+  --shadow-focus: 0 0 0 2px var(--studio-accent);
+  --hairline: #484848;
+  --outline: #747474;
+  --ink-soft: #c8c8c8;
+  --surface-sunken: #202020;
+  --canvas: #222222;
+}
+.octet-surface .paper-dark {
+  --canvas: #222222;
+}
+:is(.octet-surface, .studio-octet-overlay) .paper-choice.dark span {
+  background: #222222;
+}
+:is(.octet-surface, .studio-octet-overlay) .paper-choice.system span {
+  background: linear-gradient(135deg, #fff 50%, #222222 50%);
+}
+/* The SVG editor pans internally. Menu focus must not scroll the drawing viewport. */
+.studio-layout .editor-surface,
+.octet-surface > .editor {
+  overflow: clip;
+}
+.studio-layout .editor-surface:has(.modal-backdrop:not(.leaving)) {
+  z-index: 5100;
+}
+.octet-surface .palette .indicator {
+  display: none;
+}
+.octet-surface .palette .tool {
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.octet-surface .strip .menu-body {
+  max-height: calc(var(--studio-menu-limit, 100vh - 16px) - 2 * var(--space-1) - 2px);
+}
+.octet-surface .strip .menu-group {
+  flex-shrink: 0;
+}
+.studio-octet-overlay .segmented button,
+.octet-surface .segmented button {
+  min-height: 0;
+  height: 100%;
+  line-height: 1;
+}
+/* Atom controls stack their labels above the input. Longer query labels can wrap. */
+:is(.octet-surface, .studio-octet-overlay) .studio-atom-dialog {
+  width: min(540px, calc(100vw - 36px));
+  max-width: none;
+  max-height: calc(100vh - 28px);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 18px 20px;
+}
+.studio-atom-dialog h2 {
+  font-size: 17px;
+}
+.studio-atom-dialog .dialog-body {
+  display: block;
+  min-height: 0;
+  font-size: 13px;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  padding: 0 4px 4px;
+}
+.studio-atom-main,
+.studio-atom-query-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+.studio-atom-dialog :is(.studio-atom-main, .studio-atom-query-grid) > .dialog-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  margin: 0;
+  min-width: 0;
+}
+.studio-atom-dialog .dialog-row > :first-child {
+  width: auto;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.studio-atom-dialog :is(.unit-field, .unit-field.text) {
+  width: 100%;
+  max-width: none;
+}
+.studio-atom-dialog .unit-field input {
+  min-width: 0;
+  width: 100%;
+}
+.studio-atom-dialog .segmented {
+  height: auto;
+  min-height: 32px;
+  width: 100%;
+}
+.studio-atom-dialog .segmented button {
+  height: auto;
+  min-height: 26px;
+  flex: 1;
+  white-space: normal;
+}
+.studio-atom-display {
+  margin: 12px 0;
+  padding: 4px 0;
+  border-block: 1px solid var(--hairline);
+}
+.studio-atom-display .studio-use-style {
+  font-size: 12px;
+  min-height: 27px;
+  margin-left: 10px;
+  padding: 2px 6px;
+}
+.studio-atom-query summary {
+  color: var(--link);
+  cursor: pointer;
+  padding: 6px 0;
+}
+.studio-atom-query[open] summary {
+  margin-bottom: 8px;
+}
+/* Entries of every tool menu wrap to a second line instead of ending in "…" (German names are longer). */
+.octet-surface .strip .variant-name {
+  white-space: normal;
+  line-height: 1.15;
+}
+.octet-surface .palette :is(.tool, [data-pin])[aria-pressed='true'] {
+  color: var(--studio-accent);
+  background: var(--studio-tint);
+  box-shadow: inset 0 0 0 1px var(--studio-accent);
+}
+.octet-surface .canvas .pages .grid {
+  stroke: #d0d9da;
+  stroke-opacity: 0.65;
+}
+.octet-surface .canvas .pages .grid.major {
+  stroke: #aebcbe;
+  stroke-opacity: 0.82;
+}
+html[data-theme='dark'] .octet-surface .canvas.paper-dark .pages .grid {
+  stroke: #545454;
+}
+html[data-theme='dark'] .octet-surface .canvas.paper-dark .pages .grid.major {
+  stroke: #737373;
+}
+button.studio-switch,
+.tool-menu-content button.studio-switch {
+  min-height: 30px;
+  min-width: 42px;
+  padding: 3px;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+}
+button.studio-switch.labelled,
+.tool-menu-content button.studio-switch.labelled {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px;
+  align-items: center;
+  justify-content: stretch;
+  gap: 12px;
+  min-height: 36px;
+  padding: 7px 10px;
+  text-align: left;
+  width: 100%;
+}
+.studio-switch-label {
+  justify-self: start;
+  min-width: 0;
+  line-height: 1.35;
+}
+button.studio-switch:hover {
+  background: var(--accent-soft);
+}
+button.studio-switch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.studio-switch-track {
+  display: block;
+  position: relative;
+  width: 36px;
+  height: 20px;
+  flex: none;
+  border-radius: 10px;
+  background: #68747b;
+  color: #fff;
+  pointer-events: none;
+}
+.studio-switch-thumb {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 120ms ease;
+}
+[aria-checked='true'] > .studio-switch-track {
+  background: #087882;
+}
+[aria-checked='true'] > .studio-switch-track > .studio-switch-thumb {
+  transform: translateX(16px);
+}
+html[data-theme='dark'] .studio-switch-track {
+  background: #626262;
+}
+html[data-theme='dark'] [aria-checked='true'] > .studio-switch-track {
+  background: #80d4da;
+  color: #183035;
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-switch-thumb {
+    transition: none;
+  }
+}
+.octet-surface .canvas[data-studio-place],
+.octet-surface .canvas[data-studio-angle] {
+  cursor: crosshair !important;
+}
+.octet-surface .studio-stamp-ghost {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.octet-surface text.studio-stamp-ghost {
+  fill: currentColor;
+  font-size: 22px;
+}
+.studio-tool-guide {
+  position: absolute;
+  z-index: 3;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 100px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px #0002;
+  font-size: 13px;
+}
+.studio-tool-guide input {
+  width: 68px;
+}
+.octet-surface .studio-text-palette {
+  display: grid;
+  gap: 9px;
+  width: 248px;
+  max-height: min(330px, 65vh);
+  overflow: auto;
+  padding: 12px;
+  color: var(--ink);
+}
+.studio-text-palette label {
+  display: grid;
+  gap: 5px;
+}
+.studio-text-palette input {
+  width: 84px;
+}
+.studio-text-symbols {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+.studio-text-symbols button {
+  min-height: 25px;
+  min-width: 0;
+  padding: 1px;
+  border-radius: 4px;
+}
+.studio-text-symbols button:hover {
+  background: var(--studio-tint);
+  color: var(--studio-accent);
+}
+.studio-reaction-sign {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  font-size: 19px;
+  line-height: 1;
+}
+.studio-bond-query {
+  margin-top: 10px;
+}
+:is(.octet-surface, .studio-octet-overlay) .studio-bond-dialog {
+  width: min(460px, calc(100vw - 36px));
+  max-width: none;
+}
+.studio-bond-dialog .dialog-body .dialog-row {
+  display: grid;
+  grid-template-columns: minmax(126px, 0.85fr) minmax(0, 1fr);
+  gap: 12px;
+  margin: 6px 0;
+}
+.studio-bond-dialog .dialog-row > :first-child {
+  width: auto;
+}
+.studio-bond-dialog .dialog-row > .select-field {
+  max-width: 100%;
+  justify-content: space-between;
+}
+.studio-atom-label:has(rect) {
+  cursor: grab;
+}
+.studio-atom-label:active {
+  cursor: grabbing;
+}
+.studio-atom-label rect {
+  fill: transparent;
+}
+.studio-atom-label:hover rect,
+.studio-atom-label[data-selected] rect {
+  fill: #d8f0f2;
+  fill-opacity: 0.62;
+  stroke: #07818d;
+  stroke-width: 1;
+}
+.studio-symbol-hit {
+  fill: transparent;
+  cursor: grab;
+}
+.studio-symbol-hit:hover,
+.studio-symbol-hit[data-selected] {
+  stroke: #07818d;
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+.studio-symbol-hit:active {
+  cursor: grabbing;
+}
+.canvas[data-tool='symbol'] .studio-symbol-hit {
+  cursor: inherit;
+}
+.export-drawing-surface {
+  position: fixed !important;
+  left: -10000px;
+  top: 0;
+  width: 1000px;
+  height: 700px;
+  pointer-events: none;
+}
+.studio-orbital-phase {
+  min-width: 0;
+  margin: 5px 0;
+  padding: 5px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+}
+.studio-orbital-phase legend {
+  font-weight: 600;
+  padding-inline: 4px;
+}
+.studio-orbital-phase input[type='color'] {
+  width: 44px;
+  height: 30px;
+  padding: 2px;
+  cursor: pointer;
+}
+.studio-angle-ray {
+  stroke: #168995;
+  stroke-width: 6px;
+  stroke-linecap: round;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.studio-angle-ray.ray-1 {
+  stroke: #087180;
+  stroke-dasharray: 5 3;
+}
+.studio-locked-angle {
+  color: #087180;
+  pointer-events: none;
+}
+.studio-locked-angle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+}
+.studio-locked-angle text {
+  fill: currentColor;
+  stroke: white;
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  paint-order: stroke fill;
+}
+.structure-preview > .thumb {
+  color: #18232d;
+}
+.studio-polarity-note {
+  paint-order: stroke fill;
+  stroke: var(--canvas, #fff);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+}
+.rp-schema-roles {
+  display: grid;
+  gap: 8px;
+}
+.rp-schema-participant {
+  display: grid;
+  grid-template-columns: clamp(56px, 32%, 72px) minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+.rp-schema-picture {
+  display: grid;
+  place-items: center;
+  height: 54px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: #fff;
+  color: #18232d;
+}
+.rp-schema-picture .thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.rp-schema-role-control {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.rp-schema-role-control > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rp-schema-role-control > select {
+  width: 100%;
+  min-width: 0;
+}
+.quantity-table td:first-child select {
+  display: block;
+  margin-top: 4px;
+  min-width: 130px;
+}
+.studio-arrow-target {
+  fill: #fff;
+  fill-opacity: 0.8;
+  stroke: #087180;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+.octet-surface.embedded-properties .properties {
+  position: relative;
+  inset: auto;
+  max-height: none;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  animation: none;
+}
+.octet-surface.embedded-properties .properties header:empty {
+  display: none;
+}
+.octet-surface.embedded-properties .prop-body {
+  overflow: visible;
+}
+.studio-octet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5400;
+  pointer-events: none;
+  background: transparent !important;
+}
+.studio-octet-overlay > :not(svg) {
+  pointer-events: auto;
+}
+.studio-octet-overlay .context-list .variant {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  justify-content: stretch;
+  text-align: left;
+  min-height: 32px;
+  height: auto;
+  padding-block: 5px;
+}
+.studio-octet-overlay .context-list .variant > * {
+  grid-row: 1;
+}
+.studio-octet-overlay .context-list .variant-name {
+  grid-column: 2;
+  text-align: left;
+  white-space: normal;
+}
+.studio-octet-overlay .context-list .submenu-caret {
+  grid-column: 3;
+}
+.studio-octet-overlay .context-list .menu-body {
+  max-height: calc(100vh - 28px);
+  overflow-y: auto;
+}
+.octet-surface.embedded-properties .prop-check {
+  min-height: 18px;
+  height: 18px;
+  width: 18px;
+  padding: 0;
+}
+
+html[data-theme='dark'] :is(.task-popover, .command-dialog, .analysis-drawing, .font-options) {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+}
+html[data-theme='dark'] .command-dialog::backdrop {
+  background: #0007;
+}
+html[data-theme='dark'] .tool-tip {
+  background: #363636;
+}
+
+.studio-settings .setting-label {
+  white-space: normal;
+  min-width: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,95 @@
+# This file created by conda-build 26.9.1
+# meta.yaml template originally from:
+# /home/conda/recipe_root, last modified Fri Oct 16 18:00:08 2026
+# ------------------------------------------------
+
+package:
+  name: qcengine
+  version: 0.52.0
+source:
+  url: https://files.pythonhosted.org/packages/source/q/qcengine/qcengine-0.52.0.tar.gz
+  sha256: 2bdcc93d33a43a8b799f47d8152ec3b4ae02343e97da1ecb656d741c8ce930e8
+build:
+  noarch: python
+  number: '0'
+  script: /home/conda/feedstock_root/build_artifacts/qcengine_1792173674877/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pl/bin/python
+    -m pip install . --no-deps -vvv
+  string: pyhd8ed1ab_0
+requirements:
+  host:
+    - _openmp_mutex 4.5 20_gnu
+    - bzip2 1.0.8 hda65f42_10
+    - ca-certificates 2026.7.22 hbd8a1cb_0
+    - ld_impl_linux-64 2.46.1 default_hbd61a6d_103
+    - libexpat 2.8.5 hd2095e1_0
+    - libffi 3.7.0 h81df57d_1
+    - libgcc 16.2.0 ha9f2e26_7
+    - libgomp 16.2.0 he0feb66_7
+    - liblzma 5.8.3 hb03c661_1
+    - libnsl 2.0.1 hb9d3cd8_1
+    - libpython 3.11.17 ha57cdbe_2_cpython
+    - libsqlite 3.54.0 h0737f62_101
+    - libuuid 2.42.4 hcfc3c73_0
+    - libxcrypt 4.4.38 h280c20c_0
+    - libzlib 1.3.2 h25fd6f3_3
+    - ncurses 6.6 hdb14827_1
+    - openssl 3.6.5 h781a0a9_0
+    - packaging 26.3 pyhc364b38_0
+    - pip 26.2.1 pyh8b19718_0
+    - python 3.11.17 h5f976f7_2_cpython
+    - readline 8.3 hd6e31c0_1
+    - setuptools 84.0.0 pyh332efcf_0
+    - setuptools-scm 10.3.4 pyh5ded981_0
+    - tk 8.6.13 noxft_h1df4ec4_4
+    - tomli 2.5.0 pyh5ded981_0
+    - typing_extensions 4.16.0 pyhcf101f3_0
+    - tzdata 2026c h151e31d_0
+    - vcs_versioning 2.6.0 pyh5ded981_0
+    - wheel 0.48.0 pyhd8ed1ab_0
+    - zstd 1.5.7 hb78ec9c_7
+  run:
+    - packaging
+    - psutil
+    - py-cpuinfo
+    - pydantic >=2.11,<3
+    - pydantic-settings
+    - python >=3.11
+    - pyyaml
+    - qcelemental >=0.51.3,<0.70.0
+test:
+  imports:
+    - qcengine
+  requires:
+    - msgpack-python
+    - pip
+    - psi4
+    - pytest
+    - python 3.11.*
+    - qcmanybody >=0.7.1
+  commands:
+    - test -f $SP_DIR/qcengine/__init__.py
+    - pip check
+    - python -c "import qcengine as qc;assert qc.__version__ == '0.52.0', f'{qc.__version__=}
+      differs from recipe=\'0.52.0\''"
+    - python -c "import importlib.metadata as md;assert md.version('qcengine') ==
+      '0.52.0', f'''{md.version('qcengine')=} differs from recipe=\'0.52.0\''''"
+    - pytest --pyargs qcengine
+about:
+  home: http://github.com/MolSSI/QCEngine
+  doc_url: https://molssi.github.io/QCEngine/
+  dev_url: http://github.com/MolSSI/QCEngine
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A wrapper for Quantum Chemistry engines that adheres to the MolSSI (molssi.org)
+    QCSchema.
+extra:
+  recipe-maintainers:
+    - bennybp
+    - dgasmith
+    - lnaden
+    - loriab
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_38943956370
+  remote_url: https://github.com/conda-forge/qcengine-feedstock
+  sha: 1d2f4d9a8bdd0c2a7155eb570439df76cce658b9

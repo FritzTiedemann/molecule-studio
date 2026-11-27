@@ -1,0 +1,86 @@
+# This file created by conda-build 26.3.0
+# meta.yaml template originally from:
+# /home/conda/recipe_root, last modified Sat Apr 18 19:46:23 2026
+# ------------------------------------------------
+
+package:
+  name: optking
+  version: 0.5.0
+source:
+  url: https://github.com/psi-rking/optking/archive/0.5.0.tar.gz
+  sha256: 92cd81b5824d5570c054dc007a1f6e346f26546735e64fc5e814316ba31e62e9
+build:
+  noarch: python
+  script: /home/conda/feedstock_root/build_artifacts/optking_1776541637932/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_pla/bin/python
+    -m pip install . -vv
+  number: '0'
+  string: pyhd8ed1ab_0
+requirements:
+  host:
+    - _openmp_mutex 4.5 20_gnu
+    - bzip2 1.0.8 hda65f42_9
+    - ca-certificates 2026.2.25 hbd8a1cb_0
+    - icu 78.3 h33c6efd_0
+    - ld_impl_linux-64 2.45.1 default_hbd61a6d_102
+    - libexpat 2.7.5 hecca717_0
+    - libffi 3.5.2 h3435931_0
+    - libgcc 15.2.0 he0feb66_18
+    - libgcc-ng 15.2.0 h69a702a_18
+    - libgomp 15.2.0 he0feb66_18
+    - liblzma 5.8.3 hb03c661_0
+    - libnsl 2.0.1 hb9d3cd8_1
+    - libsqlite 3.53.0 hf4e2dac_0
+    - libstdcxx 15.2.0 h934c35e_18
+    - libuuid 2.42 h5347b49_0
+    - libxcrypt 4.4.36 hd590300_1
+    - libzlib 1.3.2 h25fd6f3_2
+    - ncurses 6.5 h2d0b736_3
+    - openssl 3.6.2 h35e630c_0
+    - packaging 26.1 pyhc364b38_0
+    - pip 26.0.1 pyh8b19718_0
+    - python 3.10.20 h3c07f61_0_cpython
+    - readline 8.3 h853b02a_0
+    - setuptools 82.0.1 pyh332efcf_0
+    - tk 8.6.13 noxft_h366c992_103
+    - tzdata 2025c hc9c84f9_1
+    - wheel 0.46.3 pyhd8ed1ab_0
+    - zstd 1.5.7 hb78ec9c_6
+  run:
+    - msgpack-python >=1.0
+    - numpy >=1.21
+    - pydantic >=1.10.17,<3
+    - python >=3.10
+    - qcelemental >=0.30.0,<0.70.0
+    - qcengine >=0.34.0
+test:
+  imports:
+    - optking
+  commands:
+    - test -f $SP_DIR/optking/__init__.py
+    - pip check
+    - python -c "import optking as qc;assert qc.__version__ == '0.5.0', f'{qc.__version__=}
+      differs from recipe=\'0.5.0\''"
+    - sed -i 's;from \.utils;#;g' optking/tests/test_opthelper.py
+    - pytest -k test_lj_external_gradient
+  source_files:
+    - optking/tests/test_opthelper.py
+  requires:
+    - pip
+    - pytest
+    - python 3.10.*
+about:
+  home: https://github.com/psi-rking/optking
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: A molecular optimizer for Quantum Chemistry calculations.
+  dev_url: https://github.com/psi-rking/optking.git
+  doc_url: https://optking.readthedocs.io/en/latest/
+  doc_source_url: https://github.com/psi-rking/optking/blob/master/docs/source/index.rst
+extra:
+  recipe-maintainers:
+    - AlexHeide
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_24612486276
+  remote_url: https://github.com/conda-forge/optking-feedstock
+  sha: 54b408b44d0a249577705ff63853eff4d7b6d851

@@ -1,0 +1,32 @@
+{
+  "jsonschema": {
+    "version": "4.26.0",
+    "license": "MIT",
+    "homepage": "Homepage, https://github.com/python-jsonschema/jsonschema"
+  },
+  "jsonschema-specifications": {
+    "version": "2025.9.1",
+    "license": "MIT",
+    "homepage": "Documentation, https://jsonschema-specifications.readthedocs.io/"
+  },
+  "referencing": {
+    "version": "0.37.0",
+    "license": "MIT",
+    "homepage": "Documentation, https://referencing.readthedocs.io/"
+  },
+  "rpds-py": {
+    "version": "2026.9.1",
+    "license": "MIT",
+    "homepage": "Documentation, https://rpds.readthedocs.io/"
+  },
+  "attrs": {
+    "version": "26.1.0",
+    "license": "MIT",
+    "homepage": "Documentation, https://www.attrs.org/"
+  },
+  "typing-extensions": {
+    "version": "4.16.0",
+    "license": "PSF-2.0",
+    "homepage": "Bug Tracker, https://github.com/python/typing_extensions/issues"
+  }
+}

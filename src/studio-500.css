@@ -1,0 +1,674 @@
+/* One desktop window: project navigation, chemistry actions and the Octet drawing. */
+.app .app-header {
+  height: 58px;
+  flex: none;
+  padding: 8px 16px;
+  gap: 18px;
+}
+.app .brand {
+  white-space: nowrap;
+}
+.app .brand small {
+  color: var(--muted);
+}
+.app .desktop-body.studio-layout {
+  display: grid;
+  grid-template-columns: clamp(172px, 18vw, 235px) minmax(0, 1fr);
+}
+.app .desktop-body.projects-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+.studio-layout .workspace {
+  min-width: 0;
+  min-height: 0;
+}
+.studio-layout .document-heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 47px;
+  gap: 10px;
+}
+.studio-layout .document-heading .active-title {
+  flex: 1;
+  min-width: 0;
+}
+.studio-layout .document-heading .heading-end {
+  margin-left: auto;
+}
+.chemistry-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  min-height: 40px;
+  flex-wrap: wrap;
+}
+.chemistry-bar > button,
+.chemistry-bar .tool-menu-trigger {
+  min-height: 30px;
+  padding: 3px 8px;
+}
+/* Menus in the chemistry bar look like its buttons (5.6: they were plain text with a low chevron). */
+.chemistry-bar .tool-menu-trigger {
+  font-size: inherit;
+  height: auto;
+  gap: 4px;
+  border-color: var(--border);
+  background: var(--surface);
+}
+.chemistry-bar .tool-menu-trigger[aria-expanded='true'] {
+  border-color: var(--accent, #0f7c80);
+}
+.drawing-notice {
+  padding: 6px 12px;
+  background: #fff8e5;
+  color: #63450b;
+  font-size: 12px;
+}
+.octet-surface {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  isolation: isolate;
+  background: #f8fafc;
+}
+/* Start hint on an empty drawing (src/OctetSurface.tsx); never in the way of drawing. */
+.canvas-empty-hint {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  z-index: 1;
+  max-width: 420px;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  pointer-events: none;
+}
+.octet-surface > .editor {
+  position: absolute;
+  inset: 0;
+}
+.octet-surface .canvas {
+  margin: 0;
+  border-radius: 0;
+  border: 0;
+}
+.octet-surface[data-readonly] > .editor {
+  pointer-events: none;
+}
+.octet-surface button {
+  font-family: inherit;
+}
+@media (max-width: 900px) {
+  .app .app-header {
+    gap: 8px;
+    padding-inline: 8px;
+  }
+  .app .project-heading {
+    display: none;
+  }
+  .studio-layout .analysis-editor-split > .editor-surface,
+  .studio-layout .picker-editor-split > .editor-surface {
+    min-width: 210px;
+  }
+  .studio-layout .analysis-editor-split > .panel-surface,
+  .studio-layout .picker-editor-split > .panel-surface {
+    min-width: 275px;
+  }
+}
+.studio-layout .document-heading .active-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.studio-layout .document-heading .active-title span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.octet-surface .palette button[aria-label='Undo'],
+.octet-surface .palette button[aria-label='Redo'],
+.octet-surface button[aria-label='Open actions'],
+.octet-surface button[aria-label='Home'] {
+  display: none;
+}
+
+.octet-surface .actions-reopen {
+  display: none;
+}
+.octet-surface .canvas[data-studio-element] {
+  cursor: crosshair;
+}
+
+.studio-layout .analysis-editor-split:has(.workbench-3d) > .panel-surface {
+  flex-basis: 53%;
+  max-width: 840px;
+}
+.studio-layout .analysis-editor-split .workbench-3d {
+  overflow: hidden;
+}
+.studio-layout .analysis-editor-split .workbench-3d .three-d-grid {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+.studio-layout .analysis-editor-split .workbench-3d .analysis-layout,
+.studio-layout .analysis-editor-split .workbench-3d .analysis-content,
+.studio-layout .analysis-editor-split .workbench-3d .analysis-workspace {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.studio-layout .analysis-editor-split .workbench-3d .linked-views {
+  width: 100%;
+  flex: none;
+  grid-template-rows: auto;
+}
+.studio-layout .analysis-editor-split .workbench-3d .model-stage {
+  /* Large enough to read an orbital (it was at most 330 px, 207 px of picture at 1000 px window height); the grip
+     below it changes the height, and the panel scrolls as a whole. */
+  height: clamp(320px, 55vh, 640px);
+  min-height: 0;
+}
+.studio-layout .analysis-editor-split .workbench-3d .model-viewer {
+  min-height: 0;
+}
+.studio-layout .analysis-editor-split .workbench-3d .model-options {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow: auto;
+}
+@media (max-height: 760px) {
+  .studio-layout .analysis-editor-split .workbench-3d {
+    overflow: auto;
+  }
+  .studio-layout
+    .analysis-editor-split
+    .workbench-3d
+    :is(.analysis-workspace, .analysis-layout, .analysis-content, .three-d-grid, .model-options) {
+    flex: none;
+    overflow: visible;
+  }
+}
+
+.studio-settings {
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.studio-settings > nav {
+  display: grid;
+  gap: 4px;
+  border-right: 1px solid var(--border);
+  padding-right: 12px;
+  position: sticky;
+  top: 0;
+}
+.studio-settings > nav button {
+  text-align: left;
+  border-color: transparent;
+  background: transparent;
+}
+.studio-settings > nav button[aria-current='page'] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--border);
+  font-weight: 600;
+}
+.studio-settings .settings-content {
+  min-width: 0;
+  max-width: 1050px;
+}
+.octet-surface.studio-embedded {
+  background: transparent;
+  isolation: auto;
+  display: block;
+}
+.octet-surface.embedded-settings .settings-body {
+  overflow: visible;
+  padding: 0;
+  max-height: none;
+}
+.octet-surface.embedded-settings .settings-main {
+  height: auto;
+  overflow: visible;
+  min-width: 0;
+  display: block;
+}
+.octet-surface.embedded-settings .settings-section {
+  margin-top: 0;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+.octet-surface.embedded-settings .settings-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+}
+.octet-surface.embedded-settings .section-head h3 {
+  font-family: inherit;
+  color: var(--ink);
+}
+.octet-surface.embedded-spectra .spectrum {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  max-height: none;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  transform: none;
+}
+.octet-surface.embedded-spectra .spectrum-controls {
+  flex-wrap: wrap;
+  padding-inline: 0;
+  gap: 7px;
+}
+.octet-surface.embedded-spectra .spectrum-body {
+  overflow: visible;
+}
+.octet-surface.embedded-spectra .spectrum-foot {
+  padding-inline: 0;
+}
+.spectra-workspace > button {
+  margin: 6px 0;
+}
+.structure-status {
+  font-size: 11px;
+}
+.validation-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.drawing-findings,
+.structure-second-opinion {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.drawing-finding > button {
+  margin: 3px 0;
+  text-align: left;
+}
+.drawing-finding p {
+  margin: 4px 0 6px;
+  color: var(--muted);
+}
+@media (max-width: 1100px) {
+  .studio-settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio-settings > nav {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    border-right: 0;
+    padding-right: 0;
+  }
+}
+
+body > .spectrum-link {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 24;
+  stroke: #3768aa;
+  fill: none;
+  stroke-width: 1.5;
+}
+.studio-layout .analysis-editor-split:has(.workbench-nmr) > .panel-surface {
+  flex-basis: 48%;
+  max-width: 750px;
+}
+.octet-surface.embedded-spectra .spectrum-details table {
+  font-size: 12px;
+}
+
+.studio-settings > nav button {
+  justify-content: flex-start;
+}
+.octet-surface.embedded-settings .settings-body {
+  animation: none;
+}
+.octet-surface.embedded-settings .switch {
+  min-height: 18px;
+  max-height: 18px;
+}
+.studio-settings fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+/* Orbitals: the energy-level diagram as the main control (src/OrbitalLadder.tsx), the note on degenerate orbitals,
+   and the "Erweitert" section for everything rarely needed. */
+/* The 3D picture and, in the Orbitals tab, the energy levels beside it. */
+.stage-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.workbench-3d .stage-main .model-viewer {
+  flex: 1;
+  min-width: 0;
+  /* Stretch to the row's height (the column layout before used height: 0 with flex: 1, refinements.css). */
+  height: auto;
+  align-self: stretch;
+}
+.stage-levels {
+  width: 250px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 8px 6px;
+  border-left: 1px solid var(--border);
+  background: var(--surface-soft);
+  min-height: 0;
+}
+.stage-levels > b {
+  font-size: 12px;
+  color: var(--ink);
+}
+.stage-levels .orbital-ladder {
+  flex: 1;
+  min-height: 0;
+}
+.orbital-ladder svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-size: 12px;
+  color: var(--muted);
+}
+.orbital-ladder text {
+  fill: var(--ink);
+}
+.orbital-ladder text.frontier {
+  font-weight: 600;
+  fill: var(--ink);
+}
+.orbital-ladder text.energy,
+.orbital-ladder text.gap-label {
+  fill: var(--muted);
+  font-size: 11px;
+}
+.orbital-ladder .gap {
+  stroke: var(--muted);
+  stroke-width: 1;
+  fill: none;
+}
+.orbital-ladder .level {
+  cursor: pointer;
+}
+.orbital-ladder .level rect {
+  fill: transparent;
+}
+.orbital-ladder .level path {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.orbital-ladder .level:hover rect,
+.orbital-ladder .level:focus-visible rect {
+  fill: var(--accent-soft);
+}
+.orbital-ladder .level.active rect {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+}
+.orbital-ladder .level.active path {
+  stroke: var(--accent);
+  stroke-width: 3.5;
+}
+/* Each level's type (σ, π, n, π*, σ*); with atoms chosen in the model (src/OrbitalAtoms.tsx) levels without a share
+   on them fade, and at a chosen bond the lines show the orbital's effect there. */
+.orbital-ladder text.type-name {
+  font-weight: 700;
+  font-size: 13px;
+  fill: var(--ink);
+}
+.orbital-ladder .faint {
+  opacity: 0.3;
+}
+.orbital-ladder .bond-bindend .level path {
+  stroke: var(--bonding);
+  stroke-width: 3.5;
+}
+.orbital-ladder .bond-antibindend .level path {
+  stroke: var(--antibonding);
+  stroke-width: 3.5;
+}
+.ladder-legend {
+  margin: 4px 0 0;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.ladder-legend .bindend {
+  color: var(--bonding);
+  font-weight: 600;
+}
+.ladder-legend .antibindend {
+  color: var(--antibonding);
+  font-weight: 600;
+}
+.orbital-ladder .electrons {
+  font-size: 12px;
+  fill: var(--ink);
+  dominant-baseline: middle;
+}
+.orbital-advanced {
+  margin-top: 12px;
+}
+.orbital-advanced > summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 6px 0;
+}
+
+/* A second orbital laid over the first for comparison (src/ThreeD.tsx): green and violet. */
+.phase-legend.compare span:first-child {
+  color: var(--compare-positive);
+}
+.phase-legend.compare span:last-child {
+  color: var(--compare-negative);
+}
+.viewer-overlay .compare-label {
+  color: var(--compare-positive);
+}
+
+/* The orbital shown, in words (src/OrbitalCard.tsx). */
+.orbital-card {
+  margin: 10px 0 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border, var(--border));
+  border-radius: 8px;
+  background: var(--surface-soft);
+  font-size: 12px;
+}
+.orbital-card .eyebrow {
+  color: var(--muted, var(--muted));
+  font-size: 11px;
+}
+.orbital-card h3 {
+  font-size: 22px;
+  line-height: 1.25;
+  margin: 2px 0 4px;
+}
+.orbital-card h3 .type {
+  color: var(--ink);
+}
+.orbital-card p {
+  margin: 0 0 4px;
+}
+.orbital-card .facts {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.orbital-card .overall {
+  font-weight: 600;
+  color: var(--ink);
+}
+.orbital-card .degenerate {
+  border-left: 3px solid var(--lone-pair);
+  padding: 2px 0 2px 10px;
+  margin: 8px 0;
+}
+.orbital-card .selection {
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+.orbital-card dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  margin: 6px 0 4px;
+}
+.orbital-card dt {
+  color: var(--muted);
+}
+.orbital-card dd {
+  margin: 0;
+}
+.orbital-card .share-bar {
+  display: inline-block;
+  width: 70px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 3px;
+  background: var(--border);
+  vertical-align: 1px;
+  overflow: hidden;
+}
+.orbital-card .share-bar i {
+  display: block;
+  height: 100%;
+  background: #3cb5ac;
+}
+.orbital-card .bond-effect.bindend {
+  color: var(--bonding);
+}
+.orbital-card .bond-effect.antibindend {
+  color: var(--antibonding);
+}
+.orbital-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 10.5px;
+  margin-top: 6px;
+}
+
+.orbital-section {
+  margin: 16px 0 6px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+/* "Mehr Niveaus": the diagram at its full height, scrolled inside the panel beside the picture. */
+.stage-levels .orbital-ladder {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.orbital-ladder.more svg {
+  flex: none;
+}
+.ladder-more {
+  align-self: flex-start;
+  font-size: 11px;
+  padding: 3px 9px;
+  min-height: 0;
+  margin-top: 4px;
+}
+.orbital-ladder:not(.more) svg {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Electron pairs at the chosen atoms (src/ElectronPairs.tsx) and the switch between the two diagrams. */
+.levels-switch {
+  display: flex;
+  gap: 4px;
+}
+.levels-switch button {
+  flex: 1;
+  font-size: 11px;
+  padding: 4px 6px;
+  min-height: 0;
+}
+.levels-switch button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.electron-pairs {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 4px;
+}
+.electron-pairs .pairs-title {
+  font-size: 12px;
+  color: var(--ink);
+}
+.electron-pairs .lone text.frontier {
+  fill: var(--lone-pair);
+}
+.orbital-card .pair-orbitals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 6px 0 2px;
+}
+.orbital-card .pair-orbitals button {
+  font-size: 11.5px;
+  padding: 3px 9px;
+  min-height: 0;
+}
+.orbital-card .pair-orbitals span {
+  color: var(--muted);
+}
+.electron-pairs .hint {
+  overflow-wrap: anywhere;
+}
+
+/* Einstellungen → Allgemein: the external programs and data (src/panels/SettingsPanel.tsx ExternalTools). */
+.external-tools {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 12px;
+}
+.external-tools > div {
+  display: grid;
+  grid-template-columns: minmax(150px, 34%) 1fr;
+  gap: 12px;
+}
+.external-tools dt {
+  color: var(--muted, #5b6670);
+}
+.external-tools dd {
+  margin: 0;
+}

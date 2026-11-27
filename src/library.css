@@ -1,0 +1,215 @@
+.library-project {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.library-project > .project-label {
+  flex: 1;
+  min-width: 0;
+}
+.library-project > button,
+.library-actions {
+  padding: 3px !important;
+  min-height: 26px;
+  border: 0;
+  background: transparent;
+  flex-shrink: 0;
+}
+.library-row,
+.folder-heading {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  position: relative;
+}
+.library-row > .doc-row {
+  flex: 1;
+  min-width: 0;
+  padding-right: 4px;
+}
+.library-row > .library-actions {
+  margin-left: 1px;
+  opacity: 0.65;
+}
+.library-row:hover > .library-actions,
+.library-row:focus-within > .library-actions {
+  opacity: 1;
+}
+.library-row.is-selected {
+  background: var(--accent-soft);
+  border-radius: 5px;
+}
+.library-row .doc-row.selected {
+  background: transparent;
+}
+.drawing-folder {
+  margin: 10px 0 3px;
+}
+.folder-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 7px 2px;
+  text-align: left;
+  justify-content: flex-start;
+  font-size: 12px;
+  font-weight: 600;
+}
+.folder-toggle > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.folder-toggle > small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 10px;
+}
+.folder-toggle > svg {
+  flex-shrink: 0;
+}
+.folder-contents {
+  margin-left: 9px;
+  padding-left: 5px;
+  border-left: 1px solid var(--border);
+}
+.folder-empty {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 8px 2px;
+}
+.drawing-folder:has(.library-row.is-selected) > .folder-heading {
+  color: var(--accent);
+}
+.library-menu {
+  position: fixed;
+  z-index: 5500;
+  width: 250px;
+  max-height: calc(100vh - 25px);
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px;
+  box-shadow: 0 8px 26px #172f3e22;
+  display: flex;
+  flex-direction: column;
+}
+.library-menu > button {
+  border: 0;
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 35px;
+  background: transparent;
+  font-size: 12px;
+  padding: 8px;
+}
+.library-menu > button:hover {
+  background: var(--surface-soft);
+}
+.danger-text {
+  color: var(--danger);
+}
+.library-dialog {
+  padding: 24px;
+  min-width: 330px;
+  max-width: 520px;
+}
+.library-dialog h2 {
+  font-size: 20px;
+  margin: 0 0 15px;
+}
+.library-dialog .button-row {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+.danger-button {
+  background: var(--danger);
+  color: white;
+  border-color: var(--danger);
+}
+.empty-library {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px;
+  gap: 14px;
+}
+.empty-library h2 {
+  margin: 0;
+}
+.empty-library p {
+  max-width: 440px;
+  color: var(--muted);
+  margin: 0;
+}
+.canvas-shell[hidden] {
+  display: none;
+}
+.drawing-canvas.tool-select .molecule-caption {
+  cursor: move;
+}
+.drawing-canvas.tool-select .molecule-caption:hover {
+  fill: var(--accent);
+}
+.caption-drag-hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 4px 0 10px;
+}
+
+.atom-drop-feedback {
+  position: absolute;
+  left: 50%;
+  bottom: 52px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: calc(100% - 32px);
+  padding: 11px 16px;
+  border: 1px solid #7cb7af;
+  border-radius: 10px;
+  background: #f7fffcf5;
+  box-shadow: 0 4px 18px #18343820;
+  pointer-events: none;
+  text-align: center;
+  font-size: 13px;
+  color: #14685f;
+  z-index: 3;
+}
+.atom-drop-feedback strong {
+  font-size: 14px;
+}
+.atom-drop-feedback span {
+  font-size: 12px;
+  color: #50646b;
+}
+.atom-drop-feedback.replace {
+  border-color: #d0a260;
+  background: #fffaf0f5;
+  color: #865710;
+}
+.atom-drop-feedback.invalid {
+  border-color: #d68890;
+  background: #fff7f7f5;
+  color: #a62b3c;
+}
+
+.periodic-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 20px 0;
+}
+.periodic-scroll > .periodic-table {
+  margin: 4px 0;
+  min-width: 572px;
+}

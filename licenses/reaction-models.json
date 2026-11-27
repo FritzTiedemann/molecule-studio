@@ -1,0 +1,18 @@
+[
+  {
+    "file": "uspto_model.onnx",
+    "author": "Lakshidaa Saigiridharan",
+    "doi": "10.5281/zenodo.7797465",
+    "license": "CC-BY-4.0",
+    "sha256": "bd0a3cb74cd7068de474c8fb789a00a66bc42c75636d66510ccac585ebe928f8",
+    "size": 91518243
+  },
+  {
+    "file": "uspto_unique_templates.csv.gz",
+    "author": "Samuel Genheden / AstraZeneca",
+    "doi": "10.5281/zenodo.7341155",
+    "license": "CC-BY-4.0",
+    "sha256": "a4f1945e90cfa195538320833d68aed38f14e2fcc2f8afb5d958bc920edcafbe",
+    "size": 3313598
+  }
+]

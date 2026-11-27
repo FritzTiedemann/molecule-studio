@@ -1,0 +1,152 @@
+# This file created by conda-build 26.3.0
+# ------------------------------------------------
+
+package:
+  name: mkl
+  version: 2025.3.1
+source:
+  - url: https://software.repos.intel.com/python/conda/win-64/mkl-2025.3.1-intel_9.conda
+    folder: mkl
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/mkl-devel-2025.3.1-intel_9.conda
+    folder: mkl-devel
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/mkl-include-2025.3.1-intel_9.conda
+    folder: mkl-include
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/mkl-static-2025.3.1-intel_9.conda
+    folder: mkl-static
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/onemkl-license-2025.3.1-intel_9.conda
+    folder: onemkl-license
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/onemkl-sycl-blas-2025.3.1-intel_9.conda
+    folder: onemkl-sycl-blas
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/onemkl-sycl-datafitting-2025.3.1-intel_9.conda
+    folder: onemkl-sycl-datafitting
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/onemkl-sycl-dft-2025.3.1-intel_9.conda
+    folder: onemkl-sycl-dft
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/onemkl-sycl-lapack-2025.3.1-intel_9.conda
+    folder: onemkl-sycl-lapack
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/onemkl-sycl-rng-2025.3.1-intel_9.conda
+    folder: onemkl-sycl-rng
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/onemkl-sycl-sparse-2025.3.1-intel_9.conda
+    folder: onemkl-sycl-sparse
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/onemkl-sycl-stats-2025.3.1-intel_9.conda
+    folder: onemkl-sycl-stats
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/onemkl-sycl-vm-2025.3.1-intel_9.conda
+    folder: onemkl-sycl-vm
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/onemkl-sycl-include-2025.3.1-intel_9.conda
+    folder: onemkl-sycl-include
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/mkl-devel-dpcpp-2025.3.1-intel_9.conda
+    folder: mkl-devel-dpcpp
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/mkl-dpcpp-2025.3.1-intel_9.conda
+    folder: mkl-dpcpp
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/intel-openmp-2025.3.2-intel_833.conda
+    folder: intel-openmp
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/dal-2025.11.0-intel_13.conda
+    folder: dal
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/dal-include-2025.11.0-intel_13.conda
+    folder: dal-include
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/dal-static-2025.11.0-intel_13.conda
+    folder: dal-static
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/dal-devel-2025.11.0-intel_13.conda
+    folder: dal-devel
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/impi_rt-2021.17.2-intel_92.conda
+    folder: impi_rt
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/impi-devel-2021.17.2-intel_92.conda
+    folder: impi-devel
+    no_hoist: true
+  - url: https://software.repos.intel.com/python/conda/win-64/onedpl-devel-2022.10.0-intel_274.conda
+    folder: onedpl-devel
+    no_hoist: true
+build:
+  number: 13
+  binary_relocation: false
+  detect_binary_files_with_prefix: false
+  script: repack.bat
+  noarch: false
+  noarch_python: false
+  python_version_independent: false
+  string: hac47afa_13
+requirements:
+  build:
+    - llvm-openmp 22.1.4 h4fa8253_0
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.3 h41ae7f8_34
+    - vc14_runtime 14.44.35208 h818238b_34
+    - vcomp14 14.44.35208 h818238b_34
+    - vs2022_win-64 19.44.35207 ha74f236_34
+    - vs_win-64 2022.14 ha74f236_34
+    - vswhere 3.1.7 h40126e0_1
+  host:
+    - libhwloc 2.12.2 default_h4379cf1_1000
+    - libiconv 1.18 hc1393d2_2
+    - liblzma 5.8.3 hfd05255_0
+    - libwinpthread 12.0.0.r4.gg4f2fc60ca h57928b3_10
+    - libxml2 2.15.3 hbc0d294_0
+    - libxml2-16 2.15.3 h692994f_0
+    - libzlib 1.3.2 hfd05255_2
+    - llvm-openmp 22.1.4 h4fa8253_0
+    - tbb 2022.3.0 h3155e25_2
+    - tbb-devel 2022.3.0 h68e04fd_2
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.3 h41ae7f8_34
+    - vc14_runtime 14.44.35208 h818238b_34
+    - vcomp14 14.44.35208 h818238b_34
+  run:
+    - llvm-openmp >=22.1.4
+    - onemkl-license 2025.3.1 h57928b3_13
+    - tbb >=2022.3.0
+    - ucrt >=10.0.20348.0
+    - vc >=14.3,<15
+    - vc14_runtime >=14.44.35208
+test:
+  commands:
+    - if not exist %LIBRARY_BIN%\\mkl_core.2.dll exit 1
+about:
+  home: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+  license: LicenseRef-IntelSimplifiedSoftwareOct2022
+  license_family: Proprietary
+  license_file:
+    - onemkl-license/info/licenses/license.txt
+    - onemkl-license/info/licenses/tpp.txt
+  summary: "Intel\xAE oneAPI Math Kernel Library runtime libraries"
+  description: "Intel\xAE oneAPI Math Kernel Library is Intel\xAE-Optimized Math Library\
+    \ for Numerical Computing on CPUs & GPUs.<br/>\nThis package is a repackaged set\
+    \ of binaries obtained directly from Intel's conda channel.<br/>\nUsing oneMKL\
+    \ in the Python Ecosystem: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-in-the-python-ecosystem.html\
+    \ <br/>\nIntegrating oneMKL with R: https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-with-r.html\n"
+  doc_url: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html
+extra:
+  recipe-maintainers:
+    - ZzEeKkAa
+    - beckermr
+    - david-cortes-intel
+    - ekomarova
+    - isuruf
+    - jharlow-intel
+    - napetrov
+    - xaleryb
+  final: true
+  copy_test_source_files: true
+  flow_run_id: azure_20260506.1.1
+  remote_url: https://github.com/conda-forge/intel_repack-feedstock
+  sha: d147e5e8ff90ee81333e2d1e6fb7d3b2842dc262

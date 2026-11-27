@@ -1,0 +1,101 @@
+# This file created by conda-build 25.3.2
+# meta.yaml template originally from:
+# D:\a\1\s\recipe, last modified Fri Apr 18 06:03:38 2025
+# ------------------------------------------------
+
+package:
+  name: dkh
+  version: '1.2'
+source:
+  sha256: b8a1dc1df3161938890eb6ef97280a2e99d07f69d5e3b672c48fc4622a872030
+  url: https://github.com/psi4/dkh/archive/3ba0128.tar.gz
+build:
+  number: '3'
+  run_exports:
+    - dkh >=1.2,<1.3.0a0
+  string: h19f4480_3
+requirements:
+  build:
+    - _openmp_mutex 4.5 2_gnu
+    - binutils_impl_win-64 2.43 h095e170_4
+    - binutils_win-64 2.43 hd1c8def_4
+    - bzip2 1.0.8 h2466b09_7
+    - ca-certificates 2025.1.31 h56e8100_0
+    - cmake 4.0.1 hff78f93_0
+    - gcc_impl_win-64 13.3.0 h14668b0_2
+    - gcc_win-64 13.3.0 h3842d22_9
+    - gendef v12.0.0.r1.ggdc42231f0 he1bec0e_1
+    - gfortran_impl_win-64 13.3.0 hdd521d1_2
+    - gfortran_win-64 13.3.0 h0b6a46e_9
+    - krb5 1.21.3 hdf4eb48_0
+    - ld_impl_win-64 2.43 hae1bf67_4
+    - libcurl 8.13.0 h88aaa65_0
+    - libexpat 2.7.0 he0c23c2_0
+    - libgcc 14.2.0 h1383e82_2
+    - libgcc-devel_win-64 13.3.0 h5200ebd_102
+    - libgfortran5 14.2.0 hf020157_2
+    - libgomp 14.2.0 h1383e82_2
+    - liblzma 5.8.1 h2466b09_0
+    - libssh2 1.11.1 he619c9f_0
+    - libstdcxx 14.2.0 h904f734_2
+    - libuv 1.50.0 h2466b09_0
+    - libwinpthread 12.0.0.r4.gg4f2fc60ca h57928b3_9
+    - libzlib 1.3.1 h2466b09_2
+    - m2w64-sysroot_win-64 12.0.0.r4.gg4f2fc60ca h7428d3b_9
+    - mingw-w64-ucrt-x86_64-crt-git 12.0.0.r4.gg4f2fc60ca h7428d3b_9
+    - mingw-w64-ucrt-x86_64-headers-git 12.0.0.r4.gg4f2fc60ca h7428d3b_9
+    - mingw-w64-ucrt-x86_64-windows-default-manifest 6.4 he206cdd_7
+    - mingw-w64-ucrt-x86_64-winpthreads-git 12.0.0.r4.gg4f2fc60ca h7428d3b_9
+    - ninja 1.12.1 hc790b64_0
+    - openssl 3.5.0 ha4e3fda_0
+    - ucrt 10.0.22621.0 h57928b3_1
+    - vc 14.3 h2b53caa_26
+    - vc14_runtime 14.42.34438 hfd919c2_26
+    - zstd 1.5.7 hbeecb71_2
+  host:
+    - _openmp_mutex 4.5 2_gnu
+    - libblas 3.9.0 11_h7532347_netlib
+    - libgcc 14.2.0 h1383e82_2
+    - libgfortran 14.2.0 h719f0c7_2
+    - libgfortran5 14.2.0 hf020157_2
+    - libgomp 14.2.0 h1383e82_2
+    - libwinpthread 12.0.0.r4.gg4f2fc60ca h57928b3_9
+    - ucrt 10.0.22621.0 h57928b3_1
+    - vc 14.3 h2b53caa_26
+    - vc14_runtime 14.42.34438 hfd919c2_26
+  run:
+    - libblas >=3.9.0,<4.0a0
+    - libgcc >=13
+    - libgfortran
+    - libgfortran5 >=13.3.0
+    - libwinpthread >=12.0.0.r4.gg4f2fc60ca
+    - ucrt >=10.0.20348.0
+test:
+  commands:
+    - dir %PREFIX%\\Library\\lib
+    - dir %PREFIX%\\Library\\share\\cmake\\dkh
+    - if not exist %PREFIX%\\Library\\lib\\libdkh.dll.a exit 1
+    - if not exist %PREFIX%\\Library\\lib\\libdkh.lib exit 1
+    - if not exist %PREFIX%\\Library\\bin\\libdkh.dll exit 1
+    - if exist %PREFIX%\\Library\\lib\\libdkh.a exit 1
+    - if not exist %PREFIX%\\Library\\include\\DKH\\DKH_MANGLE.h exit 1
+    - if not exist %PREFIX%\\Library\\share\\cmake\\dkh\\dkhConfig.cmake exit 1
+about:
+  dev_url: https://github.com/psi4/dkh
+  home: http://www.reiher.ethz.ch/software/dkh-x2c.html
+  license: LGPL-3.0-only
+  license_family: LGPL
+  license_file:
+    - COPYING
+    - COPYING.LESSER
+  license_url: https://opensource.org/license/lgpl-3-0/
+  summary: Wolf, Reiher, and Hess's Douglas-Kroll-Hess (DKH) relativistic correction
+extra:
+  copy_test_source_files: true
+  final: true
+  flow_run_id: azure_20250418.1.1
+  recipe-maintainers:
+    - jturney
+    - loriab
+  remote_url: https://github.com/conda-forge/dkh-feedstock
+  sha: 64c4d2471effae5ff0138bb941d3c936dee519a4

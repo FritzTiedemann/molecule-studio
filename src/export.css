@@ -1,0 +1,41 @@
+/* Export panel (src/PublicationExport.tsx). Narrow panels stack preview and options instead of scrolling sideways. */
+.publication-export.v55 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  min-width: 0;
+}
+.publication-export.v55 .export-preview {
+  min-height: 0;
+  max-height: none;
+  padding: 12px;
+}
+.publication-export.v55 .publication-paper {
+  height: auto;
+  max-height: 46vh;
+  aspect-ratio: auto;
+}
+.publication-export.v55 .publication-paper > svg {
+  width: 100%;
+  height: auto;
+  max-height: 46vh;
+}
+.publication-export.v55 .option-column {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.publication-export.v55 .export-copy {
+  border: 1px solid var(--border, #d4dee2);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--surface, #f7fafb);
+}
+.publication-export.v55 .export-copy .hint {
+  margin: 6px 0 0;
+}
+.publication-export.v55 select,
+.publication-export.v55 input:not([type='checkbox']) {
+  max-width: 100%;
+}

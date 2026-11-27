@@ -1,0 +1,8 @@
+{
+  "nispo": "0.1.7",
+  "opsin": "2.9.0",
+  "opsin_sha256": "c2e29326c281f87b59a05d934d8589adac6e9d17b95b984931b3e739111b360f",
+  "java": "21.0.12+101.0.LTS",
+  "java_sha256": "dec50fc6f9fcd4fe3ae8cabf5a5fa68f6afc48841f7698e468e9aa5d54beed84",
+  "java_source": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.12.1%2B1/OpenJDK21U-jre_aarch64_mac_hotspot_21.0.12.1_1.tar.gz"
+}

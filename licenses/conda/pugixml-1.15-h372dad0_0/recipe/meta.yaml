@@ -1,0 +1,88 @@
+# This file created by conda-build 24.11.2
+# meta.yaml template originally from:
+# D:\a\1\s\recipe, last modified Sat Jan 11 13:13:08 2025
+# ------------------------------------------------
+
+package:
+  name: pugixml
+  version: '1.15'
+source:
+  fn: pugixml-1.15.tar.gz
+  sha256: b39647064d9e28297a34278bfb897092bf33b7c487906ddfc094c9e8868bddcb
+  url: https://github.com/zeux/pugixml/archive/v1.15.tar.gz
+build:
+  number: '0'
+  run_exports:
+    - pugixml >=1.15,<1.16.0a0
+  string: h372dad0_0
+requirements:
+  build:
+    - _openmp_mutex 4.5 2_gnu
+    - bzip2 1.0.8 h2466b09_7
+    - ca-certificates 2024.12.14 h56e8100_0
+    - cmake 3.31.4 hff78f93_0
+    - krb5 1.21.3 hdf4eb48_0
+    - libcurl 8.11.1 h88aaa65_0
+    - libexpat 2.6.4 he0c23c2_0
+    - libgcc 14.2.0 h1383e82_1
+    - libgomp 14.2.0 h1383e82_1
+    - liblzma 5.6.3 h2466b09_1
+    - libssh2 1.11.1 he619c9f_0
+    - libuv 1.49.2 h2466b09_0
+    - libwinpthread 12.0.0.r4.gg4f2fc60ca h57928b3_8
+    - libzlib 1.3.1 h2466b09_2
+    - make 4.4.1 h0e40799_2
+    - openssl 3.4.0 ha4e3fda_1
+    - ucrt 10.0.22621.0 h57928b3_1
+    - vc 14.3 ha32ba9b_23
+    - vc14_runtime 14.42.34433 he29a5d6_23
+    - vs2019_win-64 19.29.30139 he1865b1_23
+    - vs_win-64 2019.11 he1865b1_23
+    - vswhere 3.1.7 h57928b3_0
+    - zstd 1.5.6 h0ea2cb4_0
+  host:
+    - ucrt 10.0.22621.0 h57928b3_1
+    - vc 14.3 ha32ba9b_23
+    - vc14_runtime 14.42.34433 he29a5d6_23
+  run:
+    - ucrt >=10.0.20348.0
+    - vc >=14.2,<15
+    - vc14_runtime >=14.29.30139
+test:
+  commands:
+    - if not exist %LIBRARY_LIB%\pugixml.lib exit 1
+    - if not exist %LIBRARY_INC%\pugiconfig.hpp exit 1
+    - if not exist %LIBRARY_BIN%\pugixml%SHLIB_EXT% exit 1
+about:
+  description: 'pugixml is a C++ XML processing library, which consists of a DOM-like
+    interface
+
+    with rich traversal/modification capabilities, an extremely fast XML parser which
+
+    constructs the DOM tree from an XML file/buffer, and an XPath 1.0 implementation
+
+    for complex data-driven tree queries. Full Unicode support is also available,
+    with
+
+    Unicode interface variants and conversions between different Unicode encodings
+
+    (which happen automatically during parsing/saving)
+
+    '
+  dev_url: https://github.com/zeux/pugixml
+  doc_url: http://pugixml.org/
+  home: http://pugixml.org/
+  license: MIT
+  license_family: MIT
+  license_file: README.md
+  summary: Light-weight, simple and fast XML parser for C++ with XPath support
+extra:
+  copy_test_source_files: true
+  final: true
+  flow_run_id: azure_20250111.2.1
+  recipe-maintainers:
+    - SylvainCorlay
+    - ilya-lavrenov
+    - scopatz
+  remote_url: https://github.com/conda-forge/pugixml-feedstock
+  sha: 01958587cd4a45f2db1f65c78149e3affd57f4c3

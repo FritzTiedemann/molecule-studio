@@ -1,0 +1,14 @@
+# Formatted by Prettier (scripts\node.cmd scripts\format.cjs): the program's own code in src/, desktop/, scripts/, tests/.
+# Not: the Octet Draw fork (its own style, kept close to upstream), built and downloaded files, data.
+octet/
+dist/
+release/
+release-e2e/
+runtime/
+build/
+docs/
+node_modules/
+.test-data/
+tests/fixtures/
+*.json
+*.md

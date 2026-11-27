@@ -1,0 +1,15 @@
+# Dependencies and generated output
+node_modules/
+runtime/
+release/
+dist/
+.downloads/
+.test-data/
+__pycache__/
+build/.ml-stage/
+.build-*/
+# written by build/after-pack.cjs during every installer build
+build/install-manifest.json
+build/bin/
+release-e2e/
+release-*/

@@ -1,0 +1,323 @@
+/* Analysis area (src/AnalysisOverview.tsx) */
+.analysis-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border, #d4dee2);
+  padding-bottom: 6px;
+}
+.analysis-tab-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+}
+.analysis-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+  font-size: 12.5px;
+}
+.analysis-subject {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.analysis-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.analysis-choice-grid > button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: auto;
+  padding: 10px;
+}
+.analysis-tab-row > button,
+.analysis-more .tool-menu-trigger {
+  min-height: 30px;
+  padding: 4px 11px;
+  border-color: transparent;
+  background: transparent;
+  font-size: 13px;
+  height: auto;
+}
+.analysis-tab-row > button.active,
+.analysis-more.active .tool-menu-trigger {
+  border-color: var(--accent, #0f7c80);
+  background: var(--accent-soft, #e0f2f1);
+  color: var(--accent-ink, #0b5f62);
+  font-weight: 600;
+}
+.analysis-split {
+  margin-left: auto;
+  flex: none;
+  font-size: 12.5px;
+}
+.analysis-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.overview-card {
+  border: 1px solid var(--border, #d4dee2);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.overview-card h2,
+.overview-card h3 {
+  margin: 0 0 8px;
+}
+.overview-formula {
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+.overview-check[data-state='ok'] {
+  border-color: #6fb38a;
+}
+.overview-check[data-state='notice'] {
+  border-color: #d9b44a;
+}
+.overview-check[data-state='error'] {
+  border-color: #d06060;
+}
+.overview-check p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.overview-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 6px 16px;
+}
+.overview-fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px dotted var(--border, #d4dee2);
+  padding: 3px 0;
+}
+.overview-fact span {
+  opacity: 0.75;
+}
+.overview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.link-button {
+  border: 0;
+  background: none;
+  padding: 0;
+  min-height: 0;
+  color: var(--accent, #0f7c80);
+  cursor: pointer;
+}
+
+/* Menus and toolbar (src/App.tsx): section headings, a quiet entry, and a gap between the toolbar's groups. */
+.tool-menu-content .menu-heading,
+.menu .menu-heading {
+  display: block;
+  padding: 8px 10px 3px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tool-menu-content .menu-heading:first-child,
+.menu .menu-heading:empty {
+  padding-top: 2px;
+}
+.menu .menu-heading:empty {
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+  padding: 0;
+}
+.menu button {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 340px;
+}
+.menu .menu-quiet {
+  color: var(--muted);
+  font-size: 12px;
+}
+.chemistry-bar-gap {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+  margin: 0 4px;
+  align-self: center;
+}
+.help ul {
+  padding-left: 18px;
+  line-height: 1.55;
+}
+.help-keys {
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.help-keys td {
+  padding: 4px 14px 4px 0;
+  border-bottom: 1px solid var(--border);
+}
+.help-keys kbd {
+  font-family: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Dividers between the drawing and the side areas (src/Splitter.tsx): no width of their own, a wider grip. */
+.app .desktop-body.studio-layout:not(.projects-collapsed) {
+  grid-template-columns: var(--nav-width, clamp(172px, 18vw, 235px)) 0 minmax(0, 1fr);
+}
+.splitter {
+  position: relative;
+  width: 0;
+  flex: none;
+  z-index: 30;
+  outline: none;
+}
+.splitter::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -4px;
+  width: 8px;
+  cursor: col-resize;
+}
+.splitter::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: transparent;
+  transition: background 0.15s;
+  pointer-events: none;
+}
+.splitter:hover::after,
+.splitter:focus-visible::after,
+.splitter.dragging::after {
+  background: var(--accent, #0f7c80);
+}
+.splitter.dragging ~ *,
+.splitter.dragging + * {
+  user-select: none;
+}
+
+/* Bottom grip of the 3D view (src/Splitter.tsx HeightGrip). */
+.model-stage .height-grip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  cursor: row-resize;
+  z-index: 6;
+  outline: none;
+}
+.model-stage .height-grip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 44px;
+  height: 4px;
+  margin-left: -22px;
+  border-radius: 2px;
+  background: var(--border, #c9d4d9);
+  transition: background 0.15s;
+}
+.model-stage .height-grip:hover::after,
+.model-stage .height-grip:focus-visible::after,
+.model-stage .height-grip.dragging::after {
+  background: var(--accent, #0f7c80);
+}
+
+/* 3D panel: the whole panel scrolls, the 3D view with it, so a tall view (dragged at its grip) never hides the
+   options below it. Before, only the options scrolled under a fixed view. */
+.app .studio-layout .analysis-editor-split .workbench-3d,
+.app .workbench-3d {
+  overflow: auto;
+}
+.app
+  .studio-layout
+  .analysis-editor-split
+  .workbench-3d
+  :is(.analysis-workspace, .analysis-layout, .analysis-content, .three-d-grid, .model-options) {
+  flex: none;
+  min-height: auto;
+  overflow: visible;
+}
+.app .studio-layout .analysis-editor-split .workbench-3d {
+  overflow-x: hidden;
+}
+.app
+  .studio-layout
+  .analysis-editor-split
+  .workbench-3d
+  :is(
+    .analysis-workspace,
+    .analysis-layout,
+    .analysis-content,
+    .three-d-grid,
+    .linked-views,
+    .model-stage,
+    .model-options
+  ) {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Bar over the drawing while a tool started from a menu is in hand (src/App.tsx MODE_TEXT). */
+.drawing-mode-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 14px;
+  background: var(--accent-soft, #e0f2f1);
+  border-bottom: 1px solid var(--accent, #0f7c80);
+  font-size: 13px;
+}
+.drawing-mode-bar b {
+  color: var(--accent-ink, #0b5f62);
+  white-space: nowrap;
+}
+.drawing-mode-bar span {
+  flex: 1;
+  min-width: 0;
+}
+.drawing-mode-bar button {
+  flex: none;
+}
+
+/* Self-test on the help page (src/ToolPanels.tsx HelpPanel). */
+.help .self-test {
+  list-style: none;
+  padding: 0;
+}
+.help .self-test li {
+  padding: 4px 0;
+}
+.help .self-test li.ok b {
+  color: var(--accent-ink, #0b5f62);
+}
+.help .self-test li.bad b {
+  color: #b42318;
+}

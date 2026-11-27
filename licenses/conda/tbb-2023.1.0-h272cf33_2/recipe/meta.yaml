@@ -1,0 +1,105 @@
+# This file created by conda-build 26.7.1
+# meta.yaml template originally from:
+# D:\a\tbb-feedstock\tbb-feedstock\recipe, last modified Mon Sep 28 10:34:52 2026
+# ------------------------------------------------
+
+package:
+  name: tbb
+  version: 2023.1.0
+source:
+  url: https://github.com/uxlfoundation/oneTBB/archive/refs/tags/v2023.1.0.tar.gz
+  sha256: 191288b52e1e6b17198000b64d77d194bb65e791be46ebc606e9b091781e2070
+  patches:
+    - patches/0001-disable-windows-path-hack-that-s-wrong-for-conda.patch
+build:
+  script:
+    - set CMAKE_GENERATOR=Ninja
+    - set CMAKE_GENERATOR_PLATFORM=
+    - set CMAKE_GENERATOR_TOOLSET=
+    - cmake %CMAKE_ARGS% -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=%LIBRARY_PREFIX%
+      -DTBB_DISABLE_HWLOC_AUTOMATIC_SEARCH=OFF -DTBB_TEST=OFF -S . -B build
+    - cmake --build build --parallel
+    - cmake -DCOMPONENT=runtime -P build/cmake_install.cmake
+  ignore_run_exports:
+    - libwinpthread
+    - winpthreads
+    - winpthreads-devel
+  number: '2'
+  string: h272cf33_2
+requirements:
+  host:
+    - icu 78.3 h5112557_2
+    - libhwloc 2.15.0 default_hae90fe0_1001
+    - libiconv 1.18 hc1393d2_3
+    - liblzma 5.8.3 hfd05255_1
+    - libwinpthread 12.0.0.r4.gg4f2fc60ca h57928b3_10
+    - libxml2 2.15.4 he095d88_0
+    - libxml2-16 2.15.4 h3cfd58e_0
+    - libzlib 1.3.2 hfd05255_3
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 ha367084_41
+    - vc14_runtime 14.51.36247 habf1de7_41
+    - vcomp14 14.51.36247 habf1de7_41
+    - winpthreads-devel 12.0.0.r4.gg4f2fc60ca h57928b3_10
+  build:
+    - _python_rc 1 ha5edcf3_0
+    - bzip2 1.0.8 h0ad9c76_10
+    - ca-certificates 2026.7.22 h4c7d964_0
+    - cmake 4.4.3 hde52c71_0
+    - icu 78.3 h5112557_2
+    - krb5 1.22.2 h719d79b_2
+    - libcurl 8.22.0 hdb0ef4a_0
+    - libexpat 2.8.5 hac47afa_0
+    - libffi 3.7.0 h3d046cb_1
+    - libglib 2.90.0 ha564072_0
+    - libiconv 1.18 hc1393d2_3
+    - libintl 0.22.5 h5728263_4
+    - liblzma 5.8.3 hfd05255_1
+    - libmpdec 4.0.0 hfd05255_2
+    - libpsl 0.23.1 h9b16d47_1
+    - libsqlite 3.53.4 hf5d6505_1
+    - libssh2 1.11.1 h734d217_1
+    - libuv 1.52.1 h6a83c73_1
+    - libzlib 1.3.2 hfd05255_3
+    - ninja 1.13.2 h477610d_1
+    - openssl 3.6.4 hf411b9b_0
+    - pcre2 10.47 h8466c1e_1
+    - pkg-config 0.29.2 hffdb5b9_1013
+    - python 3.15.0rc2 h53f6dd8_102_cp315
+    - python_abi 3.15 9_cp315
+    - tk 8.6.13 h967ab96_4
+    - tzdata 2026c h151e31d_0
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 ha367084_41
+    - vc14_runtime 14.51.36247 habf1de7_41
+    - vcomp14 14.51.36247 habf1de7_41
+    - vs2022_win-64 19.44.35207 ha74f236_41
+    - vs_win-64 2022.14 ha74f236_41
+    - vswhere 3.1.7 h40126e0_1
+    - zstd 1.5.7 h534d264_7
+  run:
+    - libhwloc >=2.15.0,<2.15.1.0a0
+    - ucrt >=10.0.20348.0
+    - vc >=14.3,<15
+    - vc14_runtime >=14.44.35208
+about:
+  summary: TBB Libraries
+  license_file:
+    - LICENSE.txt
+    - third-party-programs.txt
+  home: https://github.com/uxlfoundation/oneTBB
+  license: Apache-2.0
+  dev_url: https://github.com/uxlfoundation/oneTBB
+  doc_url: https://software.intel.com/en-us/oneapi-tbb-documentation
+extra:
+  recipe-maintainers:
+    - AlexVeprev
+    - anton-malakhov
+    - ilya-lavrenov
+    - isaevil
+    - jschueller
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_36410531532
+  remote_url: https://github.com/conda-forge/tbb-feedstock
+  sha: 5ff181664c34c8ce6959fa934b217634d908db7e

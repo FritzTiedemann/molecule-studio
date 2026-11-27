@@ -1,0 +1,231 @@
+# This file created by conda-build 26.9.1
+# ------------------------------------------------
+
+package:
+  name: scipy
+  version: 1.18.1
+source:
+  url: https://files.pythonhosted.org/packages/source/s/scipy/scipy-1.18.1.tar.gz
+  sha256: 52c4b7422442aba924d03ad4019852b08a92e64ea187b933135687bfe2747307
+  patches:
+    - patches/0001-TST-loosen-signal-test-tolerances-for-FMA-contractio.patch
+    - patches/0002-TST-sparse.linalg-skip-tfqmr-rand-sym-pd-F-on-all-pl.patch
+    - patches/0003-preserve-sici-signed-zero.patch
+build:
+  ignore_run_exports:
+    - libflang
+  number: 2
+  string: py312h8847828_2
+requirements:
+  build:
+    - clang 21.1.8 default_nocfg_h28ac4c3_7
+    - clang-21 21.1.8 default_h60d8c9f_7
+    - clang-format 21.1.8 default_h622f199_7
+    - clang-tools 21.1.8 default_hfe1f49e_7
+    - clangdev 21.1.8 default_h60d8c9f_7
+    - clangxx 21.1.8 default_nocfg_h28ac4c3_7
+    - compiler-rt 21.1.8 h57928b3_2
+    - compiler-rt21 21.1.8 h49e36cd_2
+    - compiler-rt21_win-64 21.1.8 h49e36cd_2
+    - compiler-rt_win-64 21.1.8 h57928b3_2
+    - flang 21.1.8 h1b5488d_0
+    - flang-rt_win-64 21.1.8 h57928b3_0
+    - flang_impl_win-64 21.1.8 h719f0c7_0
+    - flang_win-64 21.1.8 h719f0c7_0
+    - icu 78.3 h5112557_2
+    - libclang 21.1.8 default_h0b140f2_7
+    - libclang-cpp 21.1.8 default_h0b140f2_7
+    - libclang13 21.1.8 default_hc74c35e_7
+    - libcompiler-rt 21.1.8 h49e36cd_2
+    - libiconv 1.18 hc1393d2_3
+    - libllvm-c21 21.1.8 h830ff33_1
+    - libllvm21 21.1.8 h830ff33_1
+    - liblzma 5.8.3 hfd05255_1
+    - libxml2 2.15.4 he095d88_1
+    - libxml2-16 2.15.4 h3cfd58e_1
+    - libzlib 1.3.2 hfd05255_3
+    - lld 23.1.4 he13e66b_0
+    - llvm-openmp 23.1.4 h49e36cd_0
+    - llvm-tools 21.1.8 he5be12e_1
+    - llvmdev 21.1.8 h830ff33_1
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 ha367084_41
+    - vc14_runtime 14.51.36247 habf1de7_41
+    - vcomp14 14.51.36247 habf1de7_41
+    - vs2022_win-64 19.44.35207 ha74f236_41
+    - vs_win-64 2022.14 ha74f236_41
+    - vswhere 3.1.7 h40126e0_1
+    - zstd 1.5.7 h534d264_7
+  host:
+    - beniget 0.5.0 pyhd8ed1ab_0
+    - bzip2 1.0.8 h0ad9c76_10
+    - ca-certificates 2026.10.23 h4c7d964_0
+    - clang 22.1.8 default_nocfg_hbb9487a_2
+    - clang-22 22.1.8 default_hac490eb_2
+    - clangxx 22.1.8 default_nocfg_hbb9487a_2
+    - colorama 0.4.6 pyhd8ed1ab_1
+    - colorlog 6.12.0 pyh5ded981_0
+    - compiler-rt22 22.1.8 h49e36cd_2
+    - compiler-rt22_win-64 22.1.8 h49e36cd_2
+    - cython 3.3.0 py312hd245ac3_1
+    - decorator 5.3.1 pyhd8ed1ab_0
+    - gast 0.7.0 pyhd8ed1ab_0
+    - importlib-metadata 10.0.0 pyh5ded981_0
+    - libblas 3.9.0 16_h6c93730_netlib
+    - libcblas 3.9.0 16_hc41557d_netlib
+    - libexpat 2.8.5 hac47afa_0
+    - libffi 3.7.0 h3d046cb_1
+    - libglib 2.90.1 ha564072_0
+    - libiconv 1.18 hc1393d2_3
+    - libintl 0.22.5 h5728263_4
+    - liblapack 3.9.0 16_h018ca30_netlib
+    - liblzma 5.8.3 hfd05255_1
+    - libpython 3.12.15 hfb4101e_2_cpython
+    - libsqlite 3.54.1 hf5d6505_100
+    - libzlib 1.3.2 hfd05255_3
+    - llvm-openmp 23.1.4 h49e36cd_0
+    - meson 1.11.2 pyhcf101f3_0
+    - meson-python 0.22.1 pyh3b9e9f2_0
+    - ninja 1.13.2 h477610d_1
+    - numpy 2.5.4 py312ha3f287d_0
+    - openssl 3.6.5 hf411b9b_0
+    - packaging 26.3 pyhc364b38_0
+    - pcre2 10.47 h8466c1e_1
+    - pip 26.2.2 pyh8b19718_0
+    - pkg-config 0.29.2 hffdb5b9_1013
+    - ply 3.11 pyhd8ed1ab_3
+    - pybind11 3.1.0 pyh293190f_0
+    - pybind11-global 3.1.0 pyhc8003f9_0
+    - pyproject-metadata 0.12.1 pyhd8ed1ab_0
+    - pyproject_hooks 1.3.3 pyhd8ed1ab_0
+    - python 3.12.15 hb12b558_2_cpython
+    - python-build 1.6.1 pyhc364b38_0
+    - python_abi 3.12 9_cp312
+    - pythran 0.19.0 pyh7428d3b_0
+    - setuptools 84.2.1 pyhe730653_0
+    - tk 8.6.13 h967ab96_4
+    - tomli 2.5.0 pyh5ded981_0
+    - tzdata 2026e h5d301ff_0
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 ha367084_41
+    - vc14_runtime 14.51.36247 habf1de7_41
+    - vcomp14 14.51.36247 habf1de7_41
+    - wheel 0.48.0 pyhd8ed1ab_0
+    - zipp 4.1.2 pyh5ded981_0
+    - zstd 1.5.7 h534d264_7
+  run:
+    - libblas >=3.9.0,<4.0a0
+    - libcblas >=3.9.0,<4.0a0
+    - liblapack >=3.9.0,<4.0a0
+    - numpy <2.8
+    - numpy >=1.25,<3
+    - numpy >=2.0.0
+    - python >=3.12,<3.13.0a0
+    - python_abi 3.12.* *_cp312
+    - ucrt >=10.0.20348.0
+    - vc >=14.3,<15
+    - vc14_runtime >=14.44.35208
+test:
+  requires:
+    - hypothesis
+    - pytest
+  imports:
+    - scipy
+    - scipy.cluster
+    - scipy.cluster.hierarchy
+    - scipy.cluster.vq
+    - scipy.constants
+    - scipy.datasets
+    - scipy.fft
+    - scipy.fftpack
+    - scipy.integrate
+    - scipy.interpolate
+    - scipy.io
+    - scipy.io.arff
+    - scipy.io.matlab
+    - scipy.io.wavfile
+    - scipy.linalg
+    - scipy.linalg.blas
+    - scipy.linalg.cython_blas
+    - scipy.linalg.cython_lapack
+    - scipy.linalg.interpolative
+    - scipy.linalg.lapack
+    - scipy.misc
+    - scipy.ndimage
+    - scipy.odr
+    - scipy.optimize
+    - scipy.signal
+    - scipy.signal.windows
+    - scipy.sparse
+    - scipy.sparse.csgraph
+    - scipy.sparse.linalg
+    - scipy.spatial
+    - scipy.spatial.distance
+    - scipy.spatial.transform
+    - scipy.special
+    - scipy.stats
+    - scipy.stats.contingency
+    - scipy.stats.distributions
+    - scipy.stats.mstats
+    - scipy.stats.qmc
+    - scipy.stats.sampling
+  commands:
+    - if exist %SP_DIR%\scipy\_lib\tests exit 1
+    - if exist %SP_DIR%\scipy\cluster\tests exit 1
+    - if exist %SP_DIR%\scipy\constants\tests exit 1
+    - if exist %SP_DIR%\scipy\datasets\tests exit 1
+    - if exist %SP_DIR%\scipy\fftpack\tests exit 1
+    - if exist %SP_DIR%\scipy\fft\tests exit 1
+    - if exist %SP_DIR%\scipy\integrate\tests exit 1
+    - if exist %SP_DIR%\scipy\interpolate\tests exit 1
+    - if exist %SP_DIR%\scipy\io\tests exit 1
+    - if exist %SP_DIR%\scipy\linalg\tests exit 1
+    - if exist %SP_DIR%\scipy\misc\tests exit 1
+    - if exist %SP_DIR%\scipy\ndimage\tests exit 1
+    - if exist %SP_DIR%\scipy\odr\tests exit 1
+    - if exist %SP_DIR%\scipy\optimize\tests exit 1
+    - if exist %SP_DIR%\scipy\signal\tests exit 1
+    - if exist %SP_DIR%\scipy\sparse\tests exit 1
+    - if exist %SP_DIR%\scipy\spatial\tests exit 1
+    - if exist %SP_DIR%\scipy\special\tests exit 1
+    - if exist %SP_DIR%\scipy\stats\tests exit 1
+    - if exist %SP_DIR%\scipy\_lib\_test_ccallback.cp312-win_amd64.pyd exit 1
+    - if exist %SP_DIR%\scipy\integrate\_test_multivariate.cp312-win_amd64.pyd exit
+      1
+    - if exist %SP_DIR%\scipy\io\_test_fortran.cp312-win_amd64.pyd exit 1
+    - if exist %SP_DIR%\scipy\ndimage\_ctest.cp312-win_amd64.pyd exit 1
+    - if exist %SP_DIR%\scipy\ndimage\_cytest.cp312-win_amd64.pyd exit 1
+    - if exist %SP_DIR%\scipy\special\_test_internal.cp312-win_amd64.pyd exit 1
+    - python -c "import scipy; throw_away_the_return_value = scipy.test()" > testlog
+    - python -c "import sys; lines=open('testlog').readlines(); sys.exit(0 if any('conda-forge
+      builds of' in x for x in lines) else 1)"
+    - (pytest --pyargs scipy || if !ERRORLEVEL! neq 0 exit 0) > testlog
+    - python -c "import sys; lines=open('testlog').readlines(); sys.exit(0 if any('conda-forge
+      builds of' in x for x in lines) else 1)"
+    - python -c "import sys; lines=open('testlog').readlines(); sys.exit(0 if any('========
+      1 failed' in x for x in lines) else 1)"
+about:
+  home: http://www.scipy.org/
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: Scientific Library for Python
+  description: 'SciPy is a Python-based ecosystem of open-source software for mathematics,
+
+    science, and engineering.
+
+    '
+  doc_url: http://www.scipy.org/docs.html
+  dev_url: https://github.com/scipy/scipy
+extra:
+  recipe-maintainers:
+    - h-vetinari
+    - jakirkham
+    - msarahan
+    - ocefpaf
+    - rgommers
+  feedstock-name: scipy
+  final: true
+  copy_test_source_files: true
+  flow_run_id: github_40191356320
+  remote_url: https://github.com/conda-forge/scipy-feedstock
+  sha: bb58733633c6745e712536193dca14eaae040ae5

@@ -1,0 +1,175 @@
+{
+  "name": "molecule-studio",
+  "version": "5.6.8",
+  "updateFeed": "https://github.com/FritzTiedemann/molecule-studio/releases/latest/download/molecule-studio-updates.json",
+  "updateDownloadBase": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v{version}/",
+  "updateFeedFallback": "https://molecule-studio.com/updates/molecule-studio-updates.json",
+  "updateServerBase": "https://molecule-studio.com/updates/",
+  "updateFeedKey": "MCowBQYDK2VwAyEAPJoTQm4e2eWFBVzlwCPEM3DMY/V2TOLHlJ/CIbrnW8Y=",
+  "description": "Lokales Windows-Zeichenprogramm für Moleküle und Reaktionsschemata",
+  "author": "Fritz Tiedemann",
+  "license": "EUPL-1.2",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node node_modules/typescript/bin/tsc --noEmit && node node_modules/vite/bin/vite.js build",
+    "check": "node scripts/check.cjs",
+    "desktop": "electron .",
+    "dist": "npm run build && node node_modules/electron-builder/cli.js --win nsis --x64 --publish never",
+    "dist:ml": "powershell -ExecutionPolicy Bypass -File scripts/build-ml-addon.ps1",
+    "test": "node --test tests/*.test.cjs",
+    "test:ui": "node scripts/test413.cjs",
+    "test:ui:full": "node scripts/test413.cjs --full",
+    "test:science": "runtime\\python\\python.exe tests/audit413_science.py"
+  },
+  "devDependencies": {
+    "3dmol": "^2.5.4",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/instrument-sans": "5.3.0",
+    "@phosphor-icons/react": "2.1.10",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "electron": "45.0.0",
+    "electron-builder": "^26.0.0",
+    "indigo-ketcher": "1.46.0",
+    "lucide-react": "^0.577.0",
+    "playwright": "1.62.1",
+    "prettier": "3.9.10",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.1.0"
+  },
+  "build": {
+    "appId": "org.moleculestudio.desktop",
+    "productName": "Molecule Studio",
+    "publish": null,
+    "artifactName": "MoleculeStudio-Setup-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop/**/*",
+      "!desktop/native/**",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "LICENSE",
+        "to": "licenses/Molecule-Studio-LICENSE-EUPL-1.2-EN.txt"
+      },
+      {
+        "from": "LIZENZ.txt",
+        "to": "licenses/Molecule-Studio-LIZENZ-EUPL-1.2-DE.txt"
+      },
+      {
+        "from": "chemistry",
+        "to": "chemistry",
+        "filter": [
+          "**/*",
+          "!**/__pycache__/**",
+          "!flower/train.py",
+          "!flower/eval_multiGPU.py",
+          "!flower/examples/**"
+        ]
+      },
+      {
+        "from": "runtime",
+        "to": "runtime",
+        "filter": [
+          "**/*",
+          "!**/__pycache__/**",
+          "!**/tests/**",
+          "!prediction/**",
+          "!prediction-model/**",
+          "!reaction-models/**",
+          "!reaction-deps/**",
+          "!quantum/include/**",
+          "!quantum/libs/**",
+          "!quantum/python*.pdb",
+          "!quantum/Library/include/**",
+          "!quantum/Library/lib/**/*.lib",
+          "!quantum/Library/lib/**/*.a",
+          "!quantum/Library/lib/cmake/**",
+          "!quantum/Library/lib/pkgconfig/**",
+          "!quantum/Library/share/cmake/**",
+          "!quantum/Library/bin/*.pdb",
+          "!quantum/conda-meta/**",
+          "!quantum/Lib/site-packages/pip/**",
+          "!quantum/Lib/site-packages/setuptools/**",
+          "!quantum/Library/bin/mkl_blacs*",
+          "!quantum/Library/bin/mkl_scalapack*",
+          "!quantum/Library/bin/mkl_cdft*",
+          "!quantum/Library/bin/mkl_tbb_thread*",
+          "!quantum/Library/bin/mkl_sequential*"
+        ]
+      },
+      {
+        "from": "licenses",
+        "to": "licenses"
+      },
+      {
+        "from": "docs",
+        "to": "docs"
+      },
+      {
+        "from": "build/bin",
+        "to": "bin",
+        "filter": [
+          "OfficeClipboard.exe",
+          "StudioUpdater.exe"
+        ]
+      }
+    ],
+    "fileAssociations": [
+      {
+        "ext": "molstudio",
+        "name": "Molecule Studio Projekt",
+        "description": "Molecule-Studio-Projekt",
+        "icon": "build/icon.ico",
+        "role": "Editor"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signExecutable": false
+    },
+    "nsis": {
+      "useZip": true,
+      "differentialPackage": false,
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerLanguages": [
+        "en_US",
+        "de_DE"
+      ],
+      "displayLanguageSelector": false,
+      "warningsAsErrors": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "shortcutName": "Molecule Studio",
+      "include": "build/installer.nsh"
+    },
+    "compression": "normal",
+    "asar": true,
+    "afterSign": "build/after-sign.cjs"
+  }
+}

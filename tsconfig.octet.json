@@ -1,0 +1,34 @@
+{
+  "//": "Type check of the drawing editor fork (octet/) as Molecule Studio builds it. Run: scripts/node.cmd node_modules/typescript/bin/tsc -p tsconfig.octet.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noImplicitAny": false,
+    "noEmit": true,
+    "allowJs": true,
+    "checkJs": false,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "types": ["vite/client"],
+    "paths": {
+      "@studio/language": ["./src/app-language.ts"],
+      "@studio/settings-language": ["./src/octet-settings-language.ts"],
+      "@studio/octet-labels": ["./src/octet-labels.ts"],
+      "@studio/octet-page-language": ["./src/octet-page-language.ts"],
+      "@studio/octet-notices": ["./src/octet-notices.ts"],
+      "@studio/switch": ["./src/StudioSwitch.tsx"],
+      "@studio/atom-mark-contour": ["./src/atom-mark-contour.ts"],
+      "@tauri-apps/api/core": ["./src/octet-platform.d.ts"],
+      "@tauri-apps/api/window": ["./src/octet-platform.d.ts"],
+      "@tauri-apps/api/webviewWindow": ["./src/octet-platform.d.ts"]
+    }
+  },
+  "include": ["octet/src", "octet-host"],
+  "exclude": ["octet/src/**/*.check.ts", "octet/src/**/*.test.ts", "octet/src/main.tsx", "octet/src/App.tsx", "octet/src/About.tsx", "octet/src/crashlog.ts"]
+}

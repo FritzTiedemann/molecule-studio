@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/duerrsimon/bioicons",
+  "commit": "d29e766ea7580b8063c4f47b29e872db40a4d979",
+  "assets": {
+    "flask": {
+      "path": "static/icons/cc-0/Chemistry/OpenClipart/round-bottomed-flask-1-250ml.svg",
+      "license": "CC0-1.0",
+      "author": "OpenClipart"
+    },
+    "erlenmeyer": {
+      "path": "static/icons/cc-0/Lab_apparatus/Xavax/1000_ml_Erlenmeyer_flask.svg",
+      "license": "CC0-1.0",
+      "author": "Xavax"
+    },
+    "beaker": {
+      "path": "static/icons/cc-0/Lab_apparatus/Xavax/Beakers.svg",
+      "license": "CC0-1.0",
+      "author": "Xavax"
+    },
+    "stand": {
+      "path": "static/icons/cc-0/Lab_apparatus/OpenClipart/laboratory-stands.svg",
+      "license": "CC0-1.0",
+      "author": "OpenClipart"
+    },
+    "thermometer": {
+      "path": "static/icons/cc-0/General_items/kehan/thermometer.svg",
+      "license": "CC0-1.0",
+      "author": "kehan"
+    },
+    "distillation": {
+      "path": "static/icons/cc-0/Lab_apparatus/OpenClipart/distillation.svg",
+      "license": "CC0-1.0",
+      "author": "OpenClipart"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+Local quantum chemistry dependencies (official PyPI wheels):
+PySCF 2.14.0 — Apache License 2.0 — https://pyscf.org/ — https://pypi.org/project/pyscf/2.14.0/
+SciPy 1.18.1 — BSD and bundled library notices — https://scipy.org/
+h5py 3.16.0 — BSD and bundled LZF notices — https://www.h5py.org/
+Unmodified packages and full license texts are included in Resources/quantumdeps and the respective *.dist-info license directories. PySCF performs RHF/STO-3G calculations; Studio computes Lowdin atom contributions and marching-tetrahedra isosurfaces from the resulting wavefunction.

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molecule Studio – Handbuch</title>
+<style>
+  :root { --ink:#1d2730; --muted:#5b6b76; --line:#d9e2e7; --accent:#11706f; --bg:#fbfcfd; --code:#eef3f5; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e3eaee; --muted:#a5b3bb; --line:#33424b; --accent:#5cc2bf; --bg:#141b20; --code:#1f2a31; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; } h2 { margin-top: 2.2em; padding-top: .6em; border-top: 1px solid var(--line); }
+  h3 { margin-bottom: .3em; } p.lead { color: var(--muted); margin-top: 0; }
+  nav ol { columns: 2; padding-left: 1.2em; } a { color: var(--accent); }
+  kbd { font: 13px/1 Consolas, monospace; background: var(--code); border: 1px solid var(--line); border-radius: 4px; padding: 2px 5px; }
+  table { border-collapse: collapse; width: 100%; } td, th { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .note { border-left: 3px solid var(--accent); padding: 4px 12px; background: var(--code); }
+  @media (max-width: 600px) { nav ol { columns: 1; } }
+</style>
+</head>
+<body><main>
+<h1>Molecule Studio</h1>
+<p class="lead">Handbuch für Version 5.6 · Moleküle und Reaktionsschemata zeichnen, prüfen, berechnen und veröffentlichen</p>
+
+<nav><ol>
+  <li><a href="#start">Erste Schritte</a></li>
+  <li><a href="#zeichnen">Zeichnen</a></li>
+  <li><a href="#speichern">Speichern, Verlauf und Wiederherstellung</a></li>
+  <li><a href="#analyse">Strukturen untersuchen</a></li>
+  <li><a href="#reaktionen">Reaktionsschemata</a></li>
+  <li><a href="#export">Exportieren, Kopieren und Drucken</a></li>
+  <li><a href="#ki">KI-Funktionen</a></li>
+  <li><a href="#tasten">Tastenkürzel</a></li>
+  <li><a href="#probleme">Wenn etwas nicht klappt</a></li>
+</ol></nav>
+
+<h2 id="start">1. Erste Schritte</h2>
+<p>Nach dem Start ist ein neues Projekt mit einem leeren Molekül geöffnet. Links steht die <b>Projektleiste</b> mit Molekülen, Schemata und Ordnern. In der Mitte liegt die <b>Zeichenfläche</b> mit der Werkzeugpalette. Oben findest du Suche, Elemente, Strukturfunktionen, 3D und Spektren. Die <b>Statusleiste</b> unten zeigt Speicherstand, Summenformel, Molmasse und das Ergebnis der Strukturprüfung.</p>
+<ul>
+  <li><b>Projekt öffnen:</b> <kbd>Strg</kbd>+<kbd>O</kbd> oder <i>Speichern ▾ → Zuletzt geöffnet</i>. Ein Doppelklick auf eine <code>.molstudio</code>-Datei öffnet sie ebenfalls.</li>
+  <li><b>Neues Projekt:</b> <kbd>Strg</kbd>+<kbd>N</kbd>. Bei ungespeicherten Änderungen fragt das Programm, ob gespeichert oder verworfen werden soll.</li>
+  <li><b>Struktur aus Name oder SMILES:</b> <i>Suche</i> öffnen, z. B. „Aspirin“ oder <code>CCO</code> eingeben und übernehmen.</li>
+</ul>
+
+<h2 id="zeichnen">2. Zeichnen</h2>
+<p>Die Palette enthält Bindungen, Ketten, Ringe, Vorlagen, Ladungen, Pfeile, Formen, Klammern, Text und den Radierer. Die Palette enthält nur Zeichenwerkzeuge; in Reaktionsschemata kommt der Katalysezyklus hinzu, DC-Platte und Tabelle stehen dort im Menü der Formen. Werkzeuge zum Untersuchen starten aus dem Fenster: Massenspektrum und Fragmentierung unter <i>Analyse → Mehr</i>, Retrosynthese und Synthese unter <i>Reaktion → Mehr</i>, Atomzuordnung von Hand unter <i>Reaktion → Atomzuordnung</i>; eine Leiste über der Zeichnung erklärt den Schritt, „Fertig“ beendet ihn. Ein erneuter Klick auf ein aktives Werkzeug oder langes Drücken zeigt Varianten. Ein Element wählst du über <i>Elemente</i> (Periodensystem). Alle Bausteine (Ringe, Aminosäuren, Zucker, Liganden, Metallocene, Komplexe und eigene Vorlagen) liegen im Vorlagen-Werkzeug der Palette. Tastenkürzel für die Werkzeuge stehen unter <i>Einstellungen → Tastatur</i>. Ein Rechtsklick öffnet das Kontextmenü der angeklickten Auswahl; es enthält nur, was auf das Angeklickte wirkt (bearbeiten, drehen, anordnen, Darstellung, Kopieren als, löschen). Analysen und Suche stehen in der Leiste. Die Trennlinien zwischen Projektleiste, Zeichnung und Seitenbereich lassen sich mit der Maus ziehen; ein Doppelklick stellt die Standardbreite wieder her.</p>
+<p><i>Zeichnung → Zeichnung einpassen</i> (<kbd>Strg</kbd>+<kbd>0</kbd>) zeigt die ganze Zeichnung (oder die Auswahl) groß, mit einem Drittel ihrer Größe als Rand. <i>Rechtsklick → Auf der Seite zentrieren</i> holt die Mitte aller Strukturen in die Mitte, ohne den Zoom zu ändern. <kbd>Strg</kbd>+<kbd>1</kbd> zeigt die Originalgröße. Die Größe der gesamten Oberfläche (Schrift, Knöpfe) änderst du mit <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Plus</kbd> / <kbd>Minus</kbd>, zurück mit <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>0</kbd>.</p>
+
+<h2 id="speichern">3. Speichern, Verlauf und Wiederherstellung</h2>
+<ul>
+  <li><b>Automatisch speichern:</b> Sobald ein Projekt einen Speicherort hat, speichert es sich etwa eine Sekunde nach jeder Änderung.</li>
+  <li><b>Projektverlauf</b> (<i>Speichern ▾ → Projektverlauf</i>): Jedes manuelle Speichern (<kbd>Strg</kbd>+<kbd>S</kbd>) legt einen wiederherstellbaren Stand an. Beim automatischen Speichern entsteht höchstens alle 10 Minuten ein Stand. Ältere Stände werden auf einen pro Stunde und später einen pro Tag ausgedünnt (bis zu 60 Tage).</li>
+  <li><b>Absturzschutz:</b> Ungespeicherte Änderungen werden zusätzlich als Wiederherstellungsdaten abgelegt, auch wenn das Speichern fehlschlägt (z. B. bei einem abgezogenen USB-Stick). Beim nächsten Start sind sie wieder da.</li>
+  <li><b>Externe Änderungen:</b> Wurde die Datei außerhalb des Programms verändert, überschreibt Molecule Studio sie nicht, sondern bittet um „Speichern unter“.</li>
+</ul>
+<p class="note">Projekte gehören in einen eigenen Dokumentordner, nicht in den Programmordner. Für wichtige Arbeiten zusätzlich eine Sicherung anlegen.</p>
+
+<h2 id="analyse">4. Strukturen untersuchen</h2>
+<table>
+  <tr><th>Funktion</th><th>Wo</th><th>Hinweis</th></tr>
+  <tr><td>Formel, Masse, Prüfung</td><td>Statusleiste (immer sichtbar)</td><td>Formale Prüfung von Valenz, Ladung und Wasserstoffen</td></tr>
+  <tr><td>Überblick: Formel, Massen, Ringe, Stereozentren, logP, TPSA, Lipinski</td><td>Analyse → Überblick</td><td>Rechnet sich nach jeder Änderung neu</td></tr>
+  <tr><td>Namen und Identität</td><td>Analyse → Namen</td><td>Lokale Benennung, Online-Abgleich nur auf Knopfdruck</td></tr>
+  <tr><td>Stoffeigenschaften</td><td>Analyse → Eigenschaften</td><td>Massen, Elementaranalyse, tPSA, logP, logS, pKa, H-Brücken-Donoren und -Akzeptoren, drehbare Bindungen, Lipinski-Regel. Schätzwerte sind gekennzeichnet.</td></tr>
+  <tr><td>Varianten, Mesomerie, Tautomere</td><td>Analyse → Mehr → Varianten und Mesomerie</td><td></td></tr>
+  <tr><td>Oxidationszahlen, Partialladungen, Koordination</td><td>Analyse → Mehr</td><td>Werden mit der Zeichnung exportiert</td></tr>
+  <tr><td>3D, Orbitale, Oberflächenpotential</td><td>Analyse → 3D</td><td>Quantenchemie (RHF, Psi4) lokal auf dem Rechner, bis 96 Atome. Neben dem 3D-Bild stehen die Energieniveaus – dort wählt man das Orbital; jedes Niveau trägt seinen Typ (σ, π, n, π*, σ*), entartete Orbitale stehen nebeneinander und lassen sich gemeinsam zeigen. Ein Atom im 3D-Bild anklicken (erneuter Klick wählt es ab): Daneben erscheinen seine Elektronenpaare (freie Paare und Bindungen) mit Energie; ein Klick zeigt das Orbital, in dem sich das Paar aufhält, und die Karte in der Seitenleiste nennt die Molekülorbitale, in denen es steckt. Unter „Molekülorbitale“ sind Niveaus ohne Anteil am Atom blass; zwei verbundene Atome (Strg+Klick) färben sie grün (bindend) oder rot (antibindend). Knotenflächen (grau, zwischen den Lappen) und ein zweites Orbital als Gitternetz lassen sich einblenden. Orbitale werden automatisch mit 6-31G(d) gerechnet. Die Ansicht lässt sich am Griff unten größer ziehen.</td></tr>
+  <tr><td>NMR-Vorhersage, Messspektren</td><td>Analyse → Spektren</td><td>¹H/¹³C-Vorhersage zur Orientierung, JCAMP-DX/SPC einlesen. OH-, NH- und COOH-Protonen: typische Werte je Stoffklasse und Lösungsmittel (stark konzentrationsabhängig)</td></tr>
+  <tr><td>Fischer, Newman, Sessel</td><td>Analyse → Mehr → Fischer, Newman, Ringe</td><td></td></tr>
+  <tr><td>Massenspektrum, Fragmentierung, R/S-Deskriptoren</td><td>Analyse → Mehr → Auf der Zeichnung</td><td>Linie quer durch die Bindungen ziehen; Fragmente mit m/z, Isotopenmuster und HRMS</td></tr>
+</table>
+<p class="note">Berechnete und geschätzte Werte sind Näherungen. Sie ersetzen keine Messung und keine fachliche Prüfung.</p>
+
+<h2 id="reaktionen">5. Reaktionsschemata</h2>
+<p>Ein Schema enthält Strukturkopien, Pfeile, Plus-Zeichen, Texte und Bedingungen. Der Knopf <i>Reaktion</i> öffnet die Reiter Reaktion und Mechanismus (Rollen wie Edukt, Produkt, Reagenz, Katalysator; mit KI auch Mechanismus und Vorhersage), Bilanz, Mengen und Ausbeute sowie Atomzuordnung. <i>Analyse</i> untersucht im Schema die markierte Struktur; ist keine markiert, wählst du sie aus einer Liste. Anordnen und Schema-Layouts stehen unter <i>Zeichnung</i>. Elektronenpfeile docken an Atome und Bindungen an. <kbd>Umschalt</kbd> pausiert das Andocken.</p>
+
+<h2 id="export">6. Exportieren, Kopieren und Drucken</h2>
+<ul>
+  <li><b>In Word oder PowerPoint einfügen:</b> Struktur auswählen, <kbd>Strg</kbd>+<kbd>C</kbd>, in Word oder PowerPoint <kbd>Strg</kbd>+<kbd>V</kbd>. Die Zeichnung erscheint als scharfe Vektorgrafik in ihrer echten Größe (wie in einer Fachzeitschrift) und lässt sich dort beliebig vergrößern. Die ganze Zeichnung kopiert im Exportbereich <i>Für Word und PowerPoint kopieren</i>. ChemDraw fügt dieselbe Auswahl als bearbeitbare Struktur ein.</li>
+  <li><b>Später bearbeiten:</b> Die Abbildung trägt die Struktur in sich. Abbildung in Word anklicken, <kbd>Strg</kbd>+<kbd>C</kbd>, in Molecule Studio <kbd>Strg</kbd>+<kbd>V</kbd>: Die Struktur ist wieder bearbeitbar. Danach erneut kopieren und in Word über die alte Abbildung einfügen. Exportierte SVG-, PNG- und EMF-Dateien öffnest du über <i>Öffnen</i> ebenfalls wieder als Zeichnung.</li>
+  <li><b>Exportieren</b> (<kbd>Strg</kbd>+<kbd>E</kbd>): <b>SVG</b> (Standard; Vektorgrafik für Word und PowerPoint ab 2019 bzw. Microsoft 365, Inkscape, Webseiten), <b>PNG</b> (standardmäßig 600 dpi), <b>PDF</b> (Vektorgrafik für Druck und LaTeX), <b>EMF</b> (ältere Office-Versionen, LibreOffice) und <b>JPEG</b>. Unter <i>Vorlage</i> stehen fertige Einstellungen bereit, etwa „Word-Bericht“, „Fachzeitschrift“, „PowerPoint-Folie“, „Poster“ und „Webseite“. Bis zu zwölf Zeichnungen passen auf eine A4-Seite.</li>
+  <li><b>Chemiedateien:</b> MOL, SDF, SMILES, RXN, CDXML, CDX (ChemDraw) und OCT; Öffnen mit <kbd>Strg</kbd>+<kbd>O</kbd>. SDF- und SMILES-Dateien mit mehreren Strukturen werden zu Molekülen des Projekts; unlesbare Einträge werden übersprungen und genannt.</li>
+  <li><b>Kopieren als</b> (Rechtsklick auf die Auswahl → <i>Kopieren als</i>): SMILES, InChI, InChIKey, MOL (V3000/V2000) oder CDXML für Datenbanken, Moodle oder Protokolle.</li>
+  <li><b>Drucken</b> (<kbd>Strg</kbd>+<kbd>P</kbd>): druckt die geöffnete Zeichnung über den Windows-Druckdialog.</li>
+</ul>
+
+<h2 id="ki">7. KI-Funktionen (optional)</h2>
+<p>Die KI-Funktionen bestehen aus zwei unabhängigen Teilen. Beide sind freiwillig, und ohne sie funktioniert alles andere.</p>
+<ol>
+  <li><b>KI-Reaktionsmodelle:</b> lokale Reaktionsvorhersage (FlowER, sagt Elektronenflüsse und Mechanismusschritte voraus) und Vorläufersuche (Retrosynthese). Installieren, aktualisieren und entfernen unter <i>Einstellungen → KI</i>; alternativ mit <code>MoleculeStudio-KI-Reaktionsmodelle-Setup.exe</code>.</li>
+  <li><b>KI-Sprachassistent:</b> bewertet Reaktionsmechanismen im Reaktionsplaner und prüft Strukturen, Namen und Polarität. Einrichten unter <i>Einstellungen → KI</i>, entweder als lokales Modell (Download im Programm, etwa 5 GB) oder mit einem Online-Anbieter über einen eigenen API-Schlüssel.</li>
+</ol>
+<p>Die KI-Funktionen stehen dort, wo sie gebraucht werden: <i>Analyse → Prüfung</i>, <i>Analyse → Namen</i>, <i>Analyse → Mehr → Partialladungen</i> und <i>Reaktion → Reaktion und Mechanismus</i>. Fehlt der nötige Teil, bietet der Reiter die Einrichtung an. Downloads laufen im Hintergrund (Anzeige in der Statusleiste), abgebrochene Downloads werden fortgesetzt, und Aktualisierungen laden nur, was sich geändert hat.</p>
+<p class="note">Ein Sprachmodell ist kein Beweis chemischer Plausibilität. Vorschläge immer fachlich prüfen.</p>
+
+<h2 id="tasten">8. Tastenkürzel</h2>
+<table>
+  <tr><td><kbd>Strg</kbd>+<kbd>N</kbd> / <kbd>O</kbd> / <kbd>S</kbd></td><td>Neues Projekt / Öffnen / Speichern</td></tr>
+  <tr><td><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>S</kbd></td><td>Speichern unter</td></tr>
+  <tr><td><kbd>Strg</kbd>+<kbd>E</kbd> / <kbd>P</kbd></td><td>Exportieren / Drucken</td></tr>
+  <tr><td><kbd>Strg</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd></td><td>Rückgängig / Wiederholen</td></tr>
+  <tr><td><kbd>Strg</kbd>+<kbd>X</kbd> / <kbd>C</kbd> / <kbd>V</kbd> / <kbd>A</kbd></td><td>Ausschneiden / Kopieren / Einfügen / Alles auswählen</td></tr>
+  <tr><td><kbd>Strg</kbd>+<kbd>0</kbd> / <kbd>1</kbd></td><td>Zeichnung einpassen / Originalgröße</td></tr>
+  <tr><td><kbd>Strg</kbd>+<kbd>+</kbd> / <kbd>-</kbd></td><td>Zeichnung vergrößern / verkleinern</td></tr>
+  <tr><td><kbd>Strg</kbd>+<kbd>K</kbd></td><td>Befehl suchen (alle Werkzeuge und Menübefehle per Name)</td></tr>
+  <tr><td><kbd>Strg</kbd>+<kbd>,</kbd></td><td>Einstellungen</td></tr>
+  <tr><td><kbd>F1</kbd></td><td>Hilfe im Programm</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Laufende Platzierung oder Eingabe abbrechen</td></tr>
+</table>
+<p>Zeichenwerkzeuge (Mauszeiger nicht über einem Atom oder einer Bindung – dort ändern Buchstaben das Atom):
+<kbd>Leertaste</kbd> Auswählen, <kbd>X</kbd> Bindung, <kbd>Umschalt</kbd>+<kbd>X</kbd> Kette, <kbd>R</kbd> Ring, <kbd>J</kbd> Benzol,
+<kbd>V</kbd> Vorlage, <kbd>P</kbd> Peptid, <kbd>E</kbd> Pfeil, <kbd>Umschalt</kbd>+<kbd>E</kbd> Ladungen und Symbole,
+<kbd>F</kbd> Form, <kbd>Umschalt</kbd>+<kbd>T</kbd> Klammern, <kbd>T</kbd> Text, <kbd>Umschalt</kbd>+<kbd>R</kbd> Radierer
+(ein Klick in die Mitte eines Rings löscht den Ring). Ändern lässt sich die Belegung unter <i>Einstellungen → Tastatur</i>.</p>
+<p><b>Sequenzen (Peptid, RNA, DNA):</b> Mit <kbd>P</kbd> und einem Klick auf die Zeichenfläche öffnet sich ein Feld für
+den Einbuchstabencode (z. B. <code>DRVYIHPF</code> oder bei DNA <code>GATTACA</code>). Darunter lassen sich Art, Enden
+(N-Acetyl/C-Amid bzw. 5′-/3′-Phosphat) und die Kurzschreibweise (Ala–Cys …) wählen; beim Tippen stehen dort Länge,
+Summenformel, Masse und – je nach Art – Ladung bei pH 7, pI, ε₂₈₀, GC-Gehalt und eine geschätzte Schmelztemperatur.
+Für DNA/RNA gibt es „Gegenstrang“ und „In Peptid übersetzen“. <kbd>Enter</kbd> zeichnet die Kette (bis 60 Aminosäuren
+bzw. 30 Nukleotide). Die Kennzahlen sind übliche Näherungen.</p>
+
+<h2 id="probleme">9. Wenn etwas nicht klappt</h2>
+<ul>
+  <li><b>„Die Datei wurde außerhalb des Programms geändert“:</b> mit <i>Speichern unter</i> als Kopie speichern und dann vergleichen.</li>
+  <li><b>„Speichern fehlgeschlagen“:</b> Ist die Datei schreibgeschützt oder das Laufwerk getrennt? Deine Änderungen sind als Wiederherstellungsdaten gesichert. Speichere mit <i>Speichern unter</i> an einem anderen Ort.</li>
+  <li><b>Speicherplatz:</b> <i>Einstellungen → Speicher</i> zeigt Cache, Verlauf und Modelle und kann den Cache leeren.</li>
+  <li><b>Updates:</b> Beim Start meldet Molecule Studio neue Versionen (abschaltbar). Das Update lädt im Hintergrund nur die geänderten Programmteile und wird beim Beenden installiert (oder sofort mit „Jetzt neu starten“ in der Statusleiste). Jede Datei wird vorher anhand ihrer Prüfsumme kontrolliert; schlägt etwas fehl, bleibt die bisherige Version erhalten. <i>Einstellungen → Updates</i> listet alle Versionen, auch ältere (als vollständiges Setup). Ist GitHub nicht erreichbar, bietet derselbe Bereich „Fallback-Update prüfen“ an: Dann kommen Versionsliste und Dateien vom Ersatzserver; die Liste wird nur mit gültiger Signatur angenommen.</li>
+  <li><b>Die Oberfläche wurde neu geladen:</b> Nach einem internen Fehler lädt Molecule Studio die Oberfläche neu und übernimmt ungespeicherte Änderungen. Bitte die Zeichnung prüfen und speichern. Für eine Fehlermeldung hilft <i>Hilfe (?, oben rechts, oder F1) → Fehlerprotokoll anzeigen</i>.</li>
+  <li><b>Windows-Warnung beim Installieren:</b> Das Setup ist nicht mit einem Herausgeberzertifikat signiert. Unter „Weitere Informationen → Trotzdem ausführen“ kannst du es dennoch starten.</li>
+</ul>
+</main></body>
+</html>

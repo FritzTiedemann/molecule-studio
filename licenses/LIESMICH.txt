@@ -1,0 +1,22 @@
+Molecule Studio – Lizenz, Komponenten und Herkunft
+
+Molecule Studio: © 2026 Fritz Tiedemann, lizenziert unter der EUPL-1.2 (European Union Public Licence),
+siehe Molecule-Studio-LIZENZ-EUPL-1.2-DE.txt bzw. Molecule-Studio-LICENSE-EUPL-1.2-EN.txt. Alle Sprachfassungen
+der EUPL sind gleichwertig. Der Quelltext ist öffentlich: https://github.com/FritzTiedemann/molecule-studio
+
+
+Die enthaltenen Fremdkomponenten behalten ihre jeweiligen Lizenzen.
+components.json nennt installierte Versionen, Paket-URLs und Prüfsummen.
+Java: runtime/java/legal; Python: runtime/python/LICENSE.txt.
+RDKit/NumPy/SciPy/Pillow: runtime/python/Lib/site-packages/*dist-info.
+Psi4 und Abhängigkeiten: conda/ und runtime/quantum/Library/share.
+Die Psi4-Anbindung in chemistry/quantum.py und qm_worker.py ist ein eigener Adapter.
+Psi4-Quellcode: https://github.com/psi4/psi4/tree/v1.11
+Paketrezepte und Quellverweise stehen in den mitgelieferten conda/*/recipe-Dateien.
+Die vollständigen Laufzeiten sind austauschbar; keine Systeminstallation wird benötigt.
+Für die Rechte am übernommenen Erstprojekt gelten dessen bestehende Rechte.
+Es wird keine Lizenz an fremden Marken oder kommerziellen Zeichenprogrammen beansprucht.
+
+FlowER: chemistry/flower/LICENSE und FlowER-MIT.txt; veröffentlichte Modellgewichte https://doi.org/10.6084/m9.figshare.32513667 (MIT).
+PyTorch und Modellabhängigkeiten: runtime/prediction/*dist-info/licenses bzw. LICENSE-Dateien.
+Die Adapter für kleine CPU-Batches, Zielprüfung und Zeichnungen sind eigene Ergänzungen. Keine Gewähr für Modellvorhersagen.

@@ -1,0 +1,199 @@
+# This file created by conda-build 26.7.1
+# meta.yaml template originally from:
+# D:\a\1\s\recipe, last modified Thu Sep 24 09:49:38 2026
+# ------------------------------------------------
+
+package:
+  name: libhwloc
+  version: 2.15.0
+source:
+  url: https://www.open-mpi.org/software/hwloc/v2.15/downloads/hwloc-2.15.0.tar.gz
+  sha256: f54bbdfc9f8015308c2e7bbab3e7789e47436a4a016689e5749a0c35d6877619
+build:
+  number: '1001'
+  string: default_hae90fe0_1001
+  run_exports:
+    - libhwloc >=2.15.0,<2.15.1.0a0
+  track_features: null
+requirements:
+  build:
+    - autotools_clang_conda 0.0.14 hb87d2c3_2
+    - bzip2 1.0.8 h0ad9c76_10
+    - ca-certificates 2026.7.22 h4c7d964_0
+    - clang 22.1.8 default_nocfg_hbb9487a_2
+    - clang-22 22.1.8 default_hac490eb_2
+    - clangxx 22.1.8 default_nocfg_hbb9487a_2
+    - cmake 4.4.3 hde52c71_0
+    - compiler-rt22 22.1.8 h49e36cd_2
+    - compiler-rt22_win-64 22.1.8 h49e36cd_2
+    - icu 78.3 h5112557_2
+    - krb5 1.22.2 h719d79b_2
+    - libcurl 8.22.0 hdb0ef4a_0
+    - libexpat 2.8.4 hac47afa_0
+    - libiconv 1.18 hc1393d2_3
+    - libllvm22 22.1.8 h830ff33_3
+    - liblzma 5.8.3 hfd05255_1
+    - libpsl 0.23.1 h9b16d47_1
+    - libssh2 1.11.1 h734d217_1
+    - libuv 1.52.1 h6a83c73_1
+    - libxml2 2.15.4 he095d88_0
+    - libxml2-16 2.15.4 h3cfd58e_0
+    - libzlib 1.3.2 hfd05255_3
+    - lld 23.1.2 he13e66b_0
+    - llvm-openmp 23.1.2 h49e36cd_0
+    - llvm-tools 22.1.8 he5be12e_3
+    - m2-autoconf 2.71.3 hc364b38_6
+    - m2-automake-wrapper 20240607.1 hc364b38_6
+    - m2-automake1.11 1.11.6.6 hc364b38_6
+    - m2-automake1.12 1.12.6.6 hc364b38_6
+    - m2-automake1.13 1.13.4.7 hc364b38_6
+    - m2-automake1.14 1.14.1.6 hc364b38_6
+    - m2-automake1.15 1.15.1.4 hc364b38_6
+    - m2-automake1.16 1.16.5.1 hc364b38_6
+    - m2-automake1.17 1.17.1 hc364b38_6
+    - m2-base 2022.06.1 hc364b38_6
+    - m2-bash 5.2.037.2 hc364b38_6
+    - m2-bash-completion 2.16.0.1 hc364b38_6
+    - m2-brotli 1.1.0.2 hc364b38_6
+    - m2-bsdtar 3.7.9.1 hc364b38_6
+    - m2-bzip2 1.0.8.4 hc364b38_6
+    - m2-ca-certificates 20241223.1 hc364b38_6
+    - m2-conda-epoch 20250515 0_x86_64
+    - m2-coreutils 8.32.5 hc364b38_6
+    - m2-curl 8.9.1.1 hc364b38_6
+    - m2-dash 0.5.12.1 hc364b38_6
+    - m2-db 6.2.32.5 hc364b38_6
+    - m2-diffutils 3.12.1 hc364b38_6
+    - m2-file 5.46.2 hc364b38_6
+    - m2-filesystem 2025.02.23.1 hc364b38_10
+    - m2-findutils 4.9.0.3 hc364b38_6
+    - m2-gawk 5.3.2.1 hc364b38_6
+    - m2-gcc-libs 13.3.0.1 hc364b38_6
+    - m2-gdbm 1.25.1 hc364b38_6
+    - m2-getent 2.18.90.5 hc364b38_6
+    - m2-gmp 6.3.0.1 hc364b38_6
+    - m2-grep 1!3.0.7 hc364b38_6
+    - m2-gzip 1.14.1 hc364b38_6
+    - m2-heimdal-libs 7.8.0.5 hc364b38_6
+    - m2-inetutils 2.5.2 hc364b38_6
+    - m2-info 7.2.1 hc364b38_6
+    - m2-less 668.1 hc364b38_6
+    - m2-libargp 20241207.1 hc364b38_6
+    - m2-libbz2 1.0.8.4 hc364b38_6
+    - m2-libcurl 8.9.1.1 hc364b38_6
+    - m2-libdb 6.2.32.5 hc364b38_6
+    - m2-libedit 20240808_3.1.1 hc364b38_6
+    - m2-libexpat 2.7.1.1 hc364b38_6
+    - m2-libffi 3.4.8.1 hc364b38_6
+    - m2-libgdbm 1.25.1 hc364b38_6
+    - m2-libgnutls 3.8.9.1 hc364b38_6
+    - m2-libhogweed 3.9.1.1 hc364b38_6
+    - m2-libiconv 1.18.1 hc364b38_6
+    - m2-libidn2 2.3.8.1 hc364b38_6
+    - m2-libintl 0.22.5.1 hc364b38_6
+    - m2-libltdl 2.5.4.1 hc364b38_6
+    - m2-liblz4 1.9.4.1 hc364b38_6
+    - m2-liblzma 5.8.1.1 hc364b38_6
+    - m2-libnettle 3.9.1.1 hc364b38_6
+    - m2-libnghttp2 1.65.0.1 hc364b38_6
+    - m2-libopenssl 3.5.0.1 hc364b38_6
+    - m2-libp11-kit 0.25.5.2 hc364b38_6
+    - m2-libpcre 8.45.5 hc364b38_6
+    - m2-libpcre2_8 10.45.1 hc364b38_6
+    - m2-libpsl 0.21.5.2 hc364b38_6
+    - m2-libreadline 8.2.013.1 hc364b38_6
+    - m2-libsqlite 3.49.1.2 hc364b38_6
+    - m2-libssh2 1.11.1.1 hc364b38_6
+    - m2-libtasn1 4.20.0.1 hc364b38_6
+    - m2-libtool 2.5.4.1 hc364b38_6
+    - m2-libunistring 1.3.1 hc364b38_6
+    - m2-libutil-linux 2.40.2.2 hc364b38_6
+    - m2-libxcrypt 4.4.38.1 hc364b38_6
+    - m2-libzstd 1.5.7.1 hc364b38_6
+    - m2-m4 1.4.19.2 hc364b38_6
+    - m2-make 4.4.1.2 hc364b38_6
+    - m2-mintty 1!3.7.8.1 hc364b38_6
+    - m2-mpfr 4.2.2.1 hc364b38_6
+    - m2-msys2-keyring 1!20250214.1 hc364b38_6
+    - m2-msys2-launcher 1.5.3 hc364b38_6
+    - m2-msys2-runtime 3.6.1.4 hc364b38_6
+    - m2-nano 8.4.1 hc364b38_6
+    - m2-ncurses 6.5.20240831.2 hc364b38_6
+    - m2-openssl 3.5.0.1 hc364b38_6
+    - m2-p11-kit 0.25.5.2 hc364b38_6
+    - m2-perl 5.38.4.2 hc364b38_6
+    - m2-rebase 4.5.0.4 hc364b38_6
+    - m2-sed 4.9.1 hc364b38_6
+    - m2-tar 1.35.2 hc364b38_6
+    - m2-time 1.9.3 hc364b38_6
+    - m2-tzcode 2025b.1 hc364b38_6
+    - m2-unzip 6.0.3 hc364b38_6
+    - m2-util-linux 2.40.2.2 hc364b38_6
+    - m2-wget 1.25.0.1 hc364b38_6
+    - m2-which 2.23.4 hc364b38_6
+    - m2-zip 3.0.4 hc364b38_6
+    - m2-zlib 1.3.1.1 hc364b38_6
+    - m2-zstd 1.5.7.1 hc364b38_6
+    - openssl 3.6.4 hf411b9b_0
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 ha367084_41
+    - vc14_runtime 14.51.36247 habf1de7_41
+    - vcomp14 14.51.36247 habf1de7_41
+    - vs2022_win-64 19.44.35207 ha74f236_41
+    - vs_win-64 2022.14 ha74f236_41
+    - vswhere 3.1.7 h40126e0_1
+    - zstd 1.5.7 h534d264_7
+  host:
+    - icu 78.3 h5112557_2
+    - libiconv 1.18 hc1393d2_3
+    - liblzma 5.8.3 hfd05255_1
+    - libwinpthread 12.0.0.r4.gg4f2fc60ca h57928b3_10
+    - libxml2 2.15.4 he095d88_0
+    - libxml2-16 2.15.4 h3cfd58e_0
+    - libxml2-devel 2.15.4 he095d88_0
+    - libzlib 1.3.2 hfd05255_3
+    - ucrt 10.0.26100.0 h57928b3_0
+    - vc 14.5 ha367084_41
+    - vc14_runtime 14.51.36247 habf1de7_41
+    - vcomp14 14.51.36247 habf1de7_41
+    - winpthreads-devel 12.0.0.r4.gg4f2fc60ca h57928b3_10
+  run:
+    - libwinpthread >=12.0.0.r4.gg4f2fc60ca
+    - libxml2
+    - libxml2-16 >=2.15.4
+    - ucrt >=10.0.20348.0
+    - vc >=14.3,<15
+    - vc14_runtime >=14.44.35208
+test:
+  commands:
+    - hwloc-ls
+    - if not exist %LIBRARY_LIB%\hwloc.lib exit 1
+about:
+  home: https://www.open-mpi.org/projects/hwloc/
+  dev_url: https://github.com/open-mpi/hwloc
+  license: BSD-3-Clause
+  license_file: COPYING
+  summary: Portable Hardware Locality (hwloc)
+  description: 'This feedstock builds the hwloc library in the `libhwloc` conda package.
+    Different variants of the package are built:
+
+    * `default` in the build string: Without CUDA or ROCM support, installed by default.
+    Install specifically this version with `conda install libhwloc=*=*default*`.
+
+    * `cuda` in the build string: With CUDA support. Install specifically this version
+    with  `conda install libhwloc=*=*cuda*`
+
+    * `rocm` in the build string: With ROCM support. Install specifically this version
+    with  `conda install libhwloc=*=*rocm*`
+
+    '
+extra:
+  recipe-maintainers:
+    - inducer
+    - isuruf
+    - jan-janssen
+  final: true
+  copy_test_source_files: true
+  flow_run_id: azure_20260924.4.1
+  remote_url: https://github.com/conda-forge/libhwloc-feedstock
+  sha: d01df4042b74d4323b24c530c26023206f79a01b

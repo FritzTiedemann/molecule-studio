@@ -1,0 +1,3506 @@
+{
+  "format": 1,
+  "product": "Molecule Studio",
+  "versions": [
+    {
+      "version": "5.6.8",
+      "complete": true,
+      "date": "2026-11-27",
+      "notes": "- Molecule Studio ist jetzt Open Source unter der **EUPL-1.2** (© 2026 Fritz Tiedemann). Der Quelltext steht auf\n  GitHub; Hochschulen und andere dürfen das Programm frei nutzen und weitergeben. Die Lizenztexte liegen im\n  Programmordner unter `licenses`.\n- Dieses Release enthält alle Programmteile selbst; Updates über GitHub hängen nicht mehr von älteren Releases ab.",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "MoleculeStudio-Setup-5.6.8-x64.exe",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/MoleculeStudio-Setup-5.6.8-x64.exe",
+          "size": 670023907,
+          "sha256": "61001db3c66ab7ae3e69adf399e4f1f0cc77afeffeca69d5ade07787912deaf9"
+        }
+      ],
+      "components": [
+        {
+          "id": "electron",
+          "set": "program",
+          "hash": "f5b1434828367b0127dbfda40489eadb43df63dedc3350712fa194ff4f9e77bb",
+          "archive": {
+            "name": "program-electron-f5b143482836.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/program-electron-f5b143482836.zip",
+            "size": 49394156,
+            "sha256": "4f918852202e1bc4d1472830e83e333cd04836c2c1bf60238f37c18459b55700"
+          }
+        },
+        {
+          "id": "launcher",
+          "set": "program",
+          "hash": "51544362a53536c4557a71e9e1e3f23553adbbc0f5ee4a36e7f70930709dc41e",
+          "chunked": true
+        },
+        {
+          "id": "app",
+          "set": "program",
+          "hash": "f28f447f14ad7fdd52c728c509b636f183dccc4afdcebd8a0d2a8532db90adf6",
+          "archive": {
+            "name": "program-app-f28f447f14ad.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/program-app-f28f447f14ad.zip",
+            "size": 21170688,
+            "sha256": "851dcfa2f2fdfdcba9e530b4764c37f92d68c62ba607787a202a13d54fffe18b"
+          }
+        },
+        {
+          "id": "chemistry",
+          "set": "program",
+          "hash": "dc7b2856054f7857051478184838e3a76ca77a319d228e97d88f0bffcca9abbb",
+          "archive": {
+            "name": "program-chemistry-dc7b2856054f.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/program-chemistry-dc7b2856054f.zip",
+            "size": 24692857,
+            "sha256": "4807c83b48047bd75f94c86674db4c1f40dd402b6bc8a018b41d1a2fd17fa066"
+          }
+        },
+        {
+          "id": "java",
+          "set": "program",
+          "hash": "4294778e145df0c4081ef0aa2aa5cc7157ca30306bfc83c5cc15efb6d144488b",
+          "archive": {
+            "name": "program-java-4294778e145d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/program-java-4294778e145d.zip",
+            "size": 49209596,
+            "sha256": "02cac73245684a91875153944093b36c69cb25d05759f1b40fc349e2a2a12440"
+          }
+        },
+        {
+          "id": "python",
+          "set": "program",
+          "hash": "7b3dc2d9b5ff19958a957275179735321955418b19b9fe491bc61659d8a3008c",
+          "archive": {
+            "name": "program-python-7b3dc2d9b5ff.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/program-python-7b3dc2d9b5ff.zip",
+            "size": 87119909,
+            "sha256": "a9e23da01027b13e97df3fe68597d8cf3edff9de2d16ef21c308bc4548be29ff"
+          }
+        },
+        {
+          "id": "quantum",
+          "set": "program",
+          "hash": "2c93e4287d2dc58d9c1a7958f4a8d0d35cb6a8e0755838955f37eabb61c6e2c9",
+          "archive": {
+            "name": "program-quantum-2c93e4287d2d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/program-quantum-2c93e4287d2d.zip",
+            "size": 355626560,
+            "sha256": "f4bbab27b55e51a9034cd1002f127f576755e69ce6c578e43249846377e1e79b"
+          }
+        },
+        {
+          "id": "ml-meta",
+          "set": "ml",
+          "hash": "0c09a3f2896e76d6cdff3bfea127807fbfb09fbfb28dd0f68fc2d6e84fa23074",
+          "archive": {
+            "name": "ml-ml-meta-0c09a3f2896e.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-meta-0c09a3f2896e.zip",
+            "size": 14018,
+            "sha256": "1f886ec865e75e04365de8d716589cde1415d9a2e54e35c22869ba8c6532d820"
+          }
+        },
+        {
+          "id": "ml-flower",
+          "set": "ml",
+          "hash": "80008e83510f65a09bb2945bf4460e2d83cbae2e437f86259e71bb2ff96e14e6",
+          "archive": {
+            "name": "ml-ml-flower-80008e83510f.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-flower-80008e83510f.zip",
+            "size": 59389220,
+            "sha256": "2a593d214e5730d126eddef70438a1fc96da23a499a10c057a3118735d87d397"
+          }
+        },
+        {
+          "id": "ml-torch",
+          "set": "ml",
+          "hash": "0bec01ccc99ad29be383835c0b20fb867a7081796dde3c9d19709351307517a2",
+          "archive": {
+            "name": "ml-ml-torch-0bec01ccc99a.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-torch-0bec01ccc99a.zip",
+            "size": 97554857,
+            "sha256": "85ad741d9ebb284a9018ad683ca552c2ca28acdbd5eca23ecd5860d5d995653d"
+          }
+        },
+        {
+          "id": "ml-deps",
+          "set": "ml",
+          "hash": "6c0990b9e4e5022dd74f47c214025d01a8cd276f5b2e5833ccd715a1dc124e9d",
+          "archive": {
+            "name": "ml-ml-deps-6c0990b9e4e5.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-deps-6c0990b9e4e5.zip",
+            "size": 14385231,
+            "sha256": "3ee55f9520409236fe273e7b968e1e9ec57aad77f05a5e50213f76200e85ecf4"
+          }
+        },
+        {
+          "id": "ml-retro",
+          "set": "ml",
+          "hash": "17d7a84aaa381adf13db2ccc2d792a26c69a0d2c30267ae3c8c054fa0740a0d3",
+          "archive": {
+            "name": "ml-ml-retro-17d7a84aaa38.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-retro-17d7a84aaa38.zip",
+            "size": 87036194,
+            "sha256": "cc09d3c0f01716e19d9bb8f4be6f54f7f3b89d60d319229896d823fcb928ffab"
+          }
+        }
+      ],
+      "chunkPacks": [
+        {
+          "name": "program-launcher-chunks-5.6.8.bin",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/program-launcher-chunks-5.6.8.bin",
+          "size": 249797632,
+          "sha256": "d5e613049f45954a21a14c81c88b143bcbf518deac53d691f622720903d10992",
+          "chunks": [
+            {
+              "sha256": "52589a9ce7dd5e2e531ed51d488d72639747e65d45f6c066439a94f65908725b",
+              "size": 1048576
+            },
+            {
+              "sha256": "1405b34d7859534df28ce4cca8de963d1b4ce0f1ba4735344a8dacac847e70a2",
+              "size": 1048576
+            },
+            {
+              "sha256": "678c8642a4000f0a24588bf40e52918c70851bb8da80322d3b5ce8ca05cfb172",
+              "size": 1048576
+            },
+            {
+              "sha256": "85a9ef8063fa4be7e9c1e550bfa5b74f7a13aa5740c8b822388c1a3202b73dd0",
+              "size": 1048576
+            },
+            {
+              "sha256": "62cdaf1f8aa97d394367d1fadecedf7d4522b3962b76ba7188094eec20a15f65",
+              "size": 1048576
+            },
+            {
+              "sha256": "312d7c62de0fbb4e86a9a8c2eca3cdca1413b5170355d4d3aa1258dd86a9028d",
+              "size": 1048576
+            },
+            {
+              "sha256": "1851988115cabfcee25b4128b3a1d153abb3aec8452e4a62897637dc91e57aa6",
+              "size": 1048576
+            },
+            {
+              "sha256": "8dc1bd37432f582d844a51e6389f28ce9864c40af0a3e4599edf3a9550c6f637",
+              "size": 1048576
+            },
+            {
+              "sha256": "8c17f144de5e0598cd7462f4b25ea2d72272d88054b2f988f51e31994c3054bf",
+              "size": 1048576
+            },
+            {
+              "sha256": "fee535f0612a2b986c20ab3fa500bd302305af5614432480d4b3dd7ee4519158",
+              "size": 1048576
+            },
+            {
+              "sha256": "ba692734a01128ae485bba19bcfb3041ddc403645616b51c97b5c42c04b08086",
+              "size": 1048576
+            },
+            {
+              "sha256": "6fc56073be9a79d350906645d4cff50ce37689eac8eff1bd316a81295eb10e97",
+              "size": 1048576
+            },
+            {
+              "sha256": "9caae8f1d5cc789536e1feddf099ca0c9f7a0355fdeaaede6cc83fa7681fb64a",
+              "size": 1048576
+            },
+            {
+              "sha256": "d7101ac0cc45973d188aaf623691d7f0420174c2e7bf8f4a67aec9828fdc1fbe",
+              "size": 1048576
+            },
+            {
+              "sha256": "31cf9a3fb92fe60a0d40d97e599c86460b2634e64b24ca248fb6e934019b0bc3",
+              "size": 1048576
+            },
+            {
+              "sha256": "3e4279c671afc6d77a8b0f3f5f6143975e64d69e689e85f043f2ef326a4739c4",
+              "size": 1048576
+            },
+            {
+              "sha256": "b4fb388abdd0838b2b9c5ae37e47b6fb6994d4a4766daeccfa22b7aa63c8c09f",
+              "size": 1048576
+            },
+            {
+              "sha256": "57550e671c8a1ce4b40d693003ca7d0d2d03a39f40e56c05f8bf152acc6c3a2a",
+              "size": 1048576
+            },
+            {
+              "sha256": "90274b4b6a108459747513d4ec689322ef0bf67eae59a2b31580bfac82847aba",
+              "size": 1048576
+            },
+            {
+              "sha256": "2817b1685d9d384525c5c479596d8ddc8106ffd4e08bbdf827c7c047422ac59e",
+              "size": 1048576
+            },
+            {
+              "sha256": "44357f87036265e94a7e001a38a0750ac2f9ac74d595bac1aa8954d70778c6d9",
+              "size": 1048576
+            },
+            {
+              "sha256": "821400c3dcd08ead0ca3d751a2facc8f350d3490895e3991be0f4ae704326adb",
+              "size": 1048576
+            },
+            {
+              "sha256": "01bc94e2ed7d8141ea1e58db84e6f8c8dfeb18bf03fb5d23ee5e66af4ed2976c",
+              "size": 1048576
+            },
+            {
+              "sha256": "8f5dcd3ebf64eb6d82d895877037b4a8bbe295f23c69fb9927a97c6a3e9e1c1a",
+              "size": 1048576
+            },
+            {
+              "sha256": "c27276454940509e077e0259ea7f114afb27ae22166e73ce6de31062c55fcdb1",
+              "size": 1048576
+            },
+            {
+              "sha256": "d98b3c78069ed8f8e4a39c2617cf2906ffa9fc42484d95e1f52d5ea4d2b5ade3",
+              "size": 1048576
+            },
+            {
+              "sha256": "1ae2175ebc39e62a3a49226aa69dcc230799f27708a4a605d7db2c74c13329ab",
+              "size": 1048576
+            },
+            {
+              "sha256": "2696cc5fcf4778e649b1b66ef43cc33543b74d29cf03bf27ba5ac6779f1e5e27",
+              "size": 1048576
+            },
+            {
+              "sha256": "7e6f1ddb9fdc9d8ccf0135eb28bb226ab57c98aaf160c7dad18439d2c588e66a",
+              "size": 1048576
+            },
+            {
+              "sha256": "cc4b0e0f3ed7162ad52d83a1d70ea89b15c04ec81ba443912a0539314d1464e0",
+              "size": 1048576
+            },
+            {
+              "sha256": "6c61d16b25fd46da9bed313e513993f66d2a6fa3bb076d8fcc23a374bb9802e2",
+              "size": 1048576
+            },
+            {
+              "sha256": "3674af53506c2a421ab80718934aa73a99e51661f30f3ea9b93552e68ac9ad32",
+              "size": 1048576
+            },
+            {
+              "sha256": "b0a65c32ccba8ce89ab113a50be6a7897f3e0cf06531db4b13742c0843fa4208",
+              "size": 1048576
+            },
+            {
+              "sha256": "49211e2cc131dd9eff76f59b79cdd8f5cf14b17455ada32bdee59d76f2393f64",
+              "size": 1048576
+            },
+            {
+              "sha256": "78be53ea5aa9e9d3de9844e2c667ab82c30bf5a18cc79c059aae378110d1e5cf",
+              "size": 1048576
+            },
+            {
+              "sha256": "6ff36fd8e71deb8a97a4ef2076993bcec70a79e739a72eb77179ceea0db950ea",
+              "size": 1048576
+            },
+            {
+              "sha256": "b1bb2f7284a76022bfeec942767e19f6b3acb12264e8d44d6db63ca488bff776",
+              "size": 1048576
+            },
+            {
+              "sha256": "f7e56d3cd7d2e3cc428504b48de19896704f3beb3f4a128e08612d14acb1e1e4",
+              "size": 1048576
+            },
+            {
+              "sha256": "adf714c1492186a5ca29d7437427dbfbcf69283e4ae8239e3a2a2e7d39d1ae4e",
+              "size": 1048576
+            },
+            {
+              "sha256": "e0b42abbee5ba93d5aafa7becab9fc6f097836182348d38b19a4951d728304ef",
+              "size": 1048576
+            },
+            {
+              "sha256": "86ef69f1ca37fc9596fa67232c0a88c33a3ebd25a8179c6e4b1805deae4a5536",
+              "size": 1048576
+            },
+            {
+              "sha256": "cf51bd4427f63c028b020fc4a2c478e108efcc028f00a2e61eeab0d0e916d3b6",
+              "size": 1048576
+            },
+            {
+              "sha256": "b6d2572c313d74e8810b9cde36d5a71258a5913efbb3231d689a065140a4f6d6",
+              "size": 1048576
+            },
+            {
+              "sha256": "0d6a2a7dd18cc4ee794b0246d49156d241f3a6a281d2f1c09b6d3c1d32528c70",
+              "size": 1048576
+            },
+            {
+              "sha256": "da47b354803b9fd02e6ac17f1b89546795dff0f45873adc8e7ff11d997104592",
+              "size": 1048576
+            },
+            {
+              "sha256": "7740daf73688bd912e321424a9bc4d327cf13b5ee6e2c84bb51359fdd1aa4cb1",
+              "size": 1048576
+            },
+            {
+              "sha256": "886f0e09a39418ace2236e79ec5206599e1ef06e009baab0ca4f3391c1055470",
+              "size": 1048576
+            },
+            {
+              "sha256": "bbad90bf61a5eac16879675d138b84c2bbe83ca1d1842080a2742f7d947749a3",
+              "size": 1048576
+            },
+            {
+              "sha256": "a2a13f56dd922f097b8849928fe7113857b8ba52d5fe439d6b281d21b967f7aa",
+              "size": 1048576
+            },
+            {
+              "sha256": "94e8e8ed53505aa259813c88b0ccb719b3369fe99cff2b9fadb51ea81a3e77b9",
+              "size": 1048576
+            },
+            {
+              "sha256": "1b42a1009c107c076369703869d78729d7b4c130d2b81429e1416a583adcb255",
+              "size": 1048576
+            },
+            {
+              "sha256": "566dac832eaded13f53c7b20e438e08373269df2836f5b6dc2c471b5ced054e6",
+              "size": 1048576
+            },
+            {
+              "sha256": "b056707f8c4c21d7df053d3d4350c100192e4555b4eb632ef78e174796b254f2",
+              "size": 1048576
+            },
+            {
+              "sha256": "f4c52ad2c61b0e33d79197e583a6bad6f7000048c4b194522660c248b82ee4b0",
+              "size": 1048576
+            },
+            {
+              "sha256": "25b5413f95b5bfb23fe7aa044ea8a8d32e1fd9d8472c59f30ca0f2965a3a6e26",
+              "size": 1048576
+            },
+            {
+              "sha256": "8abc26183efebb9737f982c6f7fb6ff32b8e1d9ce836391b406c50871916d691",
+              "size": 1048576
+            },
+            {
+              "sha256": "463785328c4ef7fe9cf6eba11e340c07b52a42b4d9f6d2b517ad81c35d979f95",
+              "size": 1048576
+            },
+            {
+              "sha256": "69490e24a6a3d71a215660018684f872ee1014c92f1abd6d396342b46ead6261",
+              "size": 1048576
+            },
+            {
+              "sha256": "d34e6972901790eaf8dff9882e6335a6f3b44956d03adbcf0d73255825b8345a",
+              "size": 1048576
+            },
+            {
+              "sha256": "1c3bd1a38f6cbe877f6acffffa14a20d63b729578e9462263576b90376f3d424",
+              "size": 1048576
+            },
+            {
+              "sha256": "564361bfbac9f3ac53be9cf35737cc8a5615a6a9bc9aa4193d42367e8aaab01d",
+              "size": 1048576
+            },
+            {
+              "sha256": "6676a477b03cda6e3023b76d1165c63ebfab41dced35885e836b066272277e32",
+              "size": 1048576
+            },
+            {
+              "sha256": "7a1b1a45016316dc61f61f6c97812a6513d2f507f33983dfcb8fbee4fde5995f",
+              "size": 1048576
+            },
+            {
+              "sha256": "e48305b7bb5ef974b96399b5faf411a52f30474f58a05a7e1adc5b1de7e25bd0",
+              "size": 1048576
+            },
+            {
+              "sha256": "847fa61527ce55e5375a00ad29ada8d5d0ba9715b2d8473e9d284bd0477ea6ec",
+              "size": 1048576
+            },
+            {
+              "sha256": "3a37e3100f4b2213c1b1edb864a3ed31657c6988381c9dde4832f47c4f9f3bf5",
+              "size": 1048576
+            },
+            {
+              "sha256": "4586762d517119a78b97dd65789afb1d53b30d3e391fdf901f07d9fd08a53b6a",
+              "size": 1048576
+            },
+            {
+              "sha256": "0c120b7003f338f0a0dd92e2ef9fd88266cb1ab2ac369f746d94938a0ec5e93f",
+              "size": 1048576
+            },
+            {
+              "sha256": "f05ef18ba58d0c7cae6c9fa4f8716a27c8f67e33ab4c89cba2940b685fce07f4",
+              "size": 1048576
+            },
+            {
+              "sha256": "4a0409319b6c7186e19c608057fb9772774954517b6d0505719be44cbad7207c",
+              "size": 1048576
+            },
+            {
+              "sha256": "4c43caff3c217b56ee8af57fc39ee2fe2a83a91b15ff6d7d7c87d932ce5a2afa",
+              "size": 1048576
+            },
+            {
+              "sha256": "c64be21fbb1f162e75956b72b07ef8b0428534cb416ad6928892355c4106f922",
+              "size": 1048576
+            },
+            {
+              "sha256": "bb7f2bc4b4e100d5de9eb9d1072ea118eb43ca5f3c47767ebe329c30034cdd25",
+              "size": 1048576
+            },
+            {
+              "sha256": "0e67bd81cc5b054a89b8073f311e21b5bb51a5bd27e6a584e77e03be4078049d",
+              "size": 1048576
+            },
+            {
+              "sha256": "a939992f7842a19351ec6e722f4726c3c6d72d5f0abf5a66f69f5b5d81660c4b",
+              "size": 1048576
+            },
+            {
+              "sha256": "1b46c37f46cdff24863a2899fd1e198404f3d4a61178b82cd99a6b2d254fae6b",
+              "size": 1048576
+            },
+            {
+              "sha256": "9df45a7b5aeefc6372768b5eb137e46947d0c667c70b95046ad5234527c0ab1d",
+              "size": 1048576
+            },
+            {
+              "sha256": "34684ac716405f4cc2dbd3f4360b56b69b7ff624635f8d990a61f2c524e70872",
+              "size": 1048576
+            },
+            {
+              "sha256": "d4c0eabc3e19cf28329cfd68d52a5c60d6a1d9da60b20f9034076a57b3be48e3",
+              "size": 1048576
+            },
+            {
+              "sha256": "0d658913f9e5f50ff9bf87b0a71cd4f4cf2c94d0f83d92554b1a9924ae2e53b3",
+              "size": 1048576
+            },
+            {
+              "sha256": "576dc9d74378d5babffdb68d6468d5b19f626277b9ee8d65b02a6564025ab9ac",
+              "size": 1048576
+            },
+            {
+              "sha256": "64c4d0e548041cf2a9a35a4949c3808e1130ee461c461d7aaf05cafc1785cf06",
+              "size": 1048576
+            },
+            {
+              "sha256": "68a49c8adf670050be7469b410115fe2b87e4639d8c1f8611c52de2d109707fd",
+              "size": 1048576
+            },
+            {
+              "sha256": "e6752921ba94981b351fbfb0cd04b5490239b596d4308399038d1e8899f0775c",
+              "size": 1048576
+            },
+            {
+              "sha256": "2c653efbfad31f56a2299d20f6129aed04d76f6439a8387b47df18a73bbe8571",
+              "size": 1048576
+            },
+            {
+              "sha256": "7cf916e628adff5631f7db8d21cee13d99bac4dfa2b43ff713d0d32fd53215b6",
+              "size": 1048576
+            },
+            {
+              "sha256": "6215f543fc748e791d6f97c8e59a2edb5571183ebfb1864b508e6ee5b33bdc9f",
+              "size": 1048576
+            },
+            {
+              "sha256": "ed5ae79a0fa4e9bd8849e0957dacb5cf2c2acac246afc29240e99004c21a83a0",
+              "size": 1048576
+            },
+            {
+              "sha256": "89e9a42c1c75f42cc5f70919d3bcdafbcf67a37f01ae4c6b84ba667eb45fd100",
+              "size": 1048576
+            },
+            {
+              "sha256": "51db209f2d73b45270b07976c9501214b72e3bab4edeb7285cc47d5fbaf723ed",
+              "size": 1048576
+            },
+            {
+              "sha256": "df5e24dd936b3ea54f8240fc3a4ad2f29ab1ddc48be9fab9475cf3fb7a2ca09e",
+              "size": 1048576
+            },
+            {
+              "sha256": "5fa779daa3208e5f6b4545dee0966b54eac5e1da11be779f3cce98c004612518",
+              "size": 1048576
+            },
+            {
+              "sha256": "8c1807b12a7a8585d1ceccc78d6769054127af881c223e3771b91c61c44c2552",
+              "size": 1048576
+            },
+            {
+              "sha256": "a21e17cfb199e21556b3a4209a7d176681406758e400f844689122e1a81cbdae",
+              "size": 1048576
+            },
+            {
+              "sha256": "884058942e2de05ea34246c82355082360530cd0cb059b26919f1f57a8133f5d",
+              "size": 1048576
+            },
+            {
+              "sha256": "89fb406cbe58d523b95d2186dcbc580e3ddbedf42da4c614517c01bd8675470d",
+              "size": 1048576
+            },
+            {
+              "sha256": "2531271252d7e36615d7292ef1e32e6fb411f97c5edd8fbd24c0fd4ff5ec90df",
+              "size": 1048576
+            },
+            {
+              "sha256": "dd567c6929a635bf2ef88a9f1c87e06984e37bbdaf6fb033e1e8ab82b4a25770",
+              "size": 1048576
+            },
+            {
+              "sha256": "dc719780e37221b23ac7fe681f20957a78259d60bd9518c793fee17da2043581",
+              "size": 1048576
+            },
+            {
+              "sha256": "7b6c4144675e31d6125cd6999faf9f86902c88251d94e3b9894d7c5b922fbf9e",
+              "size": 1048576
+            },
+            {
+              "sha256": "eb31d2bfd71037cca544b7ec5a403e2ec1d1fea52c26eb9cd664e4d4b8ed43bb",
+              "size": 1048576
+            },
+            {
+              "sha256": "21f0aa648cfcb8b07f08317c83a8739fbb963130d63cf2784d5afb0d6b782359",
+              "size": 1048576
+            },
+            {
+              "sha256": "700f4c6f2b304dfa503a4f7aca709cd69843d12cbce6bc540b3f47b43e8edc8d",
+              "size": 1048576
+            },
+            {
+              "sha256": "b8715b9c8cbfefee4699b6f5020a8839579cecd4feb56980de6b214cab0c1954",
+              "size": 1048576
+            },
+            {
+              "sha256": "a02beff1b3075631c503287555598de309e453fa980952519f6f075fafebe1a7",
+              "size": 1048576
+            },
+            {
+              "sha256": "3033239a02cada4e1f9e0da0f827b39504e8c3a1b9707110952e507a4fc04cd3",
+              "size": 1048576
+            },
+            {
+              "sha256": "7ee5e19bdd858124e64659494d771390c77ab7a829602651d386643c2d690776",
+              "size": 1048576
+            },
+            {
+              "sha256": "6199c06aee707be19d16d1b7c6cca6389a020c98f938e5dd2902f7884dd9d56c",
+              "size": 1048576
+            },
+            {
+              "sha256": "d6ee9121c921d39124738046fe90e002b4dc817dacbe2b65e6a0f18e2d292c86",
+              "size": 1048576
+            },
+            {
+              "sha256": "729cc3f572c648d8f1b1a4ef67dd8d990c4d5be3c8277cd5e875928a82f63886",
+              "size": 1048576
+            },
+            {
+              "sha256": "aea80b74be94a2533397cddd4681a15a99d90a03190338970607eefef63d5d01",
+              "size": 1048576
+            },
+            {
+              "sha256": "6fe293e325af23de896c72b40b774c59157b587f50963dfbce7a6f96c34d73b4",
+              "size": 1048576
+            },
+            {
+              "sha256": "19b3e6bbea9df8d884cf62c1a053101759a4195aa7965eda96f11f4a873b6728",
+              "size": 1048576
+            },
+            {
+              "sha256": "a16b4b95b27a95cf2fbd10c40de3d376bd47025da97385f14289c28a0a556010",
+              "size": 1048576
+            },
+            {
+              "sha256": "cc771f62adac9a302a46f44933eb0b8f95f5522a3d83eb5ea87bebb6f0cccc83",
+              "size": 1048576
+            },
+            {
+              "sha256": "a6de0547d66d5b42b9c1ea3650a6fa2cff9516838e2ef2b8f64838bc9cad27c3",
+              "size": 1048576
+            },
+            {
+              "sha256": "a54efc02729612c2460e75e4d5d28a999f27f4c732b45b12476339a08c52bd35",
+              "size": 1048576
+            },
+            {
+              "sha256": "00e314f2d88f10e8bafcd845a7d4aeed76f84cbdc8abbf5298747f63f742bb83",
+              "size": 1048576
+            },
+            {
+              "sha256": "e5ceea29f6ac756980bef6a4ba1069aba3c8e45b21f447c2f5bbf7e7a5d2cfa3",
+              "size": 1048576
+            },
+            {
+              "sha256": "4b4483d74c6a94529e6b1294b79fa86e2f57d9b7cabc2e868c8237ee7364a90b",
+              "size": 1048576
+            },
+            {
+              "sha256": "460e7dbbaea1d4329c0f86f0dbc67fa454f97bfd8fce2ce6095caa6122f1badb",
+              "size": 1048576
+            },
+            {
+              "sha256": "b6701e0495e4531de82e526bf36ea47e52635b5e43ac542d35d2bae833bab4e3",
+              "size": 1048576
+            },
+            {
+              "sha256": "f7e55bb2af53f7219038bcff19af9cc79abc105462fa406632b08df0d6e1765b",
+              "size": 1048576
+            },
+            {
+              "sha256": "ae1a4c278bf1e5a3fb2596dc0ec0d87f7c48bd14fbae741528a1e10caa7f95c8",
+              "size": 1048576
+            },
+            {
+              "sha256": "b816664989caba133ae777f7b528c0fd79593524c189ca6a8ff07a27b8339f00",
+              "size": 1048576
+            },
+            {
+              "sha256": "511f73c756fe639c96ccbed79db7e861525bd6bd9fa8ad9c96e244963aab44f9",
+              "size": 1048576
+            },
+            {
+              "sha256": "7e7a6c414dd39d6374a513bfa35a45c3d0077581ff3f8fcd4560848f9ef28386",
+              "size": 1048576
+            },
+            {
+              "sha256": "ee5869400e18b9a36b5c483b80660d257266839d2049e76dc0213b1b8ef18c01",
+              "size": 1048576
+            },
+            {
+              "sha256": "c7aab1271480b26dacd77c8aac33e5b06441efcbc8ac89b9b660808151a66caa",
+              "size": 1048576
+            },
+            {
+              "sha256": "3f50fec4c570ac428258d4cdd04529bc8a3e0378872590f550ee820506a9fe76",
+              "size": 1048576
+            },
+            {
+              "sha256": "e2555c11d19b14ede2caa7c59feae95d5f47452b61cf8a6cd63f086eb78e7fe7",
+              "size": 1048576
+            },
+            {
+              "sha256": "a5c087823f7103ba7039c00a6892b92c85d55e268edb4e31cb0d066cd466af15",
+              "size": 1048576
+            },
+            {
+              "sha256": "dad439b98fd3294b53f7bdf055926d34afc22c5c81fe66babd364b876d83720b",
+              "size": 1048576
+            },
+            {
+              "sha256": "0cdfa9f44cfcb7dffbe02f29c5eeefbacfc26b0300c0e20520d17701a3c3d59d",
+              "size": 1048576
+            },
+            {
+              "sha256": "e3f3dce63009ea074e87c1080d00c7aba18ed0f26856dedf9475b8a51089c720",
+              "size": 1048576
+            },
+            {
+              "sha256": "b640d2e81d4149e157e394884c0abd5e4dd87f3c11fc4d99f4282471940b5609",
+              "size": 1048576
+            },
+            {
+              "sha256": "892d0e9b199f6667e89a3d8e65365df084eb39b1fd26f32a7ae288963429c2ba",
+              "size": 1048576
+            },
+            {
+              "sha256": "e5c89dcc248d18bfb3b5627ffd48cc2461158b1c7d86e81f1a94e37f0cff2665",
+              "size": 1048576
+            },
+            {
+              "sha256": "e0b0ddfe29ef31c2ee3b3c28212c4f5892c425f30251f2467682256f9dddf9de",
+              "size": 1048576
+            },
+            {
+              "sha256": "05aa3b1a74786cc6692152d04648dbc6072495463eb621d7637dffb51beee104",
+              "size": 1048576
+            },
+            {
+              "sha256": "cb37749e70d7ca2568c80343341017400ba93d138ea99442e96ac91fc356f261",
+              "size": 1048576
+            },
+            {
+              "sha256": "3c8be898767c944f6359aaa7e65845415c3edc46fe69ad051ff6cd07b5fc2ebb",
+              "size": 1048576
+            },
+            {
+              "sha256": "f1df9a604f29ebd60d2b0566390c80bd26756e84d74ad78df60f9d209d307e0e",
+              "size": 1048576
+            },
+            {
+              "sha256": "c1d6af48841d7799cfb49622aa87fecdbd43f68779d7e94ba962cac591958d38",
+              "size": 1048576
+            },
+            {
+              "sha256": "4cad5f07907677d8b4f1b7e08f86af8a0c5cb9c8771e0e4e149ff0e39199f1c3",
+              "size": 1048576
+            },
+            {
+              "sha256": "ed0d069113834015b70b0c777d6094c646142d6980c51c9b0f28613aee35bc97",
+              "size": 1048576
+            },
+            {
+              "sha256": "dd5810b6d43052c4cc5db68e27434bf41fc0b2ffe27b02f8d505b7211ffdbf13",
+              "size": 1048576
+            },
+            {
+              "sha256": "00f4de9502578fe0802f9fc519f21eaf12bea6be33f0df9730f43f168a7f06a3",
+              "size": 1048576
+            },
+            {
+              "sha256": "9a3caf9d7763aef27043a12ca529e11263a82dc065ac35d2aa26ea8ab1010045",
+              "size": 1048576
+            },
+            {
+              "sha256": "ec5c05dcb68052f7a8804f913c3116e9910ed90f01299a2ef21750e457f5a6e1",
+              "size": 1048576
+            },
+            {
+              "sha256": "c6fcce123c80084228c6b408d8368fbe380e3503121080b9236573b3a1fb6a89",
+              "size": 1048576
+            },
+            {
+              "sha256": "db8dddd5d3d9ebbe1c36e21a87036d62bf3783e8693037b8c935f22a92cec821",
+              "size": 1048576
+            },
+            {
+              "sha256": "ce204185b9c36c5645bd2092d50d772ca803b630f251d9ced81b92e4d05d1c96",
+              "size": 1048576
+            },
+            {
+              "sha256": "a0de78268f21415ff9bfc5a3b9bbe1dbd5252938f5649e9cba3b45c1b9855937",
+              "size": 1048576
+            },
+            {
+              "sha256": "da6ee72dabeabbebe7e72a537e9f6ee2650ab9558cd433bd7ffe18ff389d14b5",
+              "size": 1048576
+            },
+            {
+              "sha256": "155e224ee372f61af3c6346a5e5f12b6aa4ea2f8fb289627324fb7efe46a5e2e",
+              "size": 1048576
+            },
+            {
+              "sha256": "dc6771402ac71d10e5004c37a877f065ec45fb90b7b5a78c3fa4f647dde74270",
+              "size": 1048576
+            },
+            {
+              "sha256": "d77e8bf15f26d8716dff49c1cc6111b748b14bb2599dcbd2013c12743900fa96",
+              "size": 1048576
+            },
+            {
+              "sha256": "f9983e0b66707e42d4cd0b8f71cd635ca12999b71034b40f790c035560f2982b",
+              "size": 1048576
+            },
+            {
+              "sha256": "4901f8560ff6c150ce6fd05348ffc152ee375c9c8e3c10dfcd691ef051cb1c08",
+              "size": 1048576
+            },
+            {
+              "sha256": "703d442e37c3166d8ab2a1e0747cd2e55749d2c99b3efc36d005c091ea188478",
+              "size": 1048576
+            },
+            {
+              "sha256": "7d2a0ac746f44e67862298e2524baa25935997ccd90b2d1ae2393c752ec74bc9",
+              "size": 1048576
+            },
+            {
+              "sha256": "adb0dd1d52c785d5b392afe92b4b58acf1877ff6a536c88ad8af63e13dadfd3b",
+              "size": 1048576
+            },
+            {
+              "sha256": "710554b627a1d49b2fe0765e76b7aa3474b32eae5a2e9955782593a128eb2f11",
+              "size": 1048576
+            },
+            {
+              "sha256": "0d164980a1fa38ad36fadef10364a4a929c16989444c29bc4382bfdbcb583cd6",
+              "size": 1048576
+            },
+            {
+              "sha256": "b362744cec073be74ed1e8e2100397bd3741c70e7506c1dd2e8ce32baab34ae2",
+              "size": 1048576
+            },
+            {
+              "sha256": "e84944ad279d27231b59a25322d9d3d8e099d7ce73198c3d40f3a36ab47762fa",
+              "size": 1048576
+            },
+            {
+              "sha256": "d89bc2ef2e1104cb2a6721fa47b5c9c295eca36a6f37203bd39561b8888cc2ad",
+              "size": 1048576
+            },
+            {
+              "sha256": "8ef716a389741ea4921d483c4eee0545fbda19b2079eeb355b493b223f4c519f",
+              "size": 1048576
+            },
+            {
+              "sha256": "dd74777ba8087cd02e1ba52be912b26d9e3201ba9334ba9903bf508f43d3747f",
+              "size": 1048576
+            },
+            {
+              "sha256": "38a7d6d728c70ffa665e929bd6d97f443b3d59c6a40e1b0c6d34d62847d9155a",
+              "size": 1048576
+            },
+            {
+              "sha256": "5f0367a35654fbac542e1406840fa0f5a463ffd6ac87a13b29c49b6b58be607c",
+              "size": 1048576
+            },
+            {
+              "sha256": "a4f372f4bd8f5084a4e8be80a9c19c2757afe3ef2f7806c574d624bc3e3c9854",
+              "size": 1048576
+            },
+            {
+              "sha256": "8f9b2c09460e1beb3814e211ec5df9c91cdb489e43b27f6d7d13ed3515aad98b",
+              "size": 1048576
+            },
+            {
+              "sha256": "0b1904c10d4ae47dc870d103e85413e140bf5e461643a496582d56373cfd5ca4",
+              "size": 1048576
+            },
+            {
+              "sha256": "fc29a65c5b539ebee4c0802f660de5fddc5d194e2abff9ee4bd470dee7e5cecb",
+              "size": 1048576
+            },
+            {
+              "sha256": "ccb2bbf1665e1ff1481cf2068f62abafd4c141ef91149d588e387aee03d86363",
+              "size": 1048576
+            },
+            {
+              "sha256": "f3615cd123eb46040aa2826f0b69513b08d2e1e66dd29fb4a8134834c67c5d40",
+              "size": 1048576
+            },
+            {
+              "sha256": "9588091bfdada58d34759386c2bc6bdff65dc3ef016d334651d9bc271593404d",
+              "size": 1048576
+            },
+            {
+              "sha256": "e31f26eecb21ac80bfdcbfd696c7b7e555c46ee1d90f72d1c417f84292aede9e",
+              "size": 1048576
+            },
+            {
+              "sha256": "3135c09cebef0466d0aff421f6635bb4a3599952436130e7e55f24053bffa91b",
+              "size": 1048576
+            },
+            {
+              "sha256": "7bb002a55debc3bd5417cd4a3280b0d1f8edae4e58943cf130645f4d00594b66",
+              "size": 1048576
+            },
+            {
+              "sha256": "e5bba3abbf1568ec70d16da145ac8dc1a5bddb36a5e2a06537d2e74ad2feba98",
+              "size": 1048576
+            },
+            {
+              "sha256": "839c45badabc6b150d2d566dda18ce2a8ec904ee315d226c94970619313e7397",
+              "size": 1048576
+            },
+            {
+              "sha256": "b2882ff8c171dd7c4c8ea54a73e0383530cf1cf1d39f1fc2c1a79087ff47011a",
+              "size": 1048576
+            },
+            {
+              "sha256": "a2a5949166b00fa8bfb7928772d841ae37428b8b6d51591e3a12118747477d72",
+              "size": 1048576
+            },
+            {
+              "sha256": "caf80e6b5e308cd140145540142e2d67906266fdb6457c261a388d117495d956",
+              "size": 1048576
+            },
+            {
+              "sha256": "0edecf1493e3a9aae95e205e7917773289904546d08138849591ccbc9d3a2e4b",
+              "size": 1048576
+            },
+            {
+              "sha256": "4281a43a3f24789cf5b60c60b8a22e3fdc59e083327924b1f18ce2993f69b9f6",
+              "size": 1048576
+            },
+            {
+              "sha256": "00623925b24aa3b44ded6ab6cb28c00b15152b813b5e577be62eaa81e96fe1b5",
+              "size": 1048576
+            },
+            {
+              "sha256": "693f08c21ccad0ee576e56c8816a11d1a4be5cf523c4e97d781a08ca5b51942d",
+              "size": 1048576
+            },
+            {
+              "sha256": "9af1680ae08598f17aaab367b1d9b6bbbe9e4c789876a8942d782ff32f3ec680",
+              "size": 1048576
+            },
+            {
+              "sha256": "143a80d00d357b801acf46bcdc54e00e15abdd031b292625804e92061c0373b2",
+              "size": 1048576
+            },
+            {
+              "sha256": "e3df2bf4b7de8a6c75541da6fb0d1ea242bb882e6f264da8a72a294a08ddf71a",
+              "size": 1048576
+            },
+            {
+              "sha256": "d085b1bec45b397899b021819e7fe58c556e3044fc1500d46d8746d9670404da",
+              "size": 1048576
+            },
+            {
+              "sha256": "835eceba545e01fbb09845128e64cd794228b90f8e372fedf6f46f79c4645b24",
+              "size": 1048576
+            },
+            {
+              "sha256": "d0db5b9fcf914fea96bb828e8d01f25fe1d3e38118f769924019da574791d748",
+              "size": 1048576
+            },
+            {
+              "sha256": "7c0e34d9c60c1c83b91eabd24e7af1f0050c955566d99c8147c177567a907550",
+              "size": 1048576
+            },
+            {
+              "sha256": "0f128ed0f2be588b022b37b68f3d75ae5ad77300a365ab2f305de4d099f99671",
+              "size": 1048576
+            },
+            {
+              "sha256": "b8c4f258444a3f8f1a44290a76b10c925ed7bdd91870eb8ce0d26a6e90203a9e",
+              "size": 1048576
+            },
+            {
+              "sha256": "75789c1f41a374a57de2a0d8648695791ab806690957a1231e316a8e79f27828",
+              "size": 1048576
+            },
+            {
+              "sha256": "06ccadc8f21486faa555b1dec72855380440c6ac75c3fc26c932889454c81bdf",
+              "size": 1048576
+            },
+            {
+              "sha256": "6da76cabbb431e345de088da0d55c99edc2e09b9042e3f472378fa36ccca9176",
+              "size": 1048576
+            },
+            {
+              "sha256": "4f6ce68bbf229f8780b0ebd58943cd7d468ced29ebcf425424325cf82ff4d6f4",
+              "size": 1048576
+            },
+            {
+              "sha256": "a5faf55e4670ee7f8ed994c61e4320ee172112742054bb5646d7b3ce11dbc222",
+              "size": 1048576
+            },
+            {
+              "sha256": "05910ebda8767c49b8cfdcb2350ee358e45a9605ad4604fdbf33503a49a3d193",
+              "size": 1048576
+            },
+            {
+              "sha256": "7feaf2c83f588a2b8b55feca310cb5e160f2334aaab3bdc705130120e3f4ed23",
+              "size": 1048576
+            },
+            {
+              "sha256": "24c0d3e2188b5ccd955afac061f5315297cc3143461e1dcc95832501ec289c23",
+              "size": 1048576
+            },
+            {
+              "sha256": "9ac75bd95b22e8cc7ff1668b7f9e2b7a8db383c9aa03b18d9581298db2e05926",
+              "size": 1048576
+            },
+            {
+              "sha256": "35d6164eb752df61d8bb037debf19e1447f4a489e276e6e9c30151f942687507",
+              "size": 1048576
+            },
+            {
+              "sha256": "d5129a569691110fb57cf2402fb1f38644e8c869b39daec3b9a9e2c571cae946",
+              "size": 1048576
+            },
+            {
+              "sha256": "0727f99a8095d9fdc119244278f28476ea88412db632d1b39b95a19b0bdbafb1",
+              "size": 1048576
+            },
+            {
+              "sha256": "4dcdba13d54e17a0a182bda7a629f28221131ec75c17e67992eff1f0c1ffcda1",
+              "size": 1048576
+            },
+            {
+              "sha256": "9c13dff19fcfe8b90121966ac2f70a39269bd1ff520467cdef97330093ee5769",
+              "size": 1048576
+            },
+            {
+              "sha256": "db4f5be054749ffdda2297c20869391c66da64f2d6f7b88a97194cd32b234a05",
+              "size": 1048576
+            },
+            {
+              "sha256": "4b08b3f38eeaa0f86b752e0e0f4d31dfc775d413281c5d693f7de5b95c95ae1c",
+              "size": 1048576
+            },
+            {
+              "sha256": "c4718e376aef01d4f235ee2e37c6f452d0ba2adb29b62a85267eff8cc8143669",
+              "size": 1048576
+            },
+            {
+              "sha256": "ccd2cbdcb615a4196ea05c91e865a0d3efa763e7074267da7a058d591a7c6b5d",
+              "size": 1048576
+            },
+            {
+              "sha256": "17d4b595fb3359155d3e1b00c6e1b8ba7f8e719c2c429169ec80f8601d01038e",
+              "size": 1048576
+            },
+            {
+              "sha256": "8b9e9daee530eaca154329d27e44f59f7e9d558efdf89fb0ec7bba60c74d9393",
+              "size": 1048576
+            },
+            {
+              "sha256": "0a6629eda2fd4ff1e7a434906b93dfeabf409d4eb3878ed0c00a470873b17dd5",
+              "size": 1048576
+            },
+            {
+              "sha256": "f44257d79cc5ace81a04d223371dbc6e6dbecd22e0ad9afbf700e416a7623e49",
+              "size": 1048576
+            },
+            {
+              "sha256": "580f3cda6497541de744c6d32d63ac5e0c6fb5d7513d2b7b0701b94b40900dff",
+              "size": 1048576
+            },
+            {
+              "sha256": "fb12b403ef49b8ea18d45cc27f48464d8f0dccff00d361eb117d88b09281a3e0",
+              "size": 1048576
+            },
+            {
+              "sha256": "d963d3a42df0eb5a93fb2f7f545f01793b4b21a1c9c0693d5e06959ff7add1fa",
+              "size": 1048576
+            },
+            {
+              "sha256": "85f5b60b6ecc60fb693dd942e9319b631a45760ef61db6962c4b03529c66969a",
+              "size": 1048576
+            },
+            {
+              "sha256": "a058ff58085eebb01c8b451d06a5c4ddc79faa594bd6fe9b678dfd41b98309fc",
+              "size": 1048576
+            },
+            {
+              "sha256": "4c3e2b2e76762cfb1a11b4ca6ff0e01e84e615ea9ebc564f96cd574716dd203a",
+              "size": 1048576
+            },
+            {
+              "sha256": "5cf0e57d72b8c3f5e54c6f6f82d3c180d4dc8691ef225867f33ddc14ac4b2ced",
+              "size": 1048576
+            },
+            {
+              "sha256": "276e496a4ed6b80a78d488f1241233a7f0bd1956adb86a4fc338302349d358d0",
+              "size": 1048576
+            },
+            {
+              "sha256": "e2d0eeea4a354c0f5f1ec352e7d2b50701eafb51317ab83b4868764057030e61",
+              "size": 1048576
+            },
+            {
+              "sha256": "6c7816e2b4d279664ce6c011605fb662a35eeff51d70e388918c5fae929f1f10",
+              "size": 1048576
+            },
+            {
+              "sha256": "ba0f92c1f5952ad0f44effa5d1a42ce54adaa46e52c154b21a4514cd71d8bcaf",
+              "size": 1048576
+            },
+            {
+              "sha256": "fd26375054a70914b124424486fe52e905c8d065863cff6fac92aa819bd71c1c",
+              "size": 1048576
+            },
+            {
+              "sha256": "b90fdd90441d6334136eaa325fa4fd0486011bd5ec154f3bad4b3635f2ccc9ba",
+              "size": 1048576
+            },
+            {
+              "sha256": "f89239eb45d44e542f8ef825415d021669382f4d90434624fe486c6957dc7d37",
+              "size": 1048576
+            },
+            {
+              "sha256": "fab0761bd79311a0c637e63391b6d6804f41ebf95f903085abbbbdfb3fdf0f8d",
+              "size": 1048576
+            },
+            {
+              "sha256": "f5e2a2b9bceac6d2d096554f59cbad12e9e2cbbe00a64d6b993da98f0a755a43",
+              "size": 1048576
+            },
+            {
+              "sha256": "760d91d8d67fc3c1d7ece696123092699de2b8eb05fd8774d85d88b4b39a8130",
+              "size": 236544
+            }
+          ]
+        }
+      ],
+      "manifests": {
+        "program": {
+          "name": "program-manifest-5.6.8.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/program-manifest-5.6.8.json",
+          "size": 3762715,
+          "sha256": "f23ef2e4747cc6b40fd243b1ee0a4ad7ca082f21804524e8a7e87b1dcc1951c2"
+        },
+        "ml": {
+          "name": "ml-manifest-5.6.8.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-manifest-5.6.8.json",
+          "size": 803961,
+          "sha256": "6e9a34ad6c8c51d384c069dd6ea9c2e9f3c536bc8daae473978383962915139f"
+        }
+      }
+    },
+    {
+      "version": "5.6.7",
+      "date": "2026-11-23",
+      "notes": "### Fehlerbehebungen\n- **Updates:** Die Prüfung beim Start und „Jetzt nach Updates suchen“ fragen weiter zuerst GitHub. Nur wenn GitHub nicht\n  erreichbar ist, wird jetzt automatisch der Ersatzserver gefragt (signierte Versionsliste, jede Datei wird wie gewohnt\n  geprüft). Bisher bekam man neue Versionen in diesem Fall nur über „Fallback-Update prüfen“ angezeigt.\n- **3D für größere Moleküle:** Ab etwa 120 Atomen (z. B. Peptide ab etwa acht Aminosäuren, DNA ab etwa fünf\n  Nukleotiden) brach die 3D-Berechnung mit der falschen Meldung ab, kein Konformer erfülle die Stereochemie. Die\n  Kraftfeldoptimierung läuft jetzt bis zum Ende; alle in der Zeichnung festgelegten Stereozentren werden im 3D-Modell\n  weiter geprüft.\n- **Prüfung:** An Phosphodiestern (DNA, RNA, ATP, Phospholipide) und Sulfinsäuren wurden fälschlich „Stereozentren ohne\n  festgelegte Konfiguration“ gemeldet und mitgezählt. Echte Stereozentren an P und S (z. B. Phosphorothioate,\n  Sulfoxide, Cyclophosphamid) bleiben erhalten.\n- Fehlerberichte des Zeichen-Editors landen jetzt im Fehlerprotokoll; harmlose Browser-Hinweise (ResizeObserver) nicht\n  mehr.",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "MoleculeStudio-Setup-5.6.7-x64.exe",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.7/MoleculeStudio-Setup-5.6.7-x64.exe",
+          "size": 670015201,
+          "sha256": "f00baf5d02a837924f32df2d03d021c243505b233d0c35e1d0ac6bd91455d825"
+        }
+      ],
+      "components": [
+        {
+          "id": "electron",
+          "set": "program",
+          "hash": "f5b1434828367b0127dbfda40489eadb43df63dedc3350712fa194ff4f9e77bb",
+          "archive": {
+            "name": "program-electron-f5b143482836.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-electron-f5b143482836.zip",
+            "size": 49394156,
+            "sha256": "4f918852202e1bc4d1472830e83e333cd04836c2c1bf60238f37c18459b55700"
+          }
+        },
+        {
+          "id": "launcher",
+          "set": "program",
+          "hash": "94c698e7cc531b7e8b56b667546fa61fefa0280be425f418d6979a78787adc12",
+          "chunked": true
+        },
+        {
+          "id": "app",
+          "set": "program",
+          "hash": "30c41bc8956f626d8d788b487e152ee1c6963f3809b3aaab004090470b990fdc",
+          "archive": {
+            "name": "program-app-30c41bc8956f.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.7/program-app-30c41bc8956f.zip",
+            "size": 21161688,
+            "sha256": "01073e432052a8b5a2d39933e742061f0fd5a389820b478e8a6fb44dc43d8fa9"
+          }
+        },
+        {
+          "id": "chemistry",
+          "set": "program",
+          "hash": "dc7b2856054f7857051478184838e3a76ca77a319d228e97d88f0bffcca9abbb",
+          "archive": {
+            "name": "program-chemistry-dc7b2856054f.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.7/program-chemistry-dc7b2856054f.zip",
+            "size": 24692857,
+            "sha256": "4807c83b48047bd75f94c86674db4c1f40dd402b6bc8a018b41d1a2fd17fa066"
+          }
+        },
+        {
+          "id": "java",
+          "set": "program",
+          "hash": "4294778e145df0c4081ef0aa2aa5cc7157ca30306bfc83c5cc15efb6d144488b",
+          "archive": {
+            "name": "program-java-4294778e145d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-java-4294778e145d.zip",
+            "size": 49209596,
+            "sha256": "02cac73245684a91875153944093b36c69cb25d05759f1b40fc349e2a2a12440"
+          }
+        },
+        {
+          "id": "python",
+          "set": "program",
+          "hash": "7b3dc2d9b5ff19958a957275179735321955418b19b9fe491bc61659d8a3008c",
+          "archive": {
+            "name": "program-python-7b3dc2d9b5ff.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-python-7b3dc2d9b5ff.zip",
+            "size": 87119909,
+            "sha256": "a9e23da01027b13e97df3fe68597d8cf3edff9de2d16ef21c308bc4548be29ff"
+          }
+        },
+        {
+          "id": "quantum",
+          "set": "program",
+          "hash": "2c93e4287d2dc58d9c1a7958f4a8d0d35cb6a8e0755838955f37eabb61c6e2c9",
+          "archive": {
+            "name": "program-quantum-2c93e4287d2d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.4/program-quantum-2c93e4287d2d.zip",
+            "size": 355626560,
+            "sha256": "f4bbab27b55e51a9034cd1002f127f576755e69ce6c578e43249846377e1e79b"
+          }
+        },
+        {
+          "id": "ml-meta",
+          "set": "ml",
+          "hash": "0c09a3f2896e76d6cdff3bfea127807fbfb09fbfb28dd0f68fc2d6e84fa23074",
+          "archive": {
+            "name": "ml-ml-meta-0c09a3f2896e.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-meta-0c09a3f2896e.zip",
+            "size": 14018,
+            "sha256": "1f886ec865e75e04365de8d716589cde1415d9a2e54e35c22869ba8c6532d820"
+          }
+        },
+        {
+          "id": "ml-flower",
+          "set": "ml",
+          "hash": "80008e83510f65a09bb2945bf4460e2d83cbae2e437f86259e71bb2ff96e14e6",
+          "archive": {
+            "name": "ml-ml-flower-80008e83510f.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-flower-80008e83510f.zip",
+            "size": 59389220,
+            "sha256": "2a593d214e5730d126eddef70438a1fc96da23a499a10c057a3118735d87d397"
+          }
+        },
+        {
+          "id": "ml-torch",
+          "set": "ml",
+          "hash": "0bec01ccc99ad29be383835c0b20fb867a7081796dde3c9d19709351307517a2",
+          "archive": {
+            "name": "ml-ml-torch-0bec01ccc99a.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-torch-0bec01ccc99a.zip",
+            "size": 97554857,
+            "sha256": "85ad741d9ebb284a9018ad683ca552c2ca28acdbd5eca23ecd5860d5d995653d"
+          }
+        },
+        {
+          "id": "ml-deps",
+          "set": "ml",
+          "hash": "6c0990b9e4e5022dd74f47c214025d01a8cd276f5b2e5833ccd715a1dc124e9d",
+          "archive": {
+            "name": "ml-ml-deps-6c0990b9e4e5.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-deps-6c0990b9e4e5.zip",
+            "size": 14385231,
+            "sha256": "3ee55f9520409236fe273e7b968e1e9ec57aad77f05a5e50213f76200e85ecf4"
+          }
+        },
+        {
+          "id": "ml-retro",
+          "set": "ml",
+          "hash": "17d7a84aaa381adf13db2ccc2d792a26c69a0d2c30267ae3c8c054fa0740a0d3",
+          "archive": {
+            "name": "ml-ml-retro-17d7a84aaa38.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-retro-17d7a84aaa38.zip",
+            "size": 87036194,
+            "sha256": "cc09d3c0f01716e19d9bb8f4be6f54f7f3b89d60d319229896d823fcb928ffab"
+          }
+        }
+      ],
+      "chunkPacks": [
+        {
+          "name": "program-launcher-chunks-5.6.7.bin",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.7/program-launcher-chunks-5.6.7.bin",
+          "size": 2097152,
+          "sha256": "0124d5e59c546483de81548e39584b4485ecbc1cb08e48862c9db8a14b57bfe5",
+          "chunks": [
+            {
+              "sha256": "ceef87c4e7c43045a5eb4c9257fa289b92d954a3a842b89923e2848af3f90e53",
+              "size": 1048576
+            },
+            {
+              "sha256": "72da1de8dc894e5ab1c27496939e7fe22f9753345a906107dd2f9b9c4fbaa4ae",
+              "size": 1048576
+            }
+          ]
+        }
+      ],
+      "manifests": {
+        "program": {
+          "name": "program-manifest-5.6.7.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.7/program-manifest-5.6.7.json",
+          "size": 3762764,
+          "sha256": "ad794e443c37d923e47099ea557b2f434b115f9b6b51e1a121cdd2f1464e151c"
+        },
+        "ml": {
+          "name": "ml-manifest-5.6.7.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.7/ml-manifest-5.6.7.json",
+          "size": 803961,
+          "sha256": "6e9a34ad6c8c51d384c069dd6ea9c2e9f3c536bc8daae473978383962915139f"
+        }
+      }
+    },
+    {
+      "version": "5.6.6",
+      "date": "2026-11-23",
+      "notes": "### Sequenz-Werkzeug (Peptid, RNA, DNA) überarbeitet\n- **Zeichnet wieder:** Ein Fehler im Hintergrund-Rechenprozess verhinderte, dass Sequenzen (und sehr große Strukturen\n  aus dem Namensfeld) überhaupt gezeichnet wurden.\n- **Kennzahlen beim Tippen:** Länge, Summenformel, mittlere und monoisotopische Masse; bei Peptiden Nettoladung bei\n  pH 7, isoelektrischer Punkt und ε₂₈₀; bei DNA/RNA GC-Gehalt, bei DNA geschätzte Schmelztemperatur.\n- **DNA/RNA:** „Gegenstrang“ (revers-komplementär) und „In Peptid übersetzen“ (Standardcode bis zum Stoppcodon);\n  beim Wechsel zwischen DNA und RNA wird T↔U im Text umgeschrieben.\n- **Kurzschreibweise** (Ala–Cys …, dA–P–dC …): Formel, Masse und Prüfung rechnen jetzt mit der ganzen Kette statt\n  eine Warnung zu zeigen.\n- Neue Ketten erscheinen ganz im Fenster und nicht mehr über schon gezeichneten Strukturen; alles auf Deutsch.\n\n### Zeichen-Editor auf Octet 1.1.2\nDie Neuerungen von Octet Draw 1.1.2 sind übernommen (ohne Octets 3D-Funktionen; dafür hat Molecule Studio seine eigene\n3D-Ansicht):\n- **Spektren:** ¹⁹F- und ³¹P-NMR-Vorhersage (Reiter im Bereich Spektren, sobald die Struktur F oder P enthält), „¹H\n  entkoppeln“, Aufspaltung durch F und P in ¹H- und ¹³C-Spektren, Messspektren von ¹⁹F und ³¹P. Unter Analyse → Mehr\n  „Massenspektrum der ganzen Struktur“.\n- **Vorlagen:** viele neue Sätze, z. B. Seitenketten, Peptide, DNA/RNA, Polyeder, Kohlenstoff (C₆₀, C₇₀),\n  Photochemie; in Schemata auch Cliparts (Laborgeräte, Zellen, Biomoleküle …).\n- **Formen in Schemata:** Gel, Plasmidkarte und Membran.\n- **Stöchiometrie-Tabelle:** Rollen (Edukt, Katalysator, Lösungsmittel), mol%, Konzentration, Dichten, erwartete und\n  gemessene Masse, Bedingungen, Tabelle kopieren.\n- **Versuchsseite und Gefährdungsbeurteilung** (Zeichenstil und Seite → Für: Versuch), auf Deutsch.\n- **Eigenschaften:** CAS-Nummer; mit eingeschalteter Online-Suche GHS-Gefahren aus PubChem („Gefahren suchen“).\n- **Suchen:** Rechtsklick auf eine Struktur → In Reaxys, PubChem oder SciFinder suchen, Google Scholar und\n  Google Patents (nur mit Einstellungen → Zwischenablage und Online → Online-Suche).\n- **Formate:** Export als CML, Connection Table, LaTeX (chemfig), 3MF (3D-Druckmodell) und BMP; Öffnen von CIF/mmCIF\n  und Connection Tables; HELM, FASTA und SLN kopieren; Zeichnung → „Zeichnung oder Bild aus Datei …“.\n- **Einstellungen:** Bereich „Erweitert“ (Strichstärken und Schriften nur der Auswahl), Hinweis auf die externen\n  Programme und Daten, die Molecule Studio nutzt.\n- Rechtsklick auf eine leere Fläche: wieder ganz auf Deutsch, mit „Zeichnung einpassen“ und „Zeichnung zentrieren“.\n- Farbmenüs mit zuletzt benutzten Farben und Pipette, Periodensystem am Textwerkzeug, glattere Elektronenpfeile und\n  viele Fehlerbehebungen aus Octet.",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "MoleculeStudio-Setup-5.6.6-x64.exe",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.6/MoleculeStudio-Setup-5.6.6-x64.exe",
+          "size": 670013592,
+          "sha256": "2ab772a2ce77fcbc2c60f09c17136bceb7899b0e873118f8dc379b4f5afda9ea"
+        }
+      ],
+      "components": [
+        {
+          "id": "electron",
+          "set": "program",
+          "hash": "f5b1434828367b0127dbfda40489eadb43df63dedc3350712fa194ff4f9e77bb",
+          "archive": {
+            "name": "program-electron-f5b143482836.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-electron-f5b143482836.zip",
+            "size": 49394156,
+            "sha256": "4f918852202e1bc4d1472830e83e333cd04836c2c1bf60238f37c18459b55700"
+          }
+        },
+        {
+          "id": "launcher",
+          "set": "program",
+          "hash": "a300d2d98d4d256c368666d48749131688451a58777f4d8a14511a3761f6f3ed",
+          "chunked": true
+        },
+        {
+          "id": "app",
+          "set": "program",
+          "hash": "482e84a68bf2a2868bbd0a04e1d80ceb7c2d02129269f5a36536240e9f09c06f",
+          "archive": {
+            "name": "program-app-482e84a68bf2.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.6/program-app-482e84a68bf2.zip",
+            "size": 21161103,
+            "sha256": "e731185257c3e66fda676e53c65a18eab9df743ee2d7574e7f5cc8e90f880900"
+          }
+        },
+        {
+          "id": "chemistry",
+          "set": "program",
+          "hash": "f71b5f2040ef17fe2c25ec524202788743ac0c08d9108e0eff54a0b6c4e8805b",
+          "archive": {
+            "name": "program-chemistry-f71b5f2040ef.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.4/program-chemistry-f71b5f2040ef.zip",
+            "size": 24691984,
+            "sha256": "a0ac85e320601fcf1f00caca5b36b138ca9f48eed9317dac3ba80e2c04d11dd9"
+          }
+        },
+        {
+          "id": "java",
+          "set": "program",
+          "hash": "4294778e145df0c4081ef0aa2aa5cc7157ca30306bfc83c5cc15efb6d144488b",
+          "archive": {
+            "name": "program-java-4294778e145d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-java-4294778e145d.zip",
+            "size": 49209596,
+            "sha256": "02cac73245684a91875153944093b36c69cb25d05759f1b40fc349e2a2a12440"
+          }
+        },
+        {
+          "id": "python",
+          "set": "program",
+          "hash": "7b3dc2d9b5ff19958a957275179735321955418b19b9fe491bc61659d8a3008c",
+          "archive": {
+            "name": "program-python-7b3dc2d9b5ff.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-python-7b3dc2d9b5ff.zip",
+            "size": 87119909,
+            "sha256": "a9e23da01027b13e97df3fe68597d8cf3edff9de2d16ef21c308bc4548be29ff"
+          }
+        },
+        {
+          "id": "quantum",
+          "set": "program",
+          "hash": "2c93e4287d2dc58d9c1a7958f4a8d0d35cb6a8e0755838955f37eabb61c6e2c9",
+          "archive": {
+            "name": "program-quantum-2c93e4287d2d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.4/program-quantum-2c93e4287d2d.zip",
+            "size": 355626560,
+            "sha256": "f4bbab27b55e51a9034cd1002f127f576755e69ce6c578e43249846377e1e79b"
+          }
+        },
+        {
+          "id": "ml-meta",
+          "set": "ml",
+          "hash": "0c09a3f2896e76d6cdff3bfea127807fbfb09fbfb28dd0f68fc2d6e84fa23074",
+          "archive": {
+            "name": "ml-ml-meta-0c09a3f2896e.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-meta-0c09a3f2896e.zip",
+            "size": 14018,
+            "sha256": "1f886ec865e75e04365de8d716589cde1415d9a2e54e35c22869ba8c6532d820"
+          }
+        },
+        {
+          "id": "ml-flower",
+          "set": "ml",
+          "hash": "80008e83510f65a09bb2945bf4460e2d83cbae2e437f86259e71bb2ff96e14e6",
+          "archive": {
+            "name": "ml-ml-flower-80008e83510f.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-flower-80008e83510f.zip",
+            "size": 59389220,
+            "sha256": "2a593d214e5730d126eddef70438a1fc96da23a499a10c057a3118735d87d397"
+          }
+        },
+        {
+          "id": "ml-torch",
+          "set": "ml",
+          "hash": "0bec01ccc99ad29be383835c0b20fb867a7081796dde3c9d19709351307517a2",
+          "archive": {
+            "name": "ml-ml-torch-0bec01ccc99a.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-torch-0bec01ccc99a.zip",
+            "size": 97554857,
+            "sha256": "85ad741d9ebb284a9018ad683ca552c2ca28acdbd5eca23ecd5860d5d995653d"
+          }
+        },
+        {
+          "id": "ml-deps",
+          "set": "ml",
+          "hash": "6c0990b9e4e5022dd74f47c214025d01a8cd276f5b2e5833ccd715a1dc124e9d",
+          "archive": {
+            "name": "ml-ml-deps-6c0990b9e4e5.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-deps-6c0990b9e4e5.zip",
+            "size": 14385231,
+            "sha256": "3ee55f9520409236fe273e7b968e1e9ec57aad77f05a5e50213f76200e85ecf4"
+          }
+        },
+        {
+          "id": "ml-retro",
+          "set": "ml",
+          "hash": "17d7a84aaa381adf13db2ccc2d792a26c69a0d2c30267ae3c8c054fa0740a0d3",
+          "archive": {
+            "name": "ml-ml-retro-17d7a84aaa38.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-retro-17d7a84aaa38.zip",
+            "size": 87036194,
+            "sha256": "cc09d3c0f01716e19d9bb8f4be6f54f7f3b89d60d319229896d823fcb928ffab"
+          }
+        }
+      ],
+      "chunkPacks": [
+        {
+          "name": "program-launcher-chunks-5.6.6.bin",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.6/program-launcher-chunks-5.6.6.bin",
+          "size": 2097152,
+          "sha256": "17e5ccb59c9161e6e921ca373ae8c7bfa0c19a26345c1d821eca9009eaeedbc3",
+          "chunks": [
+            {
+              "sha256": "5c46f022feb71f6c6792464368342110ccc1656aab20c385726a035faf9b3c47",
+              "size": 1048576
+            },
+            {
+              "sha256": "741014d596b80ef19173639a8150b58b0fd91715a1f9e53d6f31ff72d65d7e0b",
+              "size": 1048576
+            }
+          ]
+        }
+      ],
+      "manifests": {
+        "program": {
+          "name": "program-manifest-5.6.6.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.6/program-manifest-5.6.6.json",
+          "size": 3762764,
+          "sha256": "4a604c3df2daad1e0305d1b88e9f98f0c941bbef38f8fc355a5cb49d364de61b"
+        },
+        "ml": {
+          "name": "ml-manifest-5.6.6.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.6/ml-manifest-5.6.6.json",
+          "size": 803961,
+          "sha256": "6e9a34ad6c8c51d384c069dd6ea9c2e9f3c536bc8daae473978383962915139f"
+        }
+      }
+    },
+    {
+      "version": "5.6.5",
+      "date": "2026-11-22",
+      "notes": "### Zeichenfläche\n- Der Hinweis auf einer leeren Zeichenfläche („Mit der Palette links zeichnen …“) verschwindet jetzt, sobald irgendetwas\n  darauf ist – auch nur ein Text, ein Pfeil oder eine Form. Vorher blieb er über Zeichnungen ohne Atome stehen.",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "MoleculeStudio-Setup-5.6.5-x64.exe",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.5/MoleculeStudio-Setup-5.6.5-x64.exe",
+          "size": 668979052,
+          "sha256": "5e89793e4ff1870753b6eb75844010d2ff05e9aa6c51bba3676da5f3eb135577"
+        }
+      ],
+      "components": [
+        {
+          "id": "electron",
+          "set": "program",
+          "hash": "f5b1434828367b0127dbfda40489eadb43df63dedc3350712fa194ff4f9e77bb",
+          "archive": {
+            "name": "program-electron-f5b143482836.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-electron-f5b143482836.zip",
+            "size": 49394156,
+            "sha256": "4f918852202e1bc4d1472830e83e333cd04836c2c1bf60238f37c18459b55700"
+          }
+        },
+        {
+          "id": "launcher",
+          "set": "program",
+          "hash": "42da9d8b6a221bcbc7202fe43a76f1889d9b0c9f633cce7061952a70749b08bc",
+          "chunked": true
+        },
+        {
+          "id": "app",
+          "set": "program",
+          "hash": "c689d9fb69fe457fc44ab74ada3a438b8ef4df50442097c83b595f01f5fdcdf7",
+          "archive": {
+            "name": "program-app-c689d9fb69fe.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.5/program-app-c689d9fb69fe.zip",
+            "size": 20112041,
+            "sha256": "1be61fedc8f8e8d568dd0fb2460127f4632355a95fc6c739daf4f4dd019dffd5"
+          }
+        },
+        {
+          "id": "chemistry",
+          "set": "program",
+          "hash": "f71b5f2040ef17fe2c25ec524202788743ac0c08d9108e0eff54a0b6c4e8805b",
+          "archive": {
+            "name": "program-chemistry-f71b5f2040ef.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.4/program-chemistry-f71b5f2040ef.zip",
+            "size": 24691984,
+            "sha256": "a0ac85e320601fcf1f00caca5b36b138ca9f48eed9317dac3ba80e2c04d11dd9"
+          }
+        },
+        {
+          "id": "java",
+          "set": "program",
+          "hash": "4294778e145df0c4081ef0aa2aa5cc7157ca30306bfc83c5cc15efb6d144488b",
+          "archive": {
+            "name": "program-java-4294778e145d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-java-4294778e145d.zip",
+            "size": 49209596,
+            "sha256": "02cac73245684a91875153944093b36c69cb25d05759f1b40fc349e2a2a12440"
+          }
+        },
+        {
+          "id": "python",
+          "set": "program",
+          "hash": "7b3dc2d9b5ff19958a957275179735321955418b19b9fe491bc61659d8a3008c",
+          "archive": {
+            "name": "program-python-7b3dc2d9b5ff.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-python-7b3dc2d9b5ff.zip",
+            "size": 87119909,
+            "sha256": "a9e23da01027b13e97df3fe68597d8cf3edff9de2d16ef21c308bc4548be29ff"
+          }
+        },
+        {
+          "id": "quantum",
+          "set": "program",
+          "hash": "2c93e4287d2dc58d9c1a7958f4a8d0d35cb6a8e0755838955f37eabb61c6e2c9",
+          "archive": {
+            "name": "program-quantum-2c93e4287d2d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.4/program-quantum-2c93e4287d2d.zip",
+            "size": 355626560,
+            "sha256": "f4bbab27b55e51a9034cd1002f127f576755e69ce6c578e43249846377e1e79b"
+          }
+        },
+        {
+          "id": "ml-meta",
+          "set": "ml",
+          "hash": "0c09a3f2896e76d6cdff3bfea127807fbfb09fbfb28dd0f68fc2d6e84fa23074",
+          "archive": {
+            "name": "ml-ml-meta-0c09a3f2896e.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-meta-0c09a3f2896e.zip",
+            "size": 14018,
+            "sha256": "1f886ec865e75e04365de8d716589cde1415d9a2e54e35c22869ba8c6532d820"
+          }
+        },
+        {
+          "id": "ml-flower",
+          "set": "ml",
+          "hash": "80008e83510f65a09bb2945bf4460e2d83cbae2e437f86259e71bb2ff96e14e6",
+          "archive": {
+            "name": "ml-ml-flower-80008e83510f.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-flower-80008e83510f.zip",
+            "size": 59389220,
+            "sha256": "2a593d214e5730d126eddef70438a1fc96da23a499a10c057a3118735d87d397"
+          }
+        },
+        {
+          "id": "ml-torch",
+          "set": "ml",
+          "hash": "0bec01ccc99ad29be383835c0b20fb867a7081796dde3c9d19709351307517a2",
+          "archive": {
+            "name": "ml-ml-torch-0bec01ccc99a.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-torch-0bec01ccc99a.zip",
+            "size": 97554857,
+            "sha256": "85ad741d9ebb284a9018ad683ca552c2ca28acdbd5eca23ecd5860d5d995653d"
+          }
+        },
+        {
+          "id": "ml-deps",
+          "set": "ml",
+          "hash": "6c0990b9e4e5022dd74f47c214025d01a8cd276f5b2e5833ccd715a1dc124e9d",
+          "archive": {
+            "name": "ml-ml-deps-6c0990b9e4e5.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-deps-6c0990b9e4e5.zip",
+            "size": 14385231,
+            "sha256": "3ee55f9520409236fe273e7b968e1e9ec57aad77f05a5e50213f76200e85ecf4"
+          }
+        },
+        {
+          "id": "ml-retro",
+          "set": "ml",
+          "hash": "17d7a84aaa381adf13db2ccc2d792a26c69a0d2c30267ae3c8c054fa0740a0d3",
+          "archive": {
+            "name": "ml-ml-retro-17d7a84aaa38.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-retro-17d7a84aaa38.zip",
+            "size": 87036194,
+            "sha256": "cc09d3c0f01716e19d9bb8f4be6f54f7f3b89d60d319229896d823fcb928ffab"
+          }
+        }
+      ],
+      "chunkPacks": [
+        {
+          "name": "program-launcher-chunks-5.6.5.bin",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.5/program-launcher-chunks-5.6.5.bin",
+          "size": 2097152,
+          "sha256": "81b47aa0506d91146605457fd123a7adf666e910c48bd87f32ae49442247c563",
+          "chunks": [
+            {
+              "sha256": "87537a1efdb3c394e4ae51bb03c04d6e677f42f98747676b01377b60b2008afe",
+              "size": 1048576
+            },
+            {
+              "sha256": "b8c6f8e21a82561f45b2e8c4697701da4b2c6d2a22a0db09490da5b931e22a73",
+              "size": 1048576
+            }
+          ]
+        }
+      ],
+      "manifests": {
+        "program": {
+          "name": "program-manifest-5.6.5.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.5/program-manifest-5.6.5.json",
+          "size": 3762764,
+          "sha256": "9537f4bde88af7144d2dcdf77ce735c5c53505759852e608b60acb41c58c2062"
+        },
+        "ml": {
+          "name": "ml-manifest-5.6.5.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.5/ml-manifest-5.6.5.json",
+          "size": 803961,
+          "sha256": "6e9a34ad6c8c51d384c069dd6ea9c2e9f3c536bc8daae473978383962915139f"
+        }
+      }
+    },
+    {
+      "version": "5.6.4",
+      "date": "2026-11-22",
+      "notes": "### Deutsch und Englisch\n- **Das ganze Programm auf Englisch:** Unter *Einstellungen → Sprache* auf Englisch umgestellt, ist jetzt alles\n  englisch – auch Meldungen, Prüfergebnisse, Reaktionsnamen und Erklärungen der Chemie-Berechnungen, Orbitale,\n  Updates, Installer und Handbuch. Zahlen erscheinen dann mit Dezimalpunkt. Der KI-Assistent antwortet in der\n  eingestellten Sprache.\n- Eine neue Installation startet in der Sprache von Windows; wer das Programm schon nutzt, behält seine Einstellung.\n\n### Namenssuche\n- **Deutsche Namen auch ohne Internet:** Die Suche versteht jetzt deutsche Trivialnamen und Schreibweisen\n  (Ameisensäure, Milchsäure, Propansäure, Chlorbenzol, Butan-2-on, Essigsäureethylester, Harnstoff …). Gemessen an\n  111 gängigen Namen aus Schule und Grundstudium: vorher 78 gefunden, jetzt alle.\n- „Ethandiol“ ergibt jetzt Ethan-1,2-diol (vorher fälschlich das 1,1-Diol).\n- Bei einem Tippfehler schlägt die Meldung ähnliche Namen vor, statt nur „kein Treffer“ zu melden.\n\n### Updates\n- **Ersatzquelle über die Website:** Ist GitHub nicht erreichbar, fragt „Fallback-Update prüfen“ jetzt\n  molecule-studio.com/updates/ statt einer festen Serveradresse; die Website leitet zum Update-Server weiter. Die\n  Versionsliste bleibt signiert.",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "MoleculeStudio-Setup-5.6.4-x64.exe",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.4/MoleculeStudio-Setup-5.6.4-x64.exe",
+          "size": 668978976,
+          "sha256": "b0d0aecce267699c2f0b28908e41a8d86833fd40135353a22c2096697083787c"
+        }
+      ],
+      "components": [
+        {
+          "id": "electron",
+          "set": "program",
+          "hash": "f5b1434828367b0127dbfda40489eadb43df63dedc3350712fa194ff4f9e77bb",
+          "archive": {
+            "name": "program-electron-f5b143482836.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-electron-f5b143482836.zip",
+            "size": 49394156,
+            "sha256": "4f918852202e1bc4d1472830e83e333cd04836c2c1bf60238f37c18459b55700"
+          }
+        },
+        {
+          "id": "launcher",
+          "set": "program",
+          "hash": "a721f235e6e1678bc9eb44012ced058387f1fcc066090bd2fb1d3d2806726dbb",
+          "chunked": true
+        },
+        {
+          "id": "app",
+          "set": "program",
+          "hash": "bcdc7a7e2d88f5e1efeba8da419edd6bb346e12247df088c3d40f7a13f5c3892",
+          "archive": {
+            "name": "program-app-bcdc7a7e2d88.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.4/program-app-bcdc7a7e2d88.zip",
+            "size": 20111918,
+            "sha256": "15a684ef0a7e04f01069c6b8cb88ca1568c01745486fb1ea8e888496aadb1ca6"
+          }
+        },
+        {
+          "id": "chemistry",
+          "set": "program",
+          "hash": "f71b5f2040ef17fe2c25ec524202788743ac0c08d9108e0eff54a0b6c4e8805b",
+          "archive": {
+            "name": "program-chemistry-f71b5f2040ef.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.4/program-chemistry-f71b5f2040ef.zip",
+            "size": 24691984,
+            "sha256": "a0ac85e320601fcf1f00caca5b36b138ca9f48eed9317dac3ba80e2c04d11dd9"
+          }
+        },
+        {
+          "id": "java",
+          "set": "program",
+          "hash": "4294778e145df0c4081ef0aa2aa5cc7157ca30306bfc83c5cc15efb6d144488b",
+          "archive": {
+            "name": "program-java-4294778e145d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-java-4294778e145d.zip",
+            "size": 49209596,
+            "sha256": "02cac73245684a91875153944093b36c69cb25d05759f1b40fc349e2a2a12440"
+          }
+        },
+        {
+          "id": "python",
+          "set": "program",
+          "hash": "7b3dc2d9b5ff19958a957275179735321955418b19b9fe491bc61659d8a3008c",
+          "archive": {
+            "name": "program-python-7b3dc2d9b5ff.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-python-7b3dc2d9b5ff.zip",
+            "size": 87119909,
+            "sha256": "a9e23da01027b13e97df3fe68597d8cf3edff9de2d16ef21c308bc4548be29ff"
+          }
+        },
+        {
+          "id": "quantum",
+          "set": "program",
+          "hash": "2c93e4287d2dc58d9c1a7958f4a8d0d35cb6a8e0755838955f37eabb61c6e2c9",
+          "archive": {
+            "name": "program-quantum-2c93e4287d2d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.4/program-quantum-2c93e4287d2d.zip",
+            "size": 355626560,
+            "sha256": "f4bbab27b55e51a9034cd1002f127f576755e69ce6c578e43249846377e1e79b"
+          }
+        },
+        {
+          "id": "ml-meta",
+          "set": "ml",
+          "hash": "0c09a3f2896e76d6cdff3bfea127807fbfb09fbfb28dd0f68fc2d6e84fa23074",
+          "archive": {
+            "name": "ml-ml-meta-0c09a3f2896e.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-meta-0c09a3f2896e.zip",
+            "size": 14018,
+            "sha256": "1f886ec865e75e04365de8d716589cde1415d9a2e54e35c22869ba8c6532d820"
+          }
+        },
+        {
+          "id": "ml-flower",
+          "set": "ml",
+          "hash": "80008e83510f65a09bb2945bf4460e2d83cbae2e437f86259e71bb2ff96e14e6",
+          "archive": {
+            "name": "ml-ml-flower-80008e83510f.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-flower-80008e83510f.zip",
+            "size": 59389220,
+            "sha256": "2a593d214e5730d126eddef70438a1fc96da23a499a10c057a3118735d87d397"
+          }
+        },
+        {
+          "id": "ml-torch",
+          "set": "ml",
+          "hash": "0bec01ccc99ad29be383835c0b20fb867a7081796dde3c9d19709351307517a2",
+          "archive": {
+            "name": "ml-ml-torch-0bec01ccc99a.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-torch-0bec01ccc99a.zip",
+            "size": 97554857,
+            "sha256": "85ad741d9ebb284a9018ad683ca552c2ca28acdbd5eca23ecd5860d5d995653d"
+          }
+        },
+        {
+          "id": "ml-deps",
+          "set": "ml",
+          "hash": "6c0990b9e4e5022dd74f47c214025d01a8cd276f5b2e5833ccd715a1dc124e9d",
+          "archive": {
+            "name": "ml-ml-deps-6c0990b9e4e5.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-deps-6c0990b9e4e5.zip",
+            "size": 14385231,
+            "sha256": "3ee55f9520409236fe273e7b968e1e9ec57aad77f05a5e50213f76200e85ecf4"
+          }
+        },
+        {
+          "id": "ml-retro",
+          "set": "ml",
+          "hash": "17d7a84aaa381adf13db2ccc2d792a26c69a0d2c30267ae3c8c054fa0740a0d3",
+          "archive": {
+            "name": "ml-ml-retro-17d7a84aaa38.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-retro-17d7a84aaa38.zip",
+            "size": 87036194,
+            "sha256": "cc09d3c0f01716e19d9bb8f4be6f54f7f3b89d60d319229896d823fcb928ffab"
+          }
+        }
+      ],
+      "chunkPacks": [
+        {
+          "name": "program-launcher-chunks-5.6.4.bin",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.4/program-launcher-chunks-5.6.4.bin",
+          "size": 2097152,
+          "sha256": "f4f2e5d713ecdd03f206fc8e6d7ae0b6ade0964b2d72b4bdc06d75a0c6f092ab",
+          "chunks": [
+            {
+              "sha256": "75a21c36de6b2685de0ddfd2a79d0bd6860c3137cea5867220fbaf19ca25bbf6",
+              "size": 1048576
+            },
+            {
+              "sha256": "886d2e5ac9eccf982e0b07cdae4c6604a384aae460f380f133a3c4a528e73a23",
+              "size": 1048576
+            }
+          ]
+        }
+      ],
+      "manifests": {
+        "program": {
+          "name": "program-manifest-5.6.4.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.4/program-manifest-5.6.4.json",
+          "size": 3762764,
+          "sha256": "f955159affaf0033b0f0468f44a13aaeb6df0b5712a747dbd6fb15b9535b2948"
+        },
+        "ml": {
+          "name": "ml-manifest-5.6.4.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.4/ml-manifest-5.6.4.json",
+          "size": 803961,
+          "sha256": "6e9a34ad6c8c51d384c069dd6ea9c2e9f3c536bc8daae473978383962915139f"
+        }
+      }
+    },
+    {
+      "version": "5.6.3",
+      "date": "2026-11-21",
+      "notes": "### Molekülorbitale\r\n- **Schneller:** Ein Orbitalwechsel dauert unter einer Sekunde statt 5–8 s, die erste Rechnung 2–6 s statt 9–17 s.\r\n  Die Orbitale um HOMO und LUMO werden im Hintergrund vorbereitet.\r\n- **Energieschema neben dem 3D-Bild** – die eine Stelle, an der man ein Orbital wählt: jedes Niveau mit seinem Typ wie\r\n  im Lehrbuch (σ, π, n, π*, σ*), Besetzung (↑↓) und HOMO–LUMO-Abstand; entartete Orbitale nebeneinander, auf Wunsch\r\n  als gemeinsame Dichte. „Mehr Niveaus“ zeigt alle Valenzorbitale. Die größere 3D-Fläche wird auf jedes Orbital\r\n  eingepasst.\r\n- **Atome anklicken:** Neben dem Bild erscheinen die **Elektronenpaare** des Atoms – freie Elektronenpaare und\r\n  Bindungen mit Energie. Ein Klick zeigt das Orbital, in dem sich das Paar aufhält, die Karte nennt die\r\n  Molekülorbitale, in denen es steckt (Formaldehyd-O: zwei freie Paare, das obere zu 70 % im HOMO). Unter\r\n  „Molekülorbitale“ sind Niveaus ohne Anteil am Atom blass; zwei verbundene Atome (Strg+Klick) färben sie grün\r\n  (bindend) oder rot (antibindend). Ein erneuter Klick wählt ein Atom ab.\r\n- **Karte „Angezeigtes Orbital“:** Typ, Energie, Entartung, Anteil an der Auswahl und Wirkung an der Bindung in\r\n  Worten – auch wenn beides auseinandergeht (das HOMO des Butadiens ist bindend, zwischen C2 und C3 aber antibindend).\r\n- **Genauer:** Orbitale werden automatisch mit 6-31G(d) statt STO-3G gerechnet (Butadien-LUMO +3,5 statt +6,6 eV);\r\n  große Moleküle fallen mit Hinweis auf STO-3G zurück. Fehler behoben: gleichwertige Atome bekamen verschiedene Anteile\r\n  (Benzol), bei Anionen erschienen bedeutungslose hohe Orbitale, 1s-Orbitale konnten oben stehen.\r\n- **Lehrhilfen:** Knotenflächen (ψ = 0) zwischen den Lappen einblenden; ein zweites Orbital als grün/violettes\r\n  Gitternetz darüberlegen. Die Phasenwolke ist durchscheinender.\r\n- Aufgeräumt: HOMO/LUMO-Knöpfe, Pfeile, Nummernfeld, Orbitalliste, Vorschaubildchen und das große Energiediagramm\r\n  sind entfallen; die Seitenleiste ist geordnet (Darstellung, Modell, Erweitert, Rechenqualität). Im dunklen Modus\r\n  sind Knöpfe, Karte und Energieschema jetzt gut lesbar.\r\n\r\n### Zeichnen\r\n- Vorlagenbibliothek auf Deutsch (Glycin, Toluol, Rundkolben …), die Suche findet deutsche und englische Namen.\r\n- Lange Einträge in den Werkzeugmenüs brechen um, statt abgeschnitten zu werden.\r\n- Neue Tasten: R Ring, V Vorlage, P Peptid, F Form, Umschalt+R Radierer.\r\n- Radierer: Ein Klick in einen Ring löscht den Ring.\r\n- Moleküle aus nur zwei Nicht-H-Atomen zeigen ihre C-Atome (H₂C=O, H₂C=CH₂ statt „=O“), wie es die IUPAC verlangt.\r\n\r\n### Updates\r\n- **Ersatzserver:** Ist GitHub nicht erreichbar, bieten Einstellungen → Updates „Fallback-Update prüfen“ an.\r\n  Versionsliste und Downloads kommen dann vom Ersatzserver; die Liste wird nur mit gültiger digitaler Signatur\r\n  angenommen, jede Datei wie gewohnt anhand ihrer Prüfsumme kontrolliert.\r\n- Die Programmbeschreibung in den Windows-Dateieigenschaften hatte kaputte Umlaute.",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "MoleculeStudio-Setup-5.6.3-x64.exe",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.3/MoleculeStudio-Setup-5.6.3-x64.exe",
+          "size": 706167070,
+          "sha256": "a096e2cc9c809b3da30e5fff93c369d08b57862b60ae2ad509f8561eac3459e2"
+        }
+      ],
+      "components": [
+        {
+          "id": "electron",
+          "set": "program",
+          "hash": "f5b1434828367b0127dbfda40489eadb43df63dedc3350712fa194ff4f9e77bb",
+          "archive": {
+            "name": "program-electron-f5b143482836.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-electron-f5b143482836.zip",
+            "size": 49394156,
+            "sha256": "4f918852202e1bc4d1472830e83e333cd04836c2c1bf60238f37c18459b55700"
+          }
+        },
+        {
+          "id": "launcher",
+          "set": "program",
+          "hash": "49c31d945b3b3208821b4fd23a1ed8f0d3693f9ebed06cd23fc292ee10829434",
+          "chunked": true
+        },
+        {
+          "id": "app",
+          "set": "program",
+          "hash": "0ca749f46d9b8efc7b6d29719bdb4cebf94421e6ce70bdbe2f8a4aa79f364053",
+          "archive": {
+            "name": "program-app-0ca749f46d9b.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.3/program-app-0ca749f46d9b.zip",
+            "size": 20087842,
+            "sha256": "a362ee218cab91b2d967c9f13613333e4d55ab8c6f8efc7182fa7dfaa48ee6f6"
+          }
+        },
+        {
+          "id": "chemistry",
+          "set": "program",
+          "hash": "6f7c88ce8e11dea68ba96f7a676c7b23cfe7679c9b0874b152302feeeac9837a",
+          "archive": {
+            "name": "program-chemistry-6f7c88ce8e11.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.3/program-chemistry-6f7c88ce8e11.zip",
+            "size": 24660682,
+            "sha256": "278505266257fc13abceaa6b5a9f97f5ccb8a4f3d28b71f4752ff253af55afc6"
+          }
+        },
+        {
+          "id": "java",
+          "set": "program",
+          "hash": "4294778e145df0c4081ef0aa2aa5cc7157ca30306bfc83c5cc15efb6d144488b",
+          "archive": {
+            "name": "program-java-4294778e145d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-java-4294778e145d.zip",
+            "size": 49209596,
+            "sha256": "02cac73245684a91875153944093b36c69cb25d05759f1b40fc349e2a2a12440"
+          }
+        },
+        {
+          "id": "python",
+          "set": "program",
+          "hash": "7b3dc2d9b5ff19958a957275179735321955418b19b9fe491bc61659d8a3008c",
+          "archive": {
+            "name": "program-python-7b3dc2d9b5ff.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-python-7b3dc2d9b5ff.zip",
+            "size": 87119909,
+            "sha256": "a9e23da01027b13e97df3fe68597d8cf3edff9de2d16ef21c308bc4548be29ff"
+          }
+        },
+        {
+          "id": "quantum",
+          "set": "program",
+          "hash": "2cac754f67f0c18843c5de5b0e9d3c7101a64a09b9928194f4739d811dbb5006",
+          "archive": {
+            "name": "program-quantum-2cac754f67f0.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-quantum-2cac754f67f0.zip",
+            "size": 394550565,
+            "sha256": "458d5b18699fc7f8b5a76e085fca94f72aa09fb94756be36de2e2feef270c3f0"
+          }
+        },
+        {
+          "id": "ml-meta",
+          "set": "ml",
+          "hash": "0c09a3f2896e76d6cdff3bfea127807fbfb09fbfb28dd0f68fc2d6e84fa23074",
+          "archive": {
+            "name": "ml-ml-meta-0c09a3f2896e.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-meta-0c09a3f2896e.zip",
+            "size": 14018,
+            "sha256": "1f886ec865e75e04365de8d716589cde1415d9a2e54e35c22869ba8c6532d820"
+          }
+        },
+        {
+          "id": "ml-flower",
+          "set": "ml",
+          "hash": "80008e83510f65a09bb2945bf4460e2d83cbae2e437f86259e71bb2ff96e14e6",
+          "archive": {
+            "name": "ml-ml-flower-80008e83510f.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-flower-80008e83510f.zip",
+            "size": 59389220,
+            "sha256": "2a593d214e5730d126eddef70438a1fc96da23a499a10c057a3118735d87d397"
+          }
+        },
+        {
+          "id": "ml-torch",
+          "set": "ml",
+          "hash": "0bec01ccc99ad29be383835c0b20fb867a7081796dde3c9d19709351307517a2",
+          "archive": {
+            "name": "ml-ml-torch-0bec01ccc99a.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-torch-0bec01ccc99a.zip",
+            "size": 97554857,
+            "sha256": "85ad741d9ebb284a9018ad683ca552c2ca28acdbd5eca23ecd5860d5d995653d"
+          }
+        },
+        {
+          "id": "ml-deps",
+          "set": "ml",
+          "hash": "6c0990b9e4e5022dd74f47c214025d01a8cd276f5b2e5833ccd715a1dc124e9d",
+          "archive": {
+            "name": "ml-ml-deps-6c0990b9e4e5.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-deps-6c0990b9e4e5.zip",
+            "size": 14385231,
+            "sha256": "3ee55f9520409236fe273e7b968e1e9ec57aad77f05a5e50213f76200e85ecf4"
+          }
+        },
+        {
+          "id": "ml-retro",
+          "set": "ml",
+          "hash": "17d7a84aaa381adf13db2ccc2d792a26c69a0d2c30267ae3c8c054fa0740a0d3",
+          "archive": {
+            "name": "ml-ml-retro-17d7a84aaa38.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-retro-17d7a84aaa38.zip",
+            "size": 87036194,
+            "sha256": "cc09d3c0f01716e19d9bb8f4be6f54f7f3b89d60d319229896d823fcb928ffab"
+          }
+        }
+      ],
+      "chunkPacks": [
+        {
+          "name": "program-launcher-chunks-5.6.3.bin",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.3/program-launcher-chunks-5.6.3.bin",
+          "size": 2097152,
+          "sha256": "24c0bd21f163fb9693171f5ac61ed42e94ef4e9e1bafb1854439b131847ac4ee",
+          "chunks": [
+            {
+              "sha256": "1d3d55991dd2eb5b41df581256ef0dae17ad29b2c7d54633f4484f8aab65d345",
+              "size": 1048576
+            },
+            {
+              "sha256": "eb550ec5c558a12557c06084deb8d398b47bbc2d455ce2728d609f05f57a5fc3",
+              "size": 1048576
+            }
+          ]
+        }
+      ],
+      "manifests": {
+        "program": {
+          "name": "program-manifest-5.6.3.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.3/program-manifest-5.6.3.json",
+          "size": 4010563,
+          "sha256": "abbe2dbf8183f19721f5540c4599fd56a388699e74d58f2b88555a630cc767de"
+        },
+        "ml": {
+          "name": "ml-manifest-5.6.3.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.3/ml-manifest-5.6.3.json",
+          "size": 803961,
+          "sha256": "6e9a34ad6c8c51d384c069dd6ea9c2e9f3c536bc8daae473978383962915139f"
+        }
+      }
+    },
+    {
+      "version": "5.6.2",
+      "date": "2026-11-20",
+      "notes": "### NMR: OH-, NH- und COOH-Protonen\n- Wasserstoffe an O, N und S werden jetzt nach Stoffklasse und Lösungsmittel vorhergesagt (Carbonsäure, Phenol mit\n  und ohne Wasserstoffbrücke, Alkohol, Amid, Anilin, Amin, Pyrrol/Indol, Thiol …). Vorher kamen sie aus gemischten\n  Messdaten in CDCl₃ und DMSO: Aspirin-COOH lag bei 7,1 statt etwa 11, Phenol-OH bei 9,1 statt etwa 5 (in CDCl₃).\n  Mittlerer Fehler an Lehrbuchwerten: 0,3 statt 1,3 ppm. In DMSO-d₆ verschieben sich diese Signale wie gemessen nach\n  tiefem Feld, in D₂O und CD₃OD fehlen sie (Austausch). In den Details steht „typischer Wert“ mit der Stoffklasse.\n\n### Wasserstoff-Beschriftung wie im Lehrbuch und in ChemDraw\n- Stereozentren aus SMILES, SDF, Molfile, Namen und PubChem wurden mit „CH“ beschriftet (Glucose: jedes Ringatom „CH“,\n  dadurch fast unsichtbare Bindung zum CH₂OH). Jetzt bleiben C-Atome unbeschriftet, der Keil zeigt die\n  Konfiguration (IUPAC-Empfehlung). Ältere Zeichnungen werden beim Öffnen ebenso angezeigt; die Chemie ändert sich nicht.\n- An Ringverknüpfungen (Decalin, Steroide) steht das H jetzt als eigenes Atom mit Keil, statt den Keil auf eine\n  Ringbindung zu legen.\n- „OH“, „NH₂“: Elementsymbol und H stehen enger zusammen (vorher sah es in Vorschauen und Projektionen nach „H O“ aus).\n\n### Einpassen und Zentrieren\n- „Zeichnung einpassen“ (Strg+0) zoomt jetzt so weit heran, dass oben und unten bzw. links und rechts je ein Drittel\n  der Strukturgröße Rand bleibt (die Struktur füllt drei Fünftel der Zeichenfläche). Ist etwas ausgewählt, wird die\n  Auswahl eingepasst. Vorher blieben kleine Strukturen klein in der Mitte (Zoom war auf 150 % begrenzt); Grenze ist\n  jetzt die größte Zoomstufe (800 %).\n- „Auf der Seite zentrieren“ (Rechtsklick) verschiebt jetzt die Ansicht statt der Zeichnung: Die Mitte aller\n  gezeichneten Strukturen kommt in die Mitte, der Zoom bleibt – auch wenn etwas ausgewählt ist. Vorher wurde die\n  Auswahl auf der Seite verschoben. „Im Fenster zentrieren“ gibt es nur noch für eine Auswahl.\n\n### Projektionen (Fischer, Newman, Sessel, Haworth)\n- **Neu: Haworth-Projektion** für Furanosen und Pyranosen (und andere gesättigte Fünf- und Sechsringe), mit D/L und\n  α/β, unabhängig rückgeprüft.\n- Sesselform auch für Ringe mit O, N oder S, z. B. Glucopyranose (β-D-Glucose: alle Gruppen äquatorial).\n- Sessel und Boot ohne Keile: die Ringform zeigt oben/unten; Keile waren hier missverständlich.\n- Newman: Die gewählte Referenzgruppe wurde ignoriert (Fehler). Behoben. Achsen heißen jetzt nach der Kettenposition\n  (2,3-Dibrombutan: C2 → C3) statt nach der internen Atomnummer.\n- Fischer: Kettenposition und R/S je Zeile, D/L-Angabe (bzw. meso), gleiche Schriftgröße bei jeder Kettenlänge.\n- Alle Projektionen an 25 Lehrbuchfällen geprüft (neue Chemie-Prüfung und Oberflächentest).\n\n### Chemiedateien\n- SDF-Dateien mit Windows-Zeilenenden ließen sich nicht öffnen (ab dem zweiten Eintrag Fehler). Behoben; ein nicht\n  lesbarer Eintrag wird übersprungen und im Hinweis genannt, statt den ganzen Import abzubrechen. Fehlt der Titel,\n  kommt der Name aus einem Datenfeld (NAME, Title …).\n- SMILES-Dateien mit mehreren Zeilen werden vollständig übernommen (vorher nur die erste Zeile), mit Namen, Kopfzeile\n  und Kommentaren. Der SMILES-Export schreibt „SMILES Tab Name“ und ein Zeilenende, wie andere Programme es erwarten.\n- MOL, SDF, SMILES, RXN, CDXML, CDX und OCT werden jetzt bei jeder Prüfung gespeichert und wieder geöffnet; Struktur\n  und Stereochemie müssen dabei gleich bleiben.\n\n### Sprache\n- Periodensystem mit deutschen Elementnamen (Kohlenstoff, Silicium, Iod …); die Suche findet deutsche und englische\n  Namen. Hinweistext des Periodensystems, „Zeichenfläche“ und „Ring per Namen hinzufügen“ sind jetzt übersetzt.\n\n### Zuverlässigkeit\n- **Selbsttest:** Kurz nach dem Start prüft Molecule Studio, ob Zwischenablage, Bilder für Word (EMF+), der\n  Chemie-Rechenkern und das Update-Hilfsprogramm funktionieren – ohne die Zwischenablage oder Dateien zu verändern.\n  Ein Problem w",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "MoleculeStudio-Setup-5.6.2-x64.exe",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.2/MoleculeStudio-Setup-5.6.2-x64.exe",
+          "size": 706146840,
+          "sha256": "5e77aead34b19d30ae50c710ce910f06f28b7076b5b59df087863a4d09518651"
+        }
+      ],
+      "components": [
+        {
+          "id": "electron",
+          "set": "program",
+          "hash": "f5b1434828367b0127dbfda40489eadb43df63dedc3350712fa194ff4f9e77bb",
+          "archive": {
+            "name": "program-electron-f5b143482836.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-electron-f5b143482836.zip",
+            "size": 49394156,
+            "sha256": "4f918852202e1bc4d1472830e83e333cd04836c2c1bf60238f37c18459b55700"
+          }
+        },
+        {
+          "id": "launcher",
+          "set": "program",
+          "hash": "b93a0213eb241e59c3ab99cf4f70a4697f0bb935b3818906bf1bf0587938ab8d",
+          "chunked": true
+        },
+        {
+          "id": "app",
+          "set": "program",
+          "hash": "e7c43603d8e1a6a6861156fe07512ff75628472e1e22d0d8b7021fd47fb934ed",
+          "archive": {
+            "name": "program-app-e7c43603d8e1.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.2/program-app-e7c43603d8e1.zip",
+            "size": 20079248,
+            "sha256": "43c546f435a4fb79496ca5dc24198337c602e84354af6deb07dfeb3e35d108bd"
+          }
+        },
+        {
+          "id": "chemistry",
+          "set": "program",
+          "hash": "6e6539b8f073f498f2f8f1125fabdcbc0fe0edac86d0d1a1d86cac9913da561c",
+          "archive": {
+            "name": "program-chemistry-6e6539b8f073.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.2/program-chemistry-6e6539b8f073.zip",
+            "size": 24652537,
+            "sha256": "b8a090b0b7c970d14dfba8f43d93af0dcb9128810f7964c828a56940cb1a4899"
+          }
+        },
+        {
+          "id": "java",
+          "set": "program",
+          "hash": "4294778e145df0c4081ef0aa2aa5cc7157ca30306bfc83c5cc15efb6d144488b",
+          "archive": {
+            "name": "program-java-4294778e145d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-java-4294778e145d.zip",
+            "size": 49209596,
+            "sha256": "02cac73245684a91875153944093b36c69cb25d05759f1b40fc349e2a2a12440"
+          }
+        },
+        {
+          "id": "python",
+          "set": "program",
+          "hash": "7b3dc2d9b5ff19958a957275179735321955418b19b9fe491bc61659d8a3008c",
+          "archive": {
+            "name": "program-python-7b3dc2d9b5ff.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-python-7b3dc2d9b5ff.zip",
+            "size": 87119909,
+            "sha256": "a9e23da01027b13e97df3fe68597d8cf3edff9de2d16ef21c308bc4548be29ff"
+          }
+        },
+        {
+          "id": "quantum",
+          "set": "program",
+          "hash": "2cac754f67f0c18843c5de5b0e9d3c7101a64a09b9928194f4739d811dbb5006",
+          "archive": {
+            "name": "program-quantum-2cac754f67f0.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-quantum-2cac754f67f0.zip",
+            "size": 394550565,
+            "sha256": "458d5b18699fc7f8b5a76e085fca94f72aa09fb94756be36de2e2feef270c3f0"
+          }
+        },
+        {
+          "id": "ml-meta",
+          "set": "ml",
+          "hash": "0c09a3f2896e76d6cdff3bfea127807fbfb09fbfb28dd0f68fc2d6e84fa23074",
+          "archive": {
+            "name": "ml-ml-meta-0c09a3f2896e.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-meta-0c09a3f2896e.zip",
+            "size": 14018,
+            "sha256": "1f886ec865e75e04365de8d716589cde1415d9a2e54e35c22869ba8c6532d820"
+          }
+        },
+        {
+          "id": "ml-flower",
+          "set": "ml",
+          "hash": "80008e83510f65a09bb2945bf4460e2d83cbae2e437f86259e71bb2ff96e14e6",
+          "archive": {
+            "name": "ml-ml-flower-80008e83510f.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-flower-80008e83510f.zip",
+            "size": 59389220,
+            "sha256": "2a593d214e5730d126eddef70438a1fc96da23a499a10c057a3118735d87d397"
+          }
+        },
+        {
+          "id": "ml-torch",
+          "set": "ml",
+          "hash": "0bec01ccc99ad29be383835c0b20fb867a7081796dde3c9d19709351307517a2",
+          "archive": {
+            "name": "ml-ml-torch-0bec01ccc99a.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-torch-0bec01ccc99a.zip",
+            "size": 97554857,
+            "sha256": "85ad741d9ebb284a9018ad683ca552c2ca28acdbd5eca23ecd5860d5d995653d"
+          }
+        },
+        {
+          "id": "ml-deps",
+          "set": "ml",
+          "hash": "6c0990b9e4e5022dd74f47c214025d01a8cd276f5b2e5833ccd715a1dc124e9d",
+          "archive": {
+            "name": "ml-ml-deps-6c0990b9e4e5.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-deps-6c0990b9e4e5.zip",
+            "size": 14385231,
+            "sha256": "3ee55f9520409236fe273e7b968e1e9ec57aad77f05a5e50213f76200e85ecf4"
+          }
+        },
+        {
+          "id": "ml-retro",
+          "set": "ml",
+          "hash": "17d7a84aaa381adf13db2ccc2d792a26c69a0d2c30267ae3c8c054fa0740a0d3",
+          "archive": {
+            "name": "ml-ml-retro-17d7a84aaa38.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-retro-17d7a84aaa38.zip",
+            "size": 87036194,
+            "sha256": "cc09d3c0f01716e19d9bb8f4be6f54f7f3b89d60d319229896d823fcb928ffab"
+          }
+        }
+      ],
+      "chunkPacks": [
+        {
+          "name": "program-launcher-chunks-5.6.2.bin",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.2/program-launcher-chunks-5.6.2.bin",
+          "size": 2097152,
+          "sha256": "6e02dc118445cf91ba18fe79f9a5b2fafd8422ad1e349db34fd52d17e719d39a",
+          "chunks": [
+            {
+              "sha256": "3ef29ebc5fa189cc4fd494419200b250081ee45c20c0229f784e809e2ec250eb",
+              "size": 1048576
+            },
+            {
+              "sha256": "09e9c2a9d33f294b6b5742651bfd6ce96e3fc25c5a5f84b6d2cd96db2f5b5907",
+              "size": 1048576
+            }
+          ]
+        }
+      ],
+      "manifests": {
+        "program": {
+          "name": "program-manifest-5.6.2.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.2/program-manifest-5.6.2.json",
+          "size": 4010184,
+          "sha256": "e089b88fb57fc62e989c5ff0f618d1623fdf01ae03108aaa6c697dd9a0587fcb"
+        },
+        "ml": {
+          "name": "ml-manifest-5.6.2.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.2/ml-manifest-5.6.2.json",
+          "size": 803961,
+          "sha256": "6e9a34ad6c8c51d384c069dd6ea9c2e9f3c536bc8daae473978383962915139f"
+        }
+      }
+    },
+    {
+      "version": "5.6.1",
+      "date": "2026-11-19",
+      "notes": "### Plus-Zeichen in Strukturbildern behoben\n- In Schemata ohne Reaktionspfeil bekam beim Bearbeiten jede Struktur eine Kopie aller Plus-Zeichen. Sie erschienen\n  in den kleinen Strukturbildern (Reaktionsrollen, Reaktion und Mechanismus, Strukturauswahl) und lagen in der\n  Zeichnung mehrfach übereinander. Strukturen enthalten jetzt nur noch ihre Atome und Bindungen; ältere Projekte werden\n  beim nächsten Bearbeiten bereinigt, ihre Strukturbilder zeigen schon jetzt nur die Struktur.\n\n### Kopieren und Einfügen repariert\n- Strg+C / Strg+V innerhalb von Molecule Studio fügt wieder die Strukturen ein statt eines großen Bildes (in Schemata\n  und Molekülen). Ursache: Electron 45 kann das programmeigene Zwischenablageformat nicht mehr lesen; das übernimmt\n  jetzt das Windows-Hilfsprogramm. In Word kommt weiterhin die scharfe Vektorgrafik an.\n- Die in kopierten Abbildungen eingebettete Zeichnung wird wieder gefunden (Voraussetzung dafür, eine Abbildung aus\n  Word zurück in Molecule Studio zu kopieren; seit 5.6.0 wurde sie im EMF+-Bild übersehen).\n\n### Jede Funktion an genau einem Ort\n- Die Windows-Menüleiste (Datei, Bearbeiten, Ansicht, KI, Hilfe) entfällt; sie wiederholte nur Knöpfe. Alle\n  Tastenkürzel bleiben (Strg+S, Strg+O, Strg+E, Strg+P, Strg+Z/Y, Strg+K, Strg+0/1, F1, F11 …).\n- Kopfzeile: Öffnen · Speichern ▾ (Neues Projekt, **Zuletzt geöffnet**, Speichern unter, **Drucken**, Projektverlauf,\n  Im Explorer zeigen) · Exportieren · Einstellungen · **Hilfe (?)**.\n- Werkzeugleiste: **Suche · Elemente | Analyse | Reaktion** (nur in Schemata) **| Zeichnung ▾**. Weggefallen sind die\n  doppelten Knöpfe 3D und Spektren, das Menü „Struktur“, das KI-Menü und „Zeichenansicht“.\n- **Reaktion** öffnet Reiter wie die Analyse: Reaktion und Mechanismus · Bilanz · Mengen und Ausbeute · Atomzuordnung.\n- **Zeichnung ▾** fasst Anordnen (Struktur/Reaktion anordnen, Schema-Layouts, Rolle der Auswahl), Ansicht (einpassen,\n  Aromatenkreis, Raster, implizite H …) und den Zeichenstil zusammen.\n- KI steckt in den Reitern, in denen sie hilft (Prüfung, Namen, Partialladungen, Reaktion und Mechanismus); fehlt der\n  nötige Teil, bietet der Reiter die Einrichtung an. Einstellungen → KI bleibt der Ort zum Installieren.\n- Bausteine gibt es nur noch in der Palette links (Vorlagen-Werkzeug). Die Koordinationskomplexe des Programms\n  (Cisplatin, Tetraamminkupfer(II) …) stehen dort als Gruppe „Komplexe“, Bausteine aus älteren Projekten als\n  „Projektbausteine“.\n- Kopieren als SMILES, InChI usw.: Rechtsklick auf die Auswahl. Handbuch, Fehlerprotokoll und Tastenkürzel: Hilfe (?).\n- Der Überblick zeigt nur noch Werte; die doppelten Sprungknöpfe zu anderen Reitern sind entfallen.\n\n### Breiten einstellbar, Rechtsklickmenü aufgeräumt\n- Die Trennlinien zwischen Projektleiste und Zeichnung sowie zwischen Zeichnung und Seitenbereich (Analyse, Reaktion,\n  Elemente) lassen sich mit der Maus ziehen (auch per Tastatur: Pfeiltasten). Die Breite bleibt nach einem Neustart\n  erhalten; Doppelklick stellt die Standardbreite wieder her.\n- Das Rechtsklickmenü enthält nur noch, was auf das Angeklickte wirkt. Entfernt: das Untermenü „Analyse“ (Spektren),\n  „Namen und Identität“, „Struktur prüfen“, „Stoff suchen“ und „Struktur importieren“ (stehen unter Analyse, Suche und\n  Exportieren → Chemiedateien); auf der leeren Zeichenfläche außerdem Struktur anordnen, Alles auswählen, Einpassen\n  und Im Fenster zentrieren (Menü Zeichnung, Strg+A, Strg+0). „Stereochemie anzeigen“ steht unter Analyse → Mehr.\n\n### Werkzeuge an der richtigen Stelle, 3D-Ansicht vergrößerbar\n- Die Palette links enthält nur noch Zeichenwerkzeuge; Octets Sammelfach für Spezialwerkzeuge ist weg. DC-Platte und\n  Tabelle stehen im Schema im Menü „Rechteck“ (Formen).\n- Analysewerkzeuge starten aus dem Fenster: Massenspektrum, Massenfragmentierung und R/S unter Analyse → Mehr;\n  Retrosynthese und Synthese (Bindungen durchschneiden) unter Reaktion → Mehr; Atomzuordnung von Hand unter\n  Reaktion → Atomzuordnung. Solange eines davon",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "MoleculeStudio-Setup-5.6.1-x64.exe",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.1/MoleculeStudio-Setup-5.6.1-x64.exe",
+          "size": 706134264,
+          "sha256": "215d2761710321e4c271f770c8195b2231de07ea3571c8df2aac58af18d11cb3"
+        }
+      ],
+      "components": [
+        {
+          "id": "electron",
+          "set": "program",
+          "hash": "f5b1434828367b0127dbfda40489eadb43df63dedc3350712fa194ff4f9e77bb",
+          "archive": {
+            "name": "program-electron-f5b143482836.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-electron-f5b143482836.zip",
+            "size": 49394156,
+            "sha256": "4f918852202e1bc4d1472830e83e333cd04836c2c1bf60238f37c18459b55700"
+          }
+        },
+        {
+          "id": "launcher",
+          "set": "program",
+          "hash": "38a14cfe4c1c0134fbc911a35df2e07fe0ce2b70de219a618fc8083a197edac5",
+          "chunked": true
+        },
+        {
+          "id": "app",
+          "set": "program",
+          "hash": "5d7a17618911f04891b8e9b6c84f7236e3b45981703499ac7e2bb6ccbd66124f",
+          "archive": {
+            "name": "program-app-5d7a17618911.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.1/program-app-5d7a17618911.zip",
+            "size": 20067483,
+            "sha256": "ba5c49ee6f74e67dabfe216974db7661358b3be482814d19239c295a00e0bb17"
+          }
+        },
+        {
+          "id": "chemistry",
+          "set": "program",
+          "hash": "638dbe7e3a2cdb14c92dc6a18963058383249f09059d0bce38152d5ecab8fa4f",
+          "archive": {
+            "name": "program-chemistry-638dbe7e3a2c.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.1/program-chemistry-638dbe7e3a2c.zip",
+            "size": 24647983,
+            "sha256": "cf18d287b7a54ed6521235b26cbb68fae0b5f6e6f88dd6a0a81e4f934fb14fff"
+          }
+        },
+        {
+          "id": "java",
+          "set": "program",
+          "hash": "4294778e145df0c4081ef0aa2aa5cc7157ca30306bfc83c5cc15efb6d144488b",
+          "archive": {
+            "name": "program-java-4294778e145d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-java-4294778e145d.zip",
+            "size": 49209596,
+            "sha256": "02cac73245684a91875153944093b36c69cb25d05759f1b40fc349e2a2a12440"
+          }
+        },
+        {
+          "id": "python",
+          "set": "program",
+          "hash": "7b3dc2d9b5ff19958a957275179735321955418b19b9fe491bc61659d8a3008c",
+          "archive": {
+            "name": "program-python-7b3dc2d9b5ff.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-python-7b3dc2d9b5ff.zip",
+            "size": 87119909,
+            "sha256": "a9e23da01027b13e97df3fe68597d8cf3edff9de2d16ef21c308bc4548be29ff"
+          }
+        },
+        {
+          "id": "quantum",
+          "set": "program",
+          "hash": "2cac754f67f0c18843c5de5b0e9d3c7101a64a09b9928194f4739d811dbb5006",
+          "archive": {
+            "name": "program-quantum-2cac754f67f0.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-quantum-2cac754f67f0.zip",
+            "size": 394550565,
+            "sha256": "458d5b18699fc7f8b5a76e085fca94f72aa09fb94756be36de2e2feef270c3f0"
+          }
+        },
+        {
+          "id": "ml-meta",
+          "set": "ml",
+          "hash": "0c09a3f2896e76d6cdff3bfea127807fbfb09fbfb28dd0f68fc2d6e84fa23074",
+          "archive": {
+            "name": "ml-ml-meta-0c09a3f2896e.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-meta-0c09a3f2896e.zip",
+            "size": 14018,
+            "sha256": "1f886ec865e75e04365de8d716589cde1415d9a2e54e35c22869ba8c6532d820"
+          }
+        },
+        {
+          "id": "ml-flower",
+          "set": "ml",
+          "hash": "80008e83510f65a09bb2945bf4460e2d83cbae2e437f86259e71bb2ff96e14e6",
+          "archive": {
+            "name": "ml-ml-flower-80008e83510f.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-flower-80008e83510f.zip",
+            "size": 59389220,
+            "sha256": "2a593d214e5730d126eddef70438a1fc96da23a499a10c057a3118735d87d397"
+          }
+        },
+        {
+          "id": "ml-torch",
+          "set": "ml",
+          "hash": "0bec01ccc99ad29be383835c0b20fb867a7081796dde3c9d19709351307517a2",
+          "archive": {
+            "name": "ml-ml-torch-0bec01ccc99a.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-torch-0bec01ccc99a.zip",
+            "size": 97554857,
+            "sha256": "85ad741d9ebb284a9018ad683ca552c2ca28acdbd5eca23ecd5860d5d995653d"
+          }
+        },
+        {
+          "id": "ml-deps",
+          "set": "ml",
+          "hash": "6c0990b9e4e5022dd74f47c214025d01a8cd276f5b2e5833ccd715a1dc124e9d",
+          "archive": {
+            "name": "ml-ml-deps-6c0990b9e4e5.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-deps-6c0990b9e4e5.zip",
+            "size": 14385231,
+            "sha256": "3ee55f9520409236fe273e7b968e1e9ec57aad77f05a5e50213f76200e85ecf4"
+          }
+        },
+        {
+          "id": "ml-retro",
+          "set": "ml",
+          "hash": "17d7a84aaa381adf13db2ccc2d792a26c69a0d2c30267ae3c8c054fa0740a0d3",
+          "archive": {
+            "name": "ml-ml-retro-17d7a84aaa38.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-retro-17d7a84aaa38.zip",
+            "size": 87036194,
+            "sha256": "cc09d3c0f01716e19d9bb8f4be6f54f7f3b89d60d319229896d823fcb928ffab"
+          }
+        }
+      ],
+      "chunkPacks": [
+        {
+          "name": "program-launcher-chunks-5.6.1.bin",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.1/program-launcher-chunks-5.6.1.bin",
+          "size": 2097152,
+          "sha256": "079f308f9b64187675eb101c8712782d4f9025ee2a1ff7adb9509289139e50bd",
+          "chunks": [
+            {
+              "sha256": "a136a9519686f357d06dcac089c173e389aa7193072a9eec6fcfb08725f56c59",
+              "size": 1048576
+            },
+            {
+              "sha256": "20c6a3b346d19ad1177b15607e08ee12f54fc9d04e39c23a02bdf995dac8fd77",
+              "size": 1048576
+            }
+          ]
+        }
+      ],
+      "manifests": {
+        "program": {
+          "name": "program-manifest-5.6.1.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.1/program-manifest-5.6.1.json",
+          "size": 4010001,
+          "sha256": "6ce0c45c42f87db908efc8ce372adbc71896f86ac5ab41ce403b8a2211ccacb7"
+        },
+        "ml": {
+          "name": "ml-manifest-5.6.1.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.1/ml-manifest-5.6.1.json",
+          "size": 803961,
+          "sha256": "6e9a34ad6c8c51d384c069dd6ea9c2e9f3c536bc8daae473978383962915139f"
+        }
+      }
+    },
+    {
+      "version": "5.6.0",
+      "date": "2026-11-18",
+      "notes": "### Word\n- Kopierte Strukturen erscheinen in Word jetzt glatt statt mit Treppenstufen. Word zeichnet einfache Vektorgrafiken\n  (EMF) auf dem Bildschirm ohne Kantenglättung; Molecule Studio legt nun EMF+ mit Kantenglättung ab, wie ChemDraw.\n  Das gilt auch für den EMF-Export.\n\n### Updates nur mit dem, was sich geändert hat\n- Updates laden nur die geänderten Programmteile, meist wenige MB statt des ganzen Setups (671 MB). Python,\n  Quantenchemie und Java werden nur geladen, wenn sie sich wirklich geändert haben.\n- Downloads laufen im Hintergrund; du arbeitest weiter. Fortschritt und „Abbrechen“ stehen in der Statusleiste.\n  Abgebrochene Downloads werden später fortgesetzt statt neu begonnen, auch nach einem Neustart.\n- Ein geladenes Update wird beim Beenden installiert oder sofort mit „Jetzt neu starten“. Jede Datei wird vorher\n  anhand ihrer Prüfsumme kontrolliert; schlägt etwas fehl, bleibt die bisherige Version vollständig erhalten.\n- Ab dieser Version funktioniert das Teil-Update. Von 5.5.0 aus wird einmal das vollständige Setup geladen.\n\n### KI an einem Ort\n- Neues Menü **KI** (Werkzeugleiste, Menüleiste und Befehlssuche Strg+K): Reaktionsmechanismus bewerten,\n  Reaktion mit FlowER vorhersagen, Struktur, Namen und Polarität mit KI prüfen. Bei jedem Eintrag steht, welcher\n  Teil dafür nötig ist; fehlt er, öffnet sich die Einrichtung.\n- *Einstellungen → KI* fasst beide Teile zusammen: KI-Reaktionsmodelle (FlowER, Vorläufersuche) lassen sich jetzt\n  direkt im Programm installieren, aktualisieren und entfernen; ein eigenes Setup ist nicht mehr nötig.\n- KI-Sprachassistent: Bei einem neuen Modellpaket wird nur der geänderte Teil geladen (Sprachmodell oder Laufzeit),\n  ein abgebrochener Download des 5-GB-Modells wird fortgesetzt.\n\n### Bedienung\n- Bei Molekülen gibt es keine Reaktionsfunktionen mehr (auch nicht im Menü KI, in der Menüleiste und in der\n  Befehlssuche). In Schemata bleiben die Molekülwerkzeuge (Struktur, 3D, Spektren, KI-Prüfungen) erhalten: Sie\n  untersuchen die ausgewählte Struktur, ohne dass ein eigenes Molekül angelegt werden muss.\n- Die Menüs der Werkzeugleiste (Struktur, KI, Reaktion, Zeichenansicht) sehen aus wie die übrigen Schaltflächen.\n- Strukturprüfung zeigt die Summenformel mit tiefgestellten Zahlen und die Molmasse mit deutschem Komma.\n- Statusleiste bei Schemata: Anzahl der Strukturen statt „Lokaler Chemiekern“. Export-Reiter heißt „Abbildung“.\n- Exportgröße der Abbildung in Word stimmt jetzt auch auf Monitoren mit hoher Pixeldichte (vorher bis zu 15 % zu groß).",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "MoleculeStudio-Setup-5.6.0-x64.exe",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/MoleculeStudio-Setup-5.6.0-x64.exe",
+          "size": 706125032,
+          "sha256": "409c83a65ce40ab9433aa757bdfe9265dd41c5c517b2986822d26f97a92bc851"
+        },
+        {
+          "kind": "ml-addon",
+          "name": "MoleculeStudio-KI-Reaktionsmodelle-Setup-5.6.0-x64.exe",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/MoleculeStudio-KI-Reaktionsmodelle-Setup-5.6.0-x64.exe",
+          "size": 210942888,
+          "sha256": "fcbf3f6b09d0a79843f89cc0e7beac4eb0bc8998ae604a7952290ded3a05262d"
+        }
+      ],
+      "components": [
+        {
+          "id": "electron",
+          "set": "program",
+          "hash": "f5b1434828367b0127dbfda40489eadb43df63dedc3350712fa194ff4f9e77bb",
+          "archive": {
+            "name": "program-electron-f5b143482836.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-electron-f5b143482836.zip",
+            "size": 49394156,
+            "sha256": "4f918852202e1bc4d1472830e83e333cd04836c2c1bf60238f37c18459b55700"
+          }
+        },
+        {
+          "id": "launcher",
+          "set": "program",
+          "hash": "7f320215f99271e943ddceafd8b2f94a5e78ac1b67efeaa4e6cfe6c69fdb6032",
+          "chunked": true
+        },
+        {
+          "id": "app",
+          "set": "program",
+          "hash": "65e65b1b733dc44e89e7024becac633f414f004da3e11b3611c7aedb0637d1c7",
+          "archive": {
+            "name": "program-app-65e65b1b733d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-app-65e65b1b733d.zip",
+            "size": 20057814,
+            "sha256": "0d9ee3afed9c527243a4477981475d55ba45b301a1bcc3223579774d1e946c32"
+          }
+        },
+        {
+          "id": "chemistry",
+          "set": "program",
+          "hash": "dd4ae8e4530553f15c3a090cdf7d5e49813afc404e8259b79f5321dcb7b27f23",
+          "archive": {
+            "name": "program-chemistry-dd4ae8e45305.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-chemistry-dd4ae8e45305.zip",
+            "size": 24647576,
+            "sha256": "7f14eb598361e74d4f1dc8804bf1530bfdd2554b41b9f9a9b6dee277476bd8b3"
+          }
+        },
+        {
+          "id": "java",
+          "set": "program",
+          "hash": "4294778e145df0c4081ef0aa2aa5cc7157ca30306bfc83c5cc15efb6d144488b",
+          "archive": {
+            "name": "program-java-4294778e145d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-java-4294778e145d.zip",
+            "size": 49209596,
+            "sha256": "02cac73245684a91875153944093b36c69cb25d05759f1b40fc349e2a2a12440"
+          }
+        },
+        {
+          "id": "python",
+          "set": "program",
+          "hash": "7b3dc2d9b5ff19958a957275179735321955418b19b9fe491bc61659d8a3008c",
+          "archive": {
+            "name": "program-python-7b3dc2d9b5ff.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-python-7b3dc2d9b5ff.zip",
+            "size": 87119909,
+            "sha256": "a9e23da01027b13e97df3fe68597d8cf3edff9de2d16ef21c308bc4548be29ff"
+          }
+        },
+        {
+          "id": "quantum",
+          "set": "program",
+          "hash": "2cac754f67f0c18843c5de5b0e9d3c7101a64a09b9928194f4739d811dbb5006",
+          "archive": {
+            "name": "program-quantum-2cac754f67f0.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-quantum-2cac754f67f0.zip",
+            "size": 394550565,
+            "sha256": "458d5b18699fc7f8b5a76e085fca94f72aa09fb94756be36de2e2feef270c3f0"
+          }
+        },
+        {
+          "id": "ml-meta",
+          "set": "ml",
+          "hash": "0c09a3f2896e76d6cdff3bfea127807fbfb09fbfb28dd0f68fc2d6e84fa23074",
+          "archive": {
+            "name": "ml-ml-meta-0c09a3f2896e.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-meta-0c09a3f2896e.zip",
+            "size": 14018,
+            "sha256": "1f886ec865e75e04365de8d716589cde1415d9a2e54e35c22869ba8c6532d820"
+          }
+        },
+        {
+          "id": "ml-flower",
+          "set": "ml",
+          "hash": "80008e83510f65a09bb2945bf4460e2d83cbae2e437f86259e71bb2ff96e14e6",
+          "archive": {
+            "name": "ml-ml-flower-80008e83510f.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-flower-80008e83510f.zip",
+            "size": 59389220,
+            "sha256": "2a593d214e5730d126eddef70438a1fc96da23a499a10c057a3118735d87d397"
+          }
+        },
+        {
+          "id": "ml-torch",
+          "set": "ml",
+          "hash": "0bec01ccc99ad29be383835c0b20fb867a7081796dde3c9d19709351307517a2",
+          "archive": {
+            "name": "ml-ml-torch-0bec01ccc99a.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-torch-0bec01ccc99a.zip",
+            "size": 97554857,
+            "sha256": "85ad741d9ebb284a9018ad683ca552c2ca28acdbd5eca23ecd5860d5d995653d"
+          }
+        },
+        {
+          "id": "ml-deps",
+          "set": "ml",
+          "hash": "6c0990b9e4e5022dd74f47c214025d01a8cd276f5b2e5833ccd715a1dc124e9d",
+          "archive": {
+            "name": "ml-ml-deps-6c0990b9e4e5.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-deps-6c0990b9e4e5.zip",
+            "size": 14385231,
+            "sha256": "3ee55f9520409236fe273e7b968e1e9ec57aad77f05a5e50213f76200e85ecf4"
+          }
+        },
+        {
+          "id": "ml-retro",
+          "set": "ml",
+          "hash": "17d7a84aaa381adf13db2ccc2d792a26c69a0d2c30267ae3c8c054fa0740a0d3",
+          "archive": {
+            "name": "ml-ml-retro-17d7a84aaa38.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-ml-retro-17d7a84aaa38.zip",
+            "size": 87036194,
+            "sha256": "cc09d3c0f01716e19d9bb8f4be6f54f7f3b89d60d319229896d823fcb928ffab"
+          }
+        }
+      ],
+      "chunkPacks": [
+        {
+          "name": "program-launcher-chunks-5.6.0.bin",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-launcher-chunks-5.6.0.bin",
+          "size": 249797632,
+          "sha256": "c1b37cb1c96010b2ea5bfa82171238eb7ece92750fdd833fd4954afcf3083b6c",
+          "chunks": [
+            {
+              "sha256": "52589a9ce7dd5e2e531ed51d488d72639747e65d45f6c066439a94f65908725b",
+              "size": 1048576
+            },
+            {
+              "sha256": "1405b34d7859534df28ce4cca8de963d1b4ce0f1ba4735344a8dacac847e70a2",
+              "size": 1048576
+            },
+            {
+              "sha256": "678c8642a4000f0a24588bf40e52918c70851bb8da80322d3b5ce8ca05cfb172",
+              "size": 1048576
+            },
+            {
+              "sha256": "85a9ef8063fa4be7e9c1e550bfa5b74f7a13aa5740c8b822388c1a3202b73dd0",
+              "size": 1048576
+            },
+            {
+              "sha256": "62cdaf1f8aa97d394367d1fadecedf7d4522b3962b76ba7188094eec20a15f65",
+              "size": 1048576
+            },
+            {
+              "sha256": "312d7c62de0fbb4e86a9a8c2eca3cdca1413b5170355d4d3aa1258dd86a9028d",
+              "size": 1048576
+            },
+            {
+              "sha256": "1851988115cabfcee25b4128b3a1d153abb3aec8452e4a62897637dc91e57aa6",
+              "size": 1048576
+            },
+            {
+              "sha256": "8dc1bd37432f582d844a51e6389f28ce9864c40af0a3e4599edf3a9550c6f637",
+              "size": 1048576
+            },
+            {
+              "sha256": "8c17f144de5e0598cd7462f4b25ea2d72272d88054b2f988f51e31994c3054bf",
+              "size": 1048576
+            },
+            {
+              "sha256": "fee535f0612a2b986c20ab3fa500bd302305af5614432480d4b3dd7ee4519158",
+              "size": 1048576
+            },
+            {
+              "sha256": "ba692734a01128ae485bba19bcfb3041ddc403645616b51c97b5c42c04b08086",
+              "size": 1048576
+            },
+            {
+              "sha256": "6fc56073be9a79d350906645d4cff50ce37689eac8eff1bd316a81295eb10e97",
+              "size": 1048576
+            },
+            {
+              "sha256": "9caae8f1d5cc789536e1feddf099ca0c9f7a0355fdeaaede6cc83fa7681fb64a",
+              "size": 1048576
+            },
+            {
+              "sha256": "d7101ac0cc45973d188aaf623691d7f0420174c2e7bf8f4a67aec9828fdc1fbe",
+              "size": 1048576
+            },
+            {
+              "sha256": "31cf9a3fb92fe60a0d40d97e599c86460b2634e64b24ca248fb6e934019b0bc3",
+              "size": 1048576
+            },
+            {
+              "sha256": "3e4279c671afc6d77a8b0f3f5f6143975e64d69e689e85f043f2ef326a4739c4",
+              "size": 1048576
+            },
+            {
+              "sha256": "b4fb388abdd0838b2b9c5ae37e47b6fb6994d4a4766daeccfa22b7aa63c8c09f",
+              "size": 1048576
+            },
+            {
+              "sha256": "57550e671c8a1ce4b40d693003ca7d0d2d03a39f40e56c05f8bf152acc6c3a2a",
+              "size": 1048576
+            },
+            {
+              "sha256": "90274b4b6a108459747513d4ec689322ef0bf67eae59a2b31580bfac82847aba",
+              "size": 1048576
+            },
+            {
+              "sha256": "2817b1685d9d384525c5c479596d8ddc8106ffd4e08bbdf827c7c047422ac59e",
+              "size": 1048576
+            },
+            {
+              "sha256": "44357f87036265e94a7e001a38a0750ac2f9ac74d595bac1aa8954d70778c6d9",
+              "size": 1048576
+            },
+            {
+              "sha256": "821400c3dcd08ead0ca3d751a2facc8f350d3490895e3991be0f4ae704326adb",
+              "size": 1048576
+            },
+            {
+              "sha256": "01bc94e2ed7d8141ea1e58db84e6f8c8dfeb18bf03fb5d23ee5e66af4ed2976c",
+              "size": 1048576
+            },
+            {
+              "sha256": "8f5dcd3ebf64eb6d82d895877037b4a8bbe295f23c69fb9927a97c6a3e9e1c1a",
+              "size": 1048576
+            },
+            {
+              "sha256": "c27276454940509e077e0259ea7f114afb27ae22166e73ce6de31062c55fcdb1",
+              "size": 1048576
+            },
+            {
+              "sha256": "d98b3c78069ed8f8e4a39c2617cf2906ffa9fc42484d95e1f52d5ea4d2b5ade3",
+              "size": 1048576
+            },
+            {
+              "sha256": "1ae2175ebc39e62a3a49226aa69dcc230799f27708a4a605d7db2c74c13329ab",
+              "size": 1048576
+            },
+            {
+              "sha256": "2696cc5fcf4778e649b1b66ef43cc33543b74d29cf03bf27ba5ac6779f1e5e27",
+              "size": 1048576
+            },
+            {
+              "sha256": "7e6f1ddb9fdc9d8ccf0135eb28bb226ab57c98aaf160c7dad18439d2c588e66a",
+              "size": 1048576
+            },
+            {
+              "sha256": "cc4b0e0f3ed7162ad52d83a1d70ea89b15c04ec81ba443912a0539314d1464e0",
+              "size": 1048576
+            },
+            {
+              "sha256": "6c61d16b25fd46da9bed313e513993f66d2a6fa3bb076d8fcc23a374bb9802e2",
+              "size": 1048576
+            },
+            {
+              "sha256": "3674af53506c2a421ab80718934aa73a99e51661f30f3ea9b93552e68ac9ad32",
+              "size": 1048576
+            },
+            {
+              "sha256": "b0a65c32ccba8ce89ab113a50be6a7897f3e0cf06531db4b13742c0843fa4208",
+              "size": 1048576
+            },
+            {
+              "sha256": "49211e2cc131dd9eff76f59b79cdd8f5cf14b17455ada32bdee59d76f2393f64",
+              "size": 1048576
+            },
+            {
+              "sha256": "78be53ea5aa9e9d3de9844e2c667ab82c30bf5a18cc79c059aae378110d1e5cf",
+              "size": 1048576
+            },
+            {
+              "sha256": "6ff36fd8e71deb8a97a4ef2076993bcec70a79e739a72eb77179ceea0db950ea",
+              "size": 1048576
+            },
+            {
+              "sha256": "b1bb2f7284a76022bfeec942767e19f6b3acb12264e8d44d6db63ca488bff776",
+              "size": 1048576
+            },
+            {
+              "sha256": "f7e56d3cd7d2e3cc428504b48de19896704f3beb3f4a128e08612d14acb1e1e4",
+              "size": 1048576
+            },
+            {
+              "sha256": "adf714c1492186a5ca29d7437427dbfbcf69283e4ae8239e3a2a2e7d39d1ae4e",
+              "size": 1048576
+            },
+            {
+              "sha256": "e0b42abbee5ba93d5aafa7becab9fc6f097836182348d38b19a4951d728304ef",
+              "size": 1048576
+            },
+            {
+              "sha256": "86ef69f1ca37fc9596fa67232c0a88c33a3ebd25a8179c6e4b1805deae4a5536",
+              "size": 1048576
+            },
+            {
+              "sha256": "cf51bd4427f63c028b020fc4a2c478e108efcc028f00a2e61eeab0d0e916d3b6",
+              "size": 1048576
+            },
+            {
+              "sha256": "b6d2572c313d74e8810b9cde36d5a71258a5913efbb3231d689a065140a4f6d6",
+              "size": 1048576
+            },
+            {
+              "sha256": "0d6a2a7dd18cc4ee794b0246d49156d241f3a6a281d2f1c09b6d3c1d32528c70",
+              "size": 1048576
+            },
+            {
+              "sha256": "da47b354803b9fd02e6ac17f1b89546795dff0f45873adc8e7ff11d997104592",
+              "size": 1048576
+            },
+            {
+              "sha256": "7740daf73688bd912e321424a9bc4d327cf13b5ee6e2c84bb51359fdd1aa4cb1",
+              "size": 1048576
+            },
+            {
+              "sha256": "886f0e09a39418ace2236e79ec5206599e1ef06e009baab0ca4f3391c1055470",
+              "size": 1048576
+            },
+            {
+              "sha256": "bbad90bf61a5eac16879675d138b84c2bbe83ca1d1842080a2742f7d947749a3",
+              "size": 1048576
+            },
+            {
+              "sha256": "a2a13f56dd922f097b8849928fe7113857b8ba52d5fe439d6b281d21b967f7aa",
+              "size": 1048576
+            },
+            {
+              "sha256": "94e8e8ed53505aa259813c88b0ccb719b3369fe99cff2b9fadb51ea81a3e77b9",
+              "size": 1048576
+            },
+            {
+              "sha256": "1b42a1009c107c076369703869d78729d7b4c130d2b81429e1416a583adcb255",
+              "size": 1048576
+            },
+            {
+              "sha256": "566dac832eaded13f53c7b20e438e08373269df2836f5b6dc2c471b5ced054e6",
+              "size": 1048576
+            },
+            {
+              "sha256": "b056707f8c4c21d7df053d3d4350c100192e4555b4eb632ef78e174796b254f2",
+              "size": 1048576
+            },
+            {
+              "sha256": "f4c52ad2c61b0e33d79197e583a6bad6f7000048c4b194522660c248b82ee4b0",
+              "size": 1048576
+            },
+            {
+              "sha256": "25b5413f95b5bfb23fe7aa044ea8a8d32e1fd9d8472c59f30ca0f2965a3a6e26",
+              "size": 1048576
+            },
+            {
+              "sha256": "8abc26183efebb9737f982c6f7fb6ff32b8e1d9ce836391b406c50871916d691",
+              "size": 1048576
+            },
+            {
+              "sha256": "463785328c4ef7fe9cf6eba11e340c07b52a42b4d9f6d2b517ad81c35d979f95",
+              "size": 1048576
+            },
+            {
+              "sha256": "69490e24a6a3d71a215660018684f872ee1014c92f1abd6d396342b46ead6261",
+              "size": 1048576
+            },
+            {
+              "sha256": "d34e6972901790eaf8dff9882e6335a6f3b44956d03adbcf0d73255825b8345a",
+              "size": 1048576
+            },
+            {
+              "sha256": "1c3bd1a38f6cbe877f6acffffa14a20d63b729578e9462263576b90376f3d424",
+              "size": 1048576
+            },
+            {
+              "sha256": "564361bfbac9f3ac53be9cf35737cc8a5615a6a9bc9aa4193d42367e8aaab01d",
+              "size": 1048576
+            },
+            {
+              "sha256": "6676a477b03cda6e3023b76d1165c63ebfab41dced35885e836b066272277e32",
+              "size": 1048576
+            },
+            {
+              "sha256": "7a1b1a45016316dc61f61f6c97812a6513d2f507f33983dfcb8fbee4fde5995f",
+              "size": 1048576
+            },
+            {
+              "sha256": "e48305b7bb5ef974b96399b5faf411a52f30474f58a05a7e1adc5b1de7e25bd0",
+              "size": 1048576
+            },
+            {
+              "sha256": "847fa61527ce55e5375a00ad29ada8d5d0ba9715b2d8473e9d284bd0477ea6ec",
+              "size": 1048576
+            },
+            {
+              "sha256": "3a37e3100f4b2213c1b1edb864a3ed31657c6988381c9dde4832f47c4f9f3bf5",
+              "size": 1048576
+            },
+            {
+              "sha256": "4586762d517119a78b97dd65789afb1d53b30d3e391fdf901f07d9fd08a53b6a",
+              "size": 1048576
+            },
+            {
+              "sha256": "0c120b7003f338f0a0dd92e2ef9fd88266cb1ab2ac369f746d94938a0ec5e93f",
+              "size": 1048576
+            },
+            {
+              "sha256": "f05ef18ba58d0c7cae6c9fa4f8716a27c8f67e33ab4c89cba2940b685fce07f4",
+              "size": 1048576
+            },
+            {
+              "sha256": "4a0409319b6c7186e19c608057fb9772774954517b6d0505719be44cbad7207c",
+              "size": 1048576
+            },
+            {
+              "sha256": "4c43caff3c217b56ee8af57fc39ee2fe2a83a91b15ff6d7d7c87d932ce5a2afa",
+              "size": 1048576
+            },
+            {
+              "sha256": "c64be21fbb1f162e75956b72b07ef8b0428534cb416ad6928892355c4106f922",
+              "size": 1048576
+            },
+            {
+              "sha256": "bb7f2bc4b4e100d5de9eb9d1072ea118eb43ca5f3c47767ebe329c30034cdd25",
+              "size": 1048576
+            },
+            {
+              "sha256": "0e67bd81cc5b054a89b8073f311e21b5bb51a5bd27e6a584e77e03be4078049d",
+              "size": 1048576
+            },
+            {
+              "sha256": "a939992f7842a19351ec6e722f4726c3c6d72d5f0abf5a66f69f5b5d81660c4b",
+              "size": 1048576
+            },
+            {
+              "sha256": "1b46c37f46cdff24863a2899fd1e198404f3d4a61178b82cd99a6b2d254fae6b",
+              "size": 1048576
+            },
+            {
+              "sha256": "9df45a7b5aeefc6372768b5eb137e46947d0c667c70b95046ad5234527c0ab1d",
+              "size": 1048576
+            },
+            {
+              "sha256": "34684ac716405f4cc2dbd3f4360b56b69b7ff624635f8d990a61f2c524e70872",
+              "size": 1048576
+            },
+            {
+              "sha256": "d4c0eabc3e19cf28329cfd68d52a5c60d6a1d9da60b20f9034076a57b3be48e3",
+              "size": 1048576
+            },
+            {
+              "sha256": "0d658913f9e5f50ff9bf87b0a71cd4f4cf2c94d0f83d92554b1a9924ae2e53b3",
+              "size": 1048576
+            },
+            {
+              "sha256": "576dc9d74378d5babffdb68d6468d5b19f626277b9ee8d65b02a6564025ab9ac",
+              "size": 1048576
+            },
+            {
+              "sha256": "64c4d0e548041cf2a9a35a4949c3808e1130ee461c461d7aaf05cafc1785cf06",
+              "size": 1048576
+            },
+            {
+              "sha256": "68a49c8adf670050be7469b410115fe2b87e4639d8c1f8611c52de2d109707fd",
+              "size": 1048576
+            },
+            {
+              "sha256": "e6752921ba94981b351fbfb0cd04b5490239b596d4308399038d1e8899f0775c",
+              "size": 1048576
+            },
+            {
+              "sha256": "2c653efbfad31f56a2299d20f6129aed04d76f6439a8387b47df18a73bbe8571",
+              "size": 1048576
+            },
+            {
+              "sha256": "7cf916e628adff5631f7db8d21cee13d99bac4dfa2b43ff713d0d32fd53215b6",
+              "size": 1048576
+            },
+            {
+              "sha256": "6215f543fc748e791d6f97c8e59a2edb5571183ebfb1864b508e6ee5b33bdc9f",
+              "size": 1048576
+            },
+            {
+              "sha256": "ed5ae79a0fa4e9bd8849e0957dacb5cf2c2acac246afc29240e99004c21a83a0",
+              "size": 1048576
+            },
+            {
+              "sha256": "89e9a42c1c75f42cc5f70919d3bcdafbcf67a37f01ae4c6b84ba667eb45fd100",
+              "size": 1048576
+            },
+            {
+              "sha256": "51db209f2d73b45270b07976c9501214b72e3bab4edeb7285cc47d5fbaf723ed",
+              "size": 1048576
+            },
+            {
+              "sha256": "df5e24dd936b3ea54f8240fc3a4ad2f29ab1ddc48be9fab9475cf3fb7a2ca09e",
+              "size": 1048576
+            },
+            {
+              "sha256": "5fa779daa3208e5f6b4545dee0966b54eac5e1da11be779f3cce98c004612518",
+              "size": 1048576
+            },
+            {
+              "sha256": "8c1807b12a7a8585d1ceccc78d6769054127af881c223e3771b91c61c44c2552",
+              "size": 1048576
+            },
+            {
+              "sha256": "a21e17cfb199e21556b3a4209a7d176681406758e400f844689122e1a81cbdae",
+              "size": 1048576
+            },
+            {
+              "sha256": "884058942e2de05ea34246c82355082360530cd0cb059b26919f1f57a8133f5d",
+              "size": 1048576
+            },
+            {
+              "sha256": "89fb406cbe58d523b95d2186dcbc580e3ddbedf42da4c614517c01bd8675470d",
+              "size": 1048576
+            },
+            {
+              "sha256": "2531271252d7e36615d7292ef1e32e6fb411f97c5edd8fbd24c0fd4ff5ec90df",
+              "size": 1048576
+            },
+            {
+              "sha256": "dd567c6929a635bf2ef88a9f1c87e06984e37bbdaf6fb033e1e8ab82b4a25770",
+              "size": 1048576
+            },
+            {
+              "sha256": "dc719780e37221b23ac7fe681f20957a78259d60bd9518c793fee17da2043581",
+              "size": 1048576
+            },
+            {
+              "sha256": "7b6c4144675e31d6125cd6999faf9f86902c88251d94e3b9894d7c5b922fbf9e",
+              "size": 1048576
+            },
+            {
+              "sha256": "eb31d2bfd71037cca544b7ec5a403e2ec1d1fea52c26eb9cd664e4d4b8ed43bb",
+              "size": 1048576
+            },
+            {
+              "sha256": "21f0aa648cfcb8b07f08317c83a8739fbb963130d63cf2784d5afb0d6b782359",
+              "size": 1048576
+            },
+            {
+              "sha256": "700f4c6f2b304dfa503a4f7aca709cd69843d12cbce6bc540b3f47b43e8edc8d",
+              "size": 1048576
+            },
+            {
+              "sha256": "b8715b9c8cbfefee4699b6f5020a8839579cecd4feb56980de6b214cab0c1954",
+              "size": 1048576
+            },
+            {
+              "sha256": "a02beff1b3075631c503287555598de309e453fa980952519f6f075fafebe1a7",
+              "size": 1048576
+            },
+            {
+              "sha256": "3033239a02cada4e1f9e0da0f827b39504e8c3a1b9707110952e507a4fc04cd3",
+              "size": 1048576
+            },
+            {
+              "sha256": "7ee5e19bdd858124e64659494d771390c77ab7a829602651d386643c2d690776",
+              "size": 1048576
+            },
+            {
+              "sha256": "6199c06aee707be19d16d1b7c6cca6389a020c98f938e5dd2902f7884dd9d56c",
+              "size": 1048576
+            },
+            {
+              "sha256": "d6ee9121c921d39124738046fe90e002b4dc817dacbe2b65e6a0f18e2d292c86",
+              "size": 1048576
+            },
+            {
+              "sha256": "729cc3f572c648d8f1b1a4ef67dd8d990c4d5be3c8277cd5e875928a82f63886",
+              "size": 1048576
+            },
+            {
+              "sha256": "aea80b74be94a2533397cddd4681a15a99d90a03190338970607eefef63d5d01",
+              "size": 1048576
+            },
+            {
+              "sha256": "6fe293e325af23de896c72b40b774c59157b587f50963dfbce7a6f96c34d73b4",
+              "size": 1048576
+            },
+            {
+              "sha256": "19b3e6bbea9df8d884cf62c1a053101759a4195aa7965eda96f11f4a873b6728",
+              "size": 1048576
+            },
+            {
+              "sha256": "a16b4b95b27a95cf2fbd10c40de3d376bd47025da97385f14289c28a0a556010",
+              "size": 1048576
+            },
+            {
+              "sha256": "cc771f62adac9a302a46f44933eb0b8f95f5522a3d83eb5ea87bebb6f0cccc83",
+              "size": 1048576
+            },
+            {
+              "sha256": "a6de0547d66d5b42b9c1ea3650a6fa2cff9516838e2ef2b8f64838bc9cad27c3",
+              "size": 1048576
+            },
+            {
+              "sha256": "a54efc02729612c2460e75e4d5d28a999f27f4c732b45b12476339a08c52bd35",
+              "size": 1048576
+            },
+            {
+              "sha256": "00e314f2d88f10e8bafcd845a7d4aeed76f84cbdc8abbf5298747f63f742bb83",
+              "size": 1048576
+            },
+            {
+              "sha256": "e5ceea29f6ac756980bef6a4ba1069aba3c8e45b21f447c2f5bbf7e7a5d2cfa3",
+              "size": 1048576
+            },
+            {
+              "sha256": "4b4483d74c6a94529e6b1294b79fa86e2f57d9b7cabc2e868c8237ee7364a90b",
+              "size": 1048576
+            },
+            {
+              "sha256": "460e7dbbaea1d4329c0f86f0dbc67fa454f97bfd8fce2ce6095caa6122f1badb",
+              "size": 1048576
+            },
+            {
+              "sha256": "b6701e0495e4531de82e526bf36ea47e52635b5e43ac542d35d2bae833bab4e3",
+              "size": 1048576
+            },
+            {
+              "sha256": "f7e55bb2af53f7219038bcff19af9cc79abc105462fa406632b08df0d6e1765b",
+              "size": 1048576
+            },
+            {
+              "sha256": "ae1a4c278bf1e5a3fb2596dc0ec0d87f7c48bd14fbae741528a1e10caa7f95c8",
+              "size": 1048576
+            },
+            {
+              "sha256": "b816664989caba133ae777f7b528c0fd79593524c189ca6a8ff07a27b8339f00",
+              "size": 1048576
+            },
+            {
+              "sha256": "511f73c756fe639c96ccbed79db7e861525bd6bd9fa8ad9c96e244963aab44f9",
+              "size": 1048576
+            },
+            {
+              "sha256": "7e7a6c414dd39d6374a513bfa35a45c3d0077581ff3f8fcd4560848f9ef28386",
+              "size": 1048576
+            },
+            {
+              "sha256": "ee5869400e18b9a36b5c483b80660d257266839d2049e76dc0213b1b8ef18c01",
+              "size": 1048576
+            },
+            {
+              "sha256": "c7aab1271480b26dacd77c8aac33e5b06441efcbc8ac89b9b660808151a66caa",
+              "size": 1048576
+            },
+            {
+              "sha256": "3f50fec4c570ac428258d4cdd04529bc8a3e0378872590f550ee820506a9fe76",
+              "size": 1048576
+            },
+            {
+              "sha256": "e2555c11d19b14ede2caa7c59feae95d5f47452b61cf8a6cd63f086eb78e7fe7",
+              "size": 1048576
+            },
+            {
+              "sha256": "a5c087823f7103ba7039c00a6892b92c85d55e268edb4e31cb0d066cd466af15",
+              "size": 1048576
+            },
+            {
+              "sha256": "dad439b98fd3294b53f7bdf055926d34afc22c5c81fe66babd364b876d83720b",
+              "size": 1048576
+            },
+            {
+              "sha256": "0cdfa9f44cfcb7dffbe02f29c5eeefbacfc26b0300c0e20520d17701a3c3d59d",
+              "size": 1048576
+            },
+            {
+              "sha256": "e3f3dce63009ea074e87c1080d00c7aba18ed0f26856dedf9475b8a51089c720",
+              "size": 1048576
+            },
+            {
+              "sha256": "b640d2e81d4149e157e394884c0abd5e4dd87f3c11fc4d99f4282471940b5609",
+              "size": 1048576
+            },
+            {
+              "sha256": "892d0e9b199f6667e89a3d8e65365df084eb39b1fd26f32a7ae288963429c2ba",
+              "size": 1048576
+            },
+            {
+              "sha256": "e5c89dcc248d18bfb3b5627ffd48cc2461158b1c7d86e81f1a94e37f0cff2665",
+              "size": 1048576
+            },
+            {
+              "sha256": "e0b0ddfe29ef31c2ee3b3c28212c4f5892c425f30251f2467682256f9dddf9de",
+              "size": 1048576
+            },
+            {
+              "sha256": "05aa3b1a74786cc6692152d04648dbc6072495463eb621d7637dffb51beee104",
+              "size": 1048576
+            },
+            {
+              "sha256": "cb37749e70d7ca2568c80343341017400ba93d138ea99442e96ac91fc356f261",
+              "size": 1048576
+            },
+            {
+              "sha256": "3c8be898767c944f6359aaa7e65845415c3edc46fe69ad051ff6cd07b5fc2ebb",
+              "size": 1048576
+            },
+            {
+              "sha256": "f1df9a604f29ebd60d2b0566390c80bd26756e84d74ad78df60f9d209d307e0e",
+              "size": 1048576
+            },
+            {
+              "sha256": "c1d6af48841d7799cfb49622aa87fecdbd43f68779d7e94ba962cac591958d38",
+              "size": 1048576
+            },
+            {
+              "sha256": "4cad5f07907677d8b4f1b7e08f86af8a0c5cb9c8771e0e4e149ff0e39199f1c3",
+              "size": 1048576
+            },
+            {
+              "sha256": "ed0d069113834015b70b0c777d6094c646142d6980c51c9b0f28613aee35bc97",
+              "size": 1048576
+            },
+            {
+              "sha256": "dd5810b6d43052c4cc5db68e27434bf41fc0b2ffe27b02f8d505b7211ffdbf13",
+              "size": 1048576
+            },
+            {
+              "sha256": "00f4de9502578fe0802f9fc519f21eaf12bea6be33f0df9730f43f168a7f06a3",
+              "size": 1048576
+            },
+            {
+              "sha256": "9a3caf9d7763aef27043a12ca529e11263a82dc065ac35d2aa26ea8ab1010045",
+              "size": 1048576
+            },
+            {
+              "sha256": "ec5c05dcb68052f7a8804f913c3116e9910ed90f01299a2ef21750e457f5a6e1",
+              "size": 1048576
+            },
+            {
+              "sha256": "c6fcce123c80084228c6b408d8368fbe380e3503121080b9236573b3a1fb6a89",
+              "size": 1048576
+            },
+            {
+              "sha256": "db8dddd5d3d9ebbe1c36e21a87036d62bf3783e8693037b8c935f22a92cec821",
+              "size": 1048576
+            },
+            {
+              "sha256": "ce204185b9c36c5645bd2092d50d772ca803b630f251d9ced81b92e4d05d1c96",
+              "size": 1048576
+            },
+            {
+              "sha256": "a0de78268f21415ff9bfc5a3b9bbe1dbd5252938f5649e9cba3b45c1b9855937",
+              "size": 1048576
+            },
+            {
+              "sha256": "da6ee72dabeabbebe7e72a537e9f6ee2650ab9558cd433bd7ffe18ff389d14b5",
+              "size": 1048576
+            },
+            {
+              "sha256": "155e224ee372f61af3c6346a5e5f12b6aa4ea2f8fb289627324fb7efe46a5e2e",
+              "size": 1048576
+            },
+            {
+              "sha256": "dc6771402ac71d10e5004c37a877f065ec45fb90b7b5a78c3fa4f647dde74270",
+              "size": 1048576
+            },
+            {
+              "sha256": "d77e8bf15f26d8716dff49c1cc6111b748b14bb2599dcbd2013c12743900fa96",
+              "size": 1048576
+            },
+            {
+              "sha256": "f9983e0b66707e42d4cd0b8f71cd635ca12999b71034b40f790c035560f2982b",
+              "size": 1048576
+            },
+            {
+              "sha256": "4901f8560ff6c150ce6fd05348ffc152ee375c9c8e3c10dfcd691ef051cb1c08",
+              "size": 1048576
+            },
+            {
+              "sha256": "703d442e37c3166d8ab2a1e0747cd2e55749d2c99b3efc36d005c091ea188478",
+              "size": 1048576
+            },
+            {
+              "sha256": "7d2a0ac746f44e67862298e2524baa25935997ccd90b2d1ae2393c752ec74bc9",
+              "size": 1048576
+            },
+            {
+              "sha256": "adb0dd1d52c785d5b392afe92b4b58acf1877ff6a536c88ad8af63e13dadfd3b",
+              "size": 1048576
+            },
+            {
+              "sha256": "710554b627a1d49b2fe0765e76b7aa3474b32eae5a2e9955782593a128eb2f11",
+              "size": 1048576
+            },
+            {
+              "sha256": "0d164980a1fa38ad36fadef10364a4a929c16989444c29bc4382bfdbcb583cd6",
+              "size": 1048576
+            },
+            {
+              "sha256": "b362744cec073be74ed1e8e2100397bd3741c70e7506c1dd2e8ce32baab34ae2",
+              "size": 1048576
+            },
+            {
+              "sha256": "e84944ad279d27231b59a25322d9d3d8e099d7ce73198c3d40f3a36ab47762fa",
+              "size": 1048576
+            },
+            {
+              "sha256": "d89bc2ef2e1104cb2a6721fa47b5c9c295eca36a6f37203bd39561b8888cc2ad",
+              "size": 1048576
+            },
+            {
+              "sha256": "8ef716a389741ea4921d483c4eee0545fbda19b2079eeb355b493b223f4c519f",
+              "size": 1048576
+            },
+            {
+              "sha256": "dd74777ba8087cd02e1ba52be912b26d9e3201ba9334ba9903bf508f43d3747f",
+              "size": 1048576
+            },
+            {
+              "sha256": "38a7d6d728c70ffa665e929bd6d97f443b3d59c6a40e1b0c6d34d62847d9155a",
+              "size": 1048576
+            },
+            {
+              "sha256": "5f0367a35654fbac542e1406840fa0f5a463ffd6ac87a13b29c49b6b58be607c",
+              "size": 1048576
+            },
+            {
+              "sha256": "a4f372f4bd8f5084a4e8be80a9c19c2757afe3ef2f7806c574d624bc3e3c9854",
+              "size": 1048576
+            },
+            {
+              "sha256": "8f9b2c09460e1beb3814e211ec5df9c91cdb489e43b27f6d7d13ed3515aad98b",
+              "size": 1048576
+            },
+            {
+              "sha256": "0b1904c10d4ae47dc870d103e85413e140bf5e461643a496582d56373cfd5ca4",
+              "size": 1048576
+            },
+            {
+              "sha256": "fc29a65c5b539ebee4c0802f660de5fddc5d194e2abff9ee4bd470dee7e5cecb",
+              "size": 1048576
+            },
+            {
+              "sha256": "ccb2bbf1665e1ff1481cf2068f62abafd4c141ef91149d588e387aee03d86363",
+              "size": 1048576
+            },
+            {
+              "sha256": "f3615cd123eb46040aa2826f0b69513b08d2e1e66dd29fb4a8134834c67c5d40",
+              "size": 1048576
+            },
+            {
+              "sha256": "9588091bfdada58d34759386c2bc6bdff65dc3ef016d334651d9bc271593404d",
+              "size": 1048576
+            },
+            {
+              "sha256": "e31f26eecb21ac80bfdcbfd696c7b7e555c46ee1d90f72d1c417f84292aede9e",
+              "size": 1048576
+            },
+            {
+              "sha256": "3135c09cebef0466d0aff421f6635bb4a3599952436130e7e55f24053bffa91b",
+              "size": 1048576
+            },
+            {
+              "sha256": "7bb002a55debc3bd5417cd4a3280b0d1f8edae4e58943cf130645f4d00594b66",
+              "size": 1048576
+            },
+            {
+              "sha256": "e5bba3abbf1568ec70d16da145ac8dc1a5bddb36a5e2a06537d2e74ad2feba98",
+              "size": 1048576
+            },
+            {
+              "sha256": "839c45badabc6b150d2d566dda18ce2a8ec904ee315d226c94970619313e7397",
+              "size": 1048576
+            },
+            {
+              "sha256": "b2882ff8c171dd7c4c8ea54a73e0383530cf1cf1d39f1fc2c1a79087ff47011a",
+              "size": 1048576
+            },
+            {
+              "sha256": "a2a5949166b00fa8bfb7928772d841ae37428b8b6d51591e3a12118747477d72",
+              "size": 1048576
+            },
+            {
+              "sha256": "caf80e6b5e308cd140145540142e2d67906266fdb6457c261a388d117495d956",
+              "size": 1048576
+            },
+            {
+              "sha256": "0edecf1493e3a9aae95e205e7917773289904546d08138849591ccbc9d3a2e4b",
+              "size": 1048576
+            },
+            {
+              "sha256": "4281a43a3f24789cf5b60c60b8a22e3fdc59e083327924b1f18ce2993f69b9f6",
+              "size": 1048576
+            },
+            {
+              "sha256": "00623925b24aa3b44ded6ab6cb28c00b15152b813b5e577be62eaa81e96fe1b5",
+              "size": 1048576
+            },
+            {
+              "sha256": "693f08c21ccad0ee576e56c8816a11d1a4be5cf523c4e97d781a08ca5b51942d",
+              "size": 1048576
+            },
+            {
+              "sha256": "9af1680ae08598f17aaab367b1d9b6bbbe9e4c789876a8942d782ff32f3ec680",
+              "size": 1048576
+            },
+            {
+              "sha256": "143a80d00d357b801acf46bcdc54e00e15abdd031b292625804e92061c0373b2",
+              "size": 1048576
+            },
+            {
+              "sha256": "e3df2bf4b7de8a6c75541da6fb0d1ea242bb882e6f264da8a72a294a08ddf71a",
+              "size": 1048576
+            },
+            {
+              "sha256": "d085b1bec45b397899b021819e7fe58c556e3044fc1500d46d8746d9670404da",
+              "size": 1048576
+            },
+            {
+              "sha256": "835eceba545e01fbb09845128e64cd794228b90f8e372fedf6f46f79c4645b24",
+              "size": 1048576
+            },
+            {
+              "sha256": "d0db5b9fcf914fea96bb828e8d01f25fe1d3e38118f769924019da574791d748",
+              "size": 1048576
+            },
+            {
+              "sha256": "7c0e34d9c60c1c83b91eabd24e7af1f0050c955566d99c8147c177567a907550",
+              "size": 1048576
+            },
+            {
+              "sha256": "0f128ed0f2be588b022b37b68f3d75ae5ad77300a365ab2f305de4d099f99671",
+              "size": 1048576
+            },
+            {
+              "sha256": "b8c4f258444a3f8f1a44290a76b10c925ed7bdd91870eb8ce0d26a6e90203a9e",
+              "size": 1048576
+            },
+            {
+              "sha256": "75789c1f41a374a57de2a0d8648695791ab806690957a1231e316a8e79f27828",
+              "size": 1048576
+            },
+            {
+              "sha256": "06ccadc8f21486faa555b1dec72855380440c6ac75c3fc26c932889454c81bdf",
+              "size": 1048576
+            },
+            {
+              "sha256": "6da76cabbb431e345de088da0d55c99edc2e09b9042e3f472378fa36ccca9176",
+              "size": 1048576
+            },
+            {
+              "sha256": "4f6ce68bbf229f8780b0ebd58943cd7d468ced29ebcf425424325cf82ff4d6f4",
+              "size": 1048576
+            },
+            {
+              "sha256": "a5faf55e4670ee7f8ed994c61e4320ee172112742054bb5646d7b3ce11dbc222",
+              "size": 1048576
+            },
+            {
+              "sha256": "05910ebda8767c49b8cfdcb2350ee358e45a9605ad4604fdbf33503a49a3d193",
+              "size": 1048576
+            },
+            {
+              "sha256": "7feaf2c83f588a2b8b55feca310cb5e160f2334aaab3bdc705130120e3f4ed23",
+              "size": 1048576
+            },
+            {
+              "sha256": "24c0d3e2188b5ccd955afac061f5315297cc3143461e1dcc95832501ec289c23",
+              "size": 1048576
+            },
+            {
+              "sha256": "9ac75bd95b22e8cc7ff1668b7f9e2b7a8db383c9aa03b18d9581298db2e05926",
+              "size": 1048576
+            },
+            {
+              "sha256": "35d6164eb752df61d8bb037debf19e1447f4a489e276e6e9c30151f942687507",
+              "size": 1048576
+            },
+            {
+              "sha256": "d5129a569691110fb57cf2402fb1f38644e8c869b39daec3b9a9e2c571cae946",
+              "size": 1048576
+            },
+            {
+              "sha256": "0727f99a8095d9fdc119244278f28476ea88412db632d1b39b95a19b0bdbafb1",
+              "size": 1048576
+            },
+            {
+              "sha256": "4dcdba13d54e17a0a182bda7a629f28221131ec75c17e67992eff1f0c1ffcda1",
+              "size": 1048576
+            },
+            {
+              "sha256": "9c13dff19fcfe8b90121966ac2f70a39269bd1ff520467cdef97330093ee5769",
+              "size": 1048576
+            },
+            {
+              "sha256": "db4f5be054749ffdda2297c20869391c66da64f2d6f7b88a97194cd32b234a05",
+              "size": 1048576
+            },
+            {
+              "sha256": "4b08b3f38eeaa0f86b752e0e0f4d31dfc775d413281c5d693f7de5b95c95ae1c",
+              "size": 1048576
+            },
+            {
+              "sha256": "c4718e376aef01d4f235ee2e37c6f452d0ba2adb29b62a85267eff8cc8143669",
+              "size": 1048576
+            },
+            {
+              "sha256": "ccd2cbdcb615a4196ea05c91e865a0d3efa763e7074267da7a058d591a7c6b5d",
+              "size": 1048576
+            },
+            {
+              "sha256": "17d4b595fb3359155d3e1b00c6e1b8ba7f8e719c2c429169ec80f8601d01038e",
+              "size": 1048576
+            },
+            {
+              "sha256": "8b9e9daee530eaca154329d27e44f59f7e9d558efdf89fb0ec7bba60c74d9393",
+              "size": 1048576
+            },
+            {
+              "sha256": "0a6629eda2fd4ff1e7a434906b93dfeabf409d4eb3878ed0c00a470873b17dd5",
+              "size": 1048576
+            },
+            {
+              "sha256": "f44257d79cc5ace81a04d223371dbc6e6dbecd22e0ad9afbf700e416a7623e49",
+              "size": 1048576
+            },
+            {
+              "sha256": "580f3cda6497541de744c6d32d63ac5e0c6fb5d7513d2b7b0701b94b40900dff",
+              "size": 1048576
+            },
+            {
+              "sha256": "fb12b403ef49b8ea18d45cc27f48464d8f0dccff00d361eb117d88b09281a3e0",
+              "size": 1048576
+            },
+            {
+              "sha256": "d963d3a42df0eb5a93fb2f7f545f01793b4b21a1c9c0693d5e06959ff7add1fa",
+              "size": 1048576
+            },
+            {
+              "sha256": "85f5b60b6ecc60fb693dd942e9319b631a45760ef61db6962c4b03529c66969a",
+              "size": 1048576
+            },
+            {
+              "sha256": "a058ff58085eebb01c8b451d06a5c4ddc79faa594bd6fe9b678dfd41b98309fc",
+              "size": 1048576
+            },
+            {
+              "sha256": "4c3e2b2e76762cfb1a11b4ca6ff0e01e84e615ea9ebc564f96cd574716dd203a",
+              "size": 1048576
+            },
+            {
+              "sha256": "5cf0e57d72b8c3f5e54c6f6f82d3c180d4dc8691ef225867f33ddc14ac4b2ced",
+              "size": 1048576
+            },
+            {
+              "sha256": "276e496a4ed6b80a78d488f1241233a7f0bd1956adb86a4fc338302349d358d0",
+              "size": 1048576
+            },
+            {
+              "sha256": "e2d0eeea4a354c0f5f1ec352e7d2b50701eafb51317ab83b4868764057030e61",
+              "size": 1048576
+            },
+            {
+              "sha256": "6c7816e2b4d279664ce6c011605fb662a35eeff51d70e388918c5fae929f1f10",
+              "size": 1048576
+            },
+            {
+              "sha256": "ba0f92c1f5952ad0f44effa5d1a42ce54adaa46e52c154b21a4514cd71d8bcaf",
+              "size": 1048576
+            },
+            {
+              "sha256": "fd26375054a70914b124424486fe52e905c8d065863cff6fac92aa819bd71c1c",
+              "size": 1048576
+            },
+            {
+              "sha256": "b90fdd90441d6334136eaa325fa4fd0486011bd5ec154f3bad4b3635f2ccc9ba",
+              "size": 1048576
+            },
+            {
+              "sha256": "f89239eb45d44e542f8ef825415d021669382f4d90434624fe486c6957dc7d37",
+              "size": 1048576
+            },
+            {
+              "sha256": "b84f218e62bc608797fb10faa0841772da2eebee335dc3642101a4be85b68ca2",
+              "size": 1048576
+            },
+            {
+              "sha256": "c729e98477dfa100e5cd1aed14971d224de01c18fb98078032caa841a0f65805",
+              "size": 1048576
+            },
+            {
+              "sha256": "760d91d8d67fc3c1d7ece696123092699de2b8eb05fd8774d85d88b4b39a8130",
+              "size": 236544
+            }
+          ]
+        }
+      ],
+      "manifests": {
+        "program": {
+          "name": "program-manifest-5.6.0.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/program-manifest-5.6.0.json",
+          "size": 4010001,
+          "sha256": "5e7ee635799a8bc3acbb449cae9ba3bae72b93909266b2cae65bf24d4b86b519"
+        },
+        "ml": {
+          "name": "ml-manifest-5.6.0.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.0/ml-manifest-5.6.0.json",
+          "size": 803961,
+          "sha256": "6e9a34ad6c8c51d384c069dd6ea9c2e9f3c536bc8daae473978383962915139f"
+        }
+      }
+    },
+    {
+      "version": "5.5.0",
+      "date": "2026-11-18",
+      "notes": "### Word und PowerPoint\n- **Strg+C** auf eine ausgewählte Struktur, dann **Strg+V** in Word oder PowerPoint: Die Zeichnung erscheint als scharfe\n  Vektorgrafik (EMF) in ihrer echten Größe. ChemDraw fügt dieselbe Auswahl als bearbeitbare Struktur ein (CDX).\n- *Bearbeiten → Kopieren als → Bild für Word/PowerPoint* kopiert die ganze Zeichnung. Der Menüpunkt tat bisher nichts.\n- Abbildungen behalten die Struktur: Kopiert man eine eingefügte Abbildung aus Word zurück und fügt sie in Molecule Studio\n  ein, ist sie wieder bearbeitbar. Exportierte SVG-, PNG- und EMF-Dateien lassen sich über *Öffnen* wieder bearbeiten.\n\n### Export\n- SVG ist das Standardformat und wird in Word und PowerPoint jetzt richtig angezeigt. Bisher war die Zeichnung dort\n  verschoben, verzerrt und in einer falschen Schrift (verschachtelte SVG-Elemente, Schriftlisten und Textausrichtung,\n  die Office nicht versteht). Exportierte SVG enthalten nur noch einfache Pfade und Text mit absoluten Koordinaten.\n- PNG und JPEG standardmäßig mit 600 dpi (wählbar 150–1200 dpi), keine sichtbaren Treppenstufen. PDF bleibt Vektorgrafik.\n- Neues Format EMF für ältere Office-Versionen und LibreOffice.\n- Exportbereich übersichtlicher: „Für Word und PowerPoint kopieren“ oben, Format mit Erklärung, Pixelgröße bei Bildern.\n  Bei schmalem Fenster stehen Vorschau und Optionen untereinander statt seitlich abgeschnitten.\n- Das Word-Dokument-Format (DOCX mit einer einzelnen Abbildung) entfällt; Kopieren und SVG ersetzen es.\n\n### Zeichnen\n- Oxidationszahlen sind halb so groß wie die Atomsymbole. In Projekten aus älteren Versionen waren sie so groß wie die\n  Symbole selbst und überdeckten Bindungen.\n- Oxidationszahlen, Partialladungen (δ+/δ−) und Ladungszeichen sitzen sofort richtig am Atom, an derselben Stelle,\n  an die sie beim Verschieben einrasten. Sie weichen Bindungen, anderen Beschriftungen und Ladungszeichen aus.\n\n### Updates\n- Beim Start prüft Molecule Studio, ob es eine neuere Version gibt, und bietet sie an: *Herunterladen* oder\n  *Diese Version überspringen*, dazu „Nicht mehr über neue Versionen benachrichtigen“.\n- *Einstellungen → Updates* (auch *Hilfe → Nach Updates suchen*) listet alle Versionen, auch ältere, zum Herunterladen.\n- Downloads kommen nur über HTTPS und werden vor dem Installieren anhand ihrer SHA-256-Prüfsumme kontrolliert.\n\n### Zuverlässigkeit und Sicherheit\n- Stürzt die Oberfläche ab, lädt sie sich neu und übernimmt ungespeicherte Änderungen aus der Wiederherstellung.\n- Fehlerprotokoll für die Fehlersuche: *Hilfe → Fehlerprotokoll anzeigen* (bleibt auf dem Rechner).\n- Online-KI-Anbieter: Die Adressprüfung erkennt jetzt auch IPv4-in-IPv6-Adressen, Carrier-NAT (100.64.0.0/10)\n  und weitere reservierte Bereiche als lokales Netz.\n- Exporte werden erst vollständig geschrieben und dann umbenannt; ein Fehler hinterlässt keine halbe Datei.\n\n### Bedienung\n- **Befehl suchen (Strg+K)**: alle Werkzeuge und Menübefehle per Name, z. B. „oxid“ → Oxidationszahlen.\n- Der Bereich Partialladungen ist bei englischer Oberfläche übersetzt.",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "MoleculeStudio-Setup-5.5.0-x64.exe",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.5.0/MoleculeStudio-Setup-5.5.0-x64.exe",
+          "size": 704035559,
+          "sha256": "4ef79642b68080a9266bbcb5584dbf663d01e624bedcbfadd3c0e82b5091816e"
+        },
+        {
+          "kind": "ml-addon",
+          "name": "MoleculeStudio-KI-Reaktionsmodelle-Setup-5.5.0-x64.exe",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.5.0/MoleculeStudio-KI-Reaktionsmodelle-Setup-5.5.0-x64.exe",
+          "size": 210767194,
+          "sha256": "41f0c90fe98e30acef5e4c9b4deceb2acdbe0532169d053e459f765f05c604d3"
+        }
+      ]
+    }
+  ]
+}

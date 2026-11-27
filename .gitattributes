@@ -1,0 +1,19 @@
+# Text files are stored with LF; Windows scripts and installer files keep CRLF (cmd's goto/labels need it).
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.nsi text eol=crlf
+*.nsh text eol=crlf
+
+# Binary data
+*.jar binary
+*.zip binary
+*.gz binary
+*.ico binary
+*.png binary
+*.onnx binary
+*.pt binary
+*.bin binary
+*.wasm binary
+*.cdx binary

@@ -1,0 +1,12 @@
+import './workflow49.css';
+import './workflow410.css';
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import './core';
+import { App } from './App';
+import { installErrorReporting } from './error-report';
+import './style.css';
+import './refinements.css';
+import './studio-520.css';
+installErrorReporting();
+createRoot(document.getElementById('root')!).render(<App />);

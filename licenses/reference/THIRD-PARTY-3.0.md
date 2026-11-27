@@ -1,0 +1,8 @@
+# Third-party additions in Molecule Studio 3
+
+- Lucide 0.468.0: original action icons, ISC and inherited MIT notices in Lucide.txt. https://github.com/lucide-icons/lucide/tree/0.468.0
+- Bioicons: the original CC0 individual files, source commit, paths and author names are listed in Bioicons-CC0.json. The app places them into drawing viewports and prefixes SVG IDs. Erlenmeyer viewBox adjusted to the complete source geometry. The drawing adapter flattens gradients, removes blur filters and replaces nested SVG viewports with explicit group transforms so the PDF remains vector based. Original downloaded files remain unchanged. https://github.com/duerrsimon/bioicons
+- Openclatura 0.4.3, MIT: original wheel hash and URL in Openclatura-source.json. Its LICENSE is also in naming/openclatura-0.4.3.dist-info/licenses/. Unmodified Python package. https://github.com/lamalab-org/openclatura
+- MAYGEN 1.8, MIT: original executable JAR, unmodified. https://github.com/MehmetAzizYirik/MAYGEN/releases/tag/V1.8 . Its Chemistry Development Kit dependencies are LGPL (CDK-LICENSE.txt); Apache Commons CLI is Apache-2.0. Upstream corresponding source and build instructions: https://github.com/MehmetAzizYirik/MAYGEN and https://github.com/cdk/cdk . The original release binary omits embedded license notices; these notices accompany it separately here.
+
+MAYGEN is a separate, replaceable process. Build the upstream generator with Maven, then replace Contents/Resources/maygen.jar with the compatible generator. The app invokes java -jar with -f FORMULA -smi -o DIRECTORY. No proprietary restriction is imposed on modification or replacement of these libraries. The Mac app's ad-hoc signature can be renewed after replacing resources.

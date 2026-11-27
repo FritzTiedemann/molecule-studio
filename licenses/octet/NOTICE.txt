@@ -1,0 +1,9 @@
+Octet Draw, Copyright 2026 Sam Ellis. Apache License 2.0.
+Source: https://github.com/SamChemMan/Octet-Draw
+Commit: 6395bd582d2c5ba9404e9ddaf175e52e2a9f387c (Octet 1.1.2)
+
+Molecule Studio 5.0 embeds Octet Draw's editor, drawing engine, SVG renderer,
+palettes, libraries and file codecs. The application integrates these with
+Molecule Studio's project files, Windows desktop services and chemistry tools.
+Molecule Studio keeps a fork of the editor in octet/ (changes listed in octet/STUDIO-FORK.md); the host integration is in src and octet-host.
+See THIRD_PARTY.md for bundled Octet dependencies.

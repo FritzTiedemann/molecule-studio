@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molecule Studio – Manual</title>
+<style>
+  :root { --ink:#1d2730; --muted:#5b6b76; --line:#d9e2e7; --accent:#11706f; --bg:#fbfcfd; --code:#eef3f5; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e3eaee; --muted:#a5b3bb; --line:#33424b; --accent:#5cc2bf; --bg:#141b20; --code:#1f2a31; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; } h2 { margin-top: 2.2em; padding-top: .6em; border-top: 1px solid var(--line); }
+  h3 { margin-bottom: .3em; } p.lead { color: var(--muted); margin-top: 0; }
+  nav ol { columns: 2; padding-left: 1.2em; } a { color: var(--accent); }
+  kbd { font: 13px/1 Consolas, monospace; background: var(--code); border: 1px solid var(--line); border-radius: 4px; padding: 2px 5px; }
+  table { border-collapse: collapse; width: 100%; } td, th { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .note { border-left: 3px solid var(--accent); padding: 4px 12px; background: var(--code); }
+  @media (max-width: 600px) { nav ol { columns: 1; } }
+</style>
+</head>
+<body><main>
+<h1>Molecule Studio</h1>
+<p class="lead">Manual for version 5.6 · Draw, check, calculate and publish molecules and reaction schemes</p>
+
+<nav><ol>
+  <li><a href="#start">Getting started</a></li>
+  <li><a href="#drawing">Drawing</a></li>
+  <li><a href="#saving">Saving, history and recovery</a></li>
+  <li><a href="#analysis">Examining structures</a></li>
+  <li><a href="#reactions">Reaction schemes</a></li>
+  <li><a href="#export">Exporting, copying and printing</a></li>
+  <li><a href="#ai">AI features</a></li>
+  <li><a href="#keys">Keyboard shortcuts</a></li>
+  <li><a href="#problems">If something does not work</a></li>
+</ol></nav>
+
+<h2 id="start">1. Getting started</h2>
+<p>After starting, a new project with an empty molecule is open. On the left is the <b>project bar</b> with molecules, schemes and folders. In the middle is the <b>canvas</b> with the tool palette. At the top you find search, elements, structure functions, 3D and spectra. The <b>status bar</b> at the bottom shows the save state, molecular formula, molar mass and the result of the structure check.</p>
+<p>The program follows the language of Windows on a new installation; switch it under <i>Settings → Language</i>.</p>
+<ul>
+  <li><b>Open a project:</b> <kbd>Ctrl</kbd>+<kbd>O</kbd> or <i>Save ▾ → Recent</i>. Double-clicking a <code>.molstudio</code> file opens it too.</li>
+  <li><b>New project:</b> <kbd>Ctrl</kbd>+<kbd>N</kbd>. With unsaved changes, the program asks whether to save or discard them.</li>
+  <li><b>Structure from a name or SMILES:</b> open <i>Search</i>, enter e.g. “aspirin” or <code>CCO</code> and take it over.</li>
+</ul>
+
+<h2 id="drawing">2. Drawing</h2>
+<p>The palette contains bonds, chains, rings, templates, charges, arrows, shapes, brackets, text and the eraser. The palette holds drawing tools only; reaction schemes add the catalytic cycle, and the TLC plate and table are in the shapes menu there. Tools for examining start from the window: mass spectrum and fragmentation under <i>Analysis → More</i>, retrosynthesis and synthesis under <i>Reaction → More</i>, manual atom mapping under <i>Reaction → Atom mapping</i>; a bar above the drawing explains the step, and “Done” ends it. Clicking an active tool again or a long press shows variants. You choose an element under <i>Elements</i> (periodic table). All building blocks (rings, amino acids, sugars, ligands, metallocenes, complexes and your own templates) are in the palette's template tool. Keyboard shortcuts for the tools are under <i>Settings → Keyboard</i>. A right-click opens the context menu of the clicked selection; it contains only what acts on the clicked item (edit, rotate, arrange, appearance, copy as, delete). Analyses and search are in the bar. The dividers between project bar, drawing and side area can be dragged with the mouse; a double-click restores the default width.</p>
+<p><i>Drawing → Fit drawing</i> (<kbd>Ctrl</kbd>+<kbd>0</kbd>) shows the whole drawing (or the selection) large, with a third of its size as margin. <i>Right-click → Centre on page</i> moves the centre of all structures to the middle without changing the zoom. <kbd>Ctrl</kbd>+<kbd>1</kbd> shows the original size. Change the size of the whole interface (text, buttons) with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Plus</kbd> / <kbd>Minus</kbd>, back with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>0</kbd>.</p>
+
+<h2 id="saving">3. Saving, history and recovery</h2>
+<ul>
+  <li><b>Automatic saving:</b> As soon as a project has a save location, it saves itself about one second after every change.</li>
+  <li><b>Project history</b> (<i>Save ▾ → Project history</i>): every manual save (<kbd>Ctrl</kbd>+<kbd>S</kbd>) creates a restorable version. Automatic saving creates a version at most every 10 minutes. Older versions are thinned out to one per hour and later one per day (up to 60 days).</li>
+  <li><b>Crash protection:</b> Unsaved changes are also kept as recovery data, even if saving fails (e.g. with a removed USB stick). They are back at the next start.</li>
+  <li><b>Changes from outside:</b> If the file was changed outside the program, Molecule Studio does not overwrite it but asks you to use “Save as”.</li>
+</ul>
+<p class="note">Projects belong in a document folder of their own, not in the program folder. Keep an additional backup of important work.</p>
+
+<h2 id="analysis">4. Examining structures</h2>
+<table>
+  <tr><th>Feature</th><th>Where</th><th>Note</th></tr>
+  <tr><td>Formula, mass, check</td><td>Status bar (always visible)</td><td>Formal check of valence, charge and hydrogens</td></tr>
+  <tr><td>Overview: formula, masses, rings, stereocentres, logP, TPSA, Lipinski</td><td>Analysis → Overview</td><td>Recalculated after every change</td></tr>
+  <tr><td>Names and identity</td><td>Analysis → Names</td><td>Local naming; online comparison only at the press of a button</td></tr>
+  <tr><td>Properties</td><td>Analysis → Properties</td><td>Masses, elemental analysis, tPSA, logP, logS, pKa, H-bond donors and acceptors, rotatable bonds, Lipinski's rule. Estimates are marked.</td></tr>
+  <tr><td>Variants, resonance, tautomers</td><td>Analysis → More → Variants and resonance</td><td></td></tr>
+  <tr><td>Oxidation states, partial charges, coordination</td><td>Analysis → More</td><td>Exported with the drawing</td></tr>
+  <tr><td>3D, orbitals, surface potential</td><td>Analysis → 3D</td><td>Quantum chemistry (RHF, Psi4) locally on your computer, up to 96 atoms. Next to the 3D view are the energy levels – that is where you choose the orbital; each level shows its type (σ, π, n, π*, σ*), degenerate orbitals sit side by side and can be shown together. Click an atom in the 3D view (click again to deselect it): its electron pairs (lone pairs and bonds) appear next to it with their energy; a click shows the orbital the pair is in, and the card in the side bar names the molecular orbitals it is part of. Under “Molecular orbitals”, levels without a share on the atom are faded; two bonded atoms (Ctrl+click) colour them green (bonding) or red (antibonding). Nodal surfaces (grey, between the lobes) and a second orbital as a wire mesh can be shown. Orbitals are calculated with 6-31G(d) automatically. Drag the handle at the bottom to make the view larger.</td></tr>
+  <tr><td>NMR prediction, measured spectra</td><td>Analysis → Spectra</td><td>¹H/¹³C prediction for orientation, read JCAMP-DX/SPC. OH, NH and COOH protons: typical values per substance class and solvent (strongly concentration-dependent)</td></tr>
+  <tr><td>Fischer, Newman, chair</td><td>Analysis → More → Fischer, Newman and rings</td><td></td></tr>
+  <tr><td>Mass spectrum, fragmentation, R/S descriptors</td><td>Analysis → More → On the drawing</td><td>Drag a line across the bonds; fragments with m/z, isotope pattern and HRMS</td></tr>
+</table>
+<p class="note">Calculated and estimated values are approximations. They do not replace a measurement or a chemical check.</p>
+
+<h2 id="reactions">5. Reaction schemes</h2>
+<p>A scheme contains structure copies, arrows, plus signs, texts and conditions. The <i>Reaction</i> button opens the tabs reaction and mechanism (roles such as starting material, product, reagent, catalyst; with AI also mechanism and prediction), balance, amounts and yield, and atom mapping. In a scheme, <i>Analysis</i> examines the marked structure; if none is marked, you choose it from a list. Arranging and scheme layouts are under <i>Drawing</i>. Electron arrows dock to atoms and bonds. <kbd>Shift</kbd> pauses docking.</p>
+
+<h2 id="export">6. Exporting, copying and printing</h2>
+<ul>
+  <li><b>Paste into Word or PowerPoint:</b> select the structure, <kbd>Ctrl</kbd>+<kbd>C</kbd>, then <kbd>Ctrl</kbd>+<kbd>V</kbd> in Word or PowerPoint. The drawing appears as a sharp vector graphic at its real size (as in a journal) and can be enlarged freely there. The whole drawing is copied in the export area with <i>Copy for Word and PowerPoint</i>. ChemDraw pastes the same selection as an editable structure.</li>
+  <li><b>Edit later:</b> the figure carries the structure inside it. Click the figure in Word, <kbd>Ctrl</kbd>+<kbd>C</kbd>, and <kbd>Ctrl</kbd>+<kbd>V</kbd> in Molecule Studio: the structure is editable again. Then copy it again and paste it over the old figure in Word. Exported SVG, PNG and EMF files also open as drawings again with <i>Open</i>.</li>
+  <li><b>Export</b> (<kbd>Ctrl</kbd>+<kbd>E</kbd>): <b>SVG</b> (default; vector graphic for Word and PowerPoint 2019 or Microsoft 365, Inkscape, web pages), <b>PNG</b> (600 dpi by default), <b>PDF</b> (vector graphic for printing and LaTeX), <b>EMF</b> (older Office versions, LibreOffice) and <b>JPEG</b>. Under <i>Template</i> there are ready-made settings such as “Word report”, “Journal”, “PowerPoint slide”, “Poster” and “Web page”. Up to twelve drawings fit on one A4 page.</li>
+  <li><b>Chemical files:</b> MOL, SDF, SMILES, RXN, CDXML, CDX (ChemDraw) and OCT; open with <kbd>Ctrl</kbd>+<kbd>O</kbd>. SDF and SMILES files with several structures become molecules of the project; unreadable entries are skipped and named.</li>
+  <li><b>Copy as</b> (right-click the selection → <i>Copy as</i>): SMILES, InChI, InChIKey, MOL (V3000/V2000) or CDXML for databases, Moodle or lab reports.</li>
+  <li><b>Print</b> (<kbd>Ctrl</kbd>+<kbd>P</kbd>): prints the open drawing through the Windows print dialog.</li>
+</ul>
+
+<h2 id="ai">7. AI features (optional)</h2>
+<p>The AI features consist of two independent parts. Both are optional, and everything else works without them.</p>
+<ol>
+  <li><b>AI reaction models:</b> local reaction prediction (FlowER, predicts electron flows and mechanism steps) and precursor search (retrosynthesis). Install, update and remove them under <i>Settings → AI</i>; alternatively with <code>MoleculeStudio-KI-Reaktionsmodelle-Setup.exe</code>.</li>
+  <li><b>AI language assistant:</b> assesses reaction mechanisms in the reaction planner and checks structures, names and polarity. Set it up under <i>Settings → AI</i>, either as a local model (download in the program, about 5 GB) or with an online provider and your own API key. It answers in the language of the program.</li>
+</ol>
+<p>The AI features are where they are needed: <i>Analysis → Check</i>, <i>Analysis → Names</i>, <i>Analysis → More → Partial charges</i> and <i>Reaction → Reaction and mechanism</i>. If the required part is missing, the tab offers to set it up. Downloads run in the background (shown in the status bar), interrupted downloads resume, and updates download only what has changed.</p>
+<p class="note">A language model is no proof of chemical plausibility. Always check suggestions chemically.</p>
+
+<h2 id="keys">8. Keyboard shortcuts</h2>
+<table>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd> / <kbd>O</kbd> / <kbd>S</kbd></td><td>New project / Open / Save</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Save as</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd> / <kbd>P</kbd></td><td>Export / Print</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd></td><td>Undo / Redo</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>X</kbd> / <kbd>C</kbd> / <kbd>V</kbd> / <kbd>A</kbd></td><td>Cut / Copy / Paste / Select all</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>0</kbd> / <kbd>1</kbd></td><td>Fit drawing / Original size</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>-</kbd></td><td>Zoom drawing in / out</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td>Find a command (all tools and menu commands by name)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>,</kbd></td><td>Settings</td></tr>
+  <tr><td><kbd>F1</kbd></td><td>Help in the program</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Cancel the current placement or input</td></tr>
+</table>
+<p>Drawing tools (mouse pointer not over an atom or bond – there, letters change the atom):
+<kbd>Space</kbd> select, <kbd>X</kbd> bond, <kbd>Shift</kbd>+<kbd>X</kbd> chain, <kbd>R</kbd> ring, <kbd>J</kbd> benzene,
+<kbd>V</kbd> template, <kbd>P</kbd> peptide, <kbd>E</kbd> arrow, <kbd>Shift</kbd>+<kbd>E</kbd> charges and symbols,
+<kbd>F</kbd> shape, <kbd>Shift</kbd>+<kbd>T</kbd> brackets, <kbd>T</kbd> text, <kbd>Shift</kbd>+<kbd>R</kbd> eraser
+(a click in the middle of a ring deletes the ring). You can change the assignment under <i>Settings → Keyboard</i>.</p>
+<p><b>Sequences (peptide, RNA, DNA):</b> <kbd>P</kbd> and a click on the canvas open a field for the one-letter code
+(for example <code>DRVYIHPF</code>, or <code>GATTACA</code> for DNA). Below it you choose the kind, the ends
+(N-acetyl/C-amide or 5′/3′ phosphate) and residue labels (Ala–Cys …); while you type it shows the length, formula,
+mass and, depending on the kind, the charge at pH 7, pI, ε₂₈₀, GC content and an estimated melting temperature. DNA
+and RNA have “Complement” and “Translate to peptide”. <kbd>Enter</kbd> draws the chain (up to 60 amino acids or 30
+nucleotides). The figures are the usual approximations.</p>
+
+<h2 id="problems">9. If something does not work</h2>
+<ul>
+  <li><b>“The file was changed outside the program”:</b> save a copy with <i>Save as</i> and then compare.</li>
+  <li><b>“Save failed”:</b> Is the file read-only or the drive disconnected? Your changes are kept as recovery data. Save with <i>Save as</i> in another location.</li>
+  <li><b>Storage:</b> <i>Settings → Storage</i> shows cache, history and models and can empty the cache.</li>
+  <li><b>Updates:</b> At start, Molecule Studio reports new versions (can be switched off). The update downloads only the changed program parts in the background and is installed when you close the program (or right away with “Restart now” in the status bar). Every file is checked against its checksum first; if something fails, the previous version is kept. <i>Settings → Updates</i> lists all versions, older ones too (as a complete setup). If GitHub cannot be reached, the same area offers “Check fallback server”: version list and files then come from the fallback server; the list is accepted only with a valid signature.</li>
+  <li><b>The interface was reloaded:</b> After an internal error, Molecule Studio reloads the interface and keeps unsaved changes. Please check the drawing and save it. For an error report, <i>Help (?, top right, or F1) → Show error log</i> helps.</li>
+  <li><b>Windows warning when installing:</b> The setup is not signed with a publisher certificate. Under “More info → Run anyway” you can start it all the same.</li>
+</ul>
+</main></body>
+</html>

@@ -1,0 +1,41 @@
+/* Command palette (src/CommandPalette.tsx) */
+.command-palette {
+  width: min(560px, calc(100vw - 32px));
+  padding: 10px;
+  border: 1px solid var(--border, #d4dee2);
+  border-radius: 10px;
+  margin-top: 12vh;
+}
+.command-palette::backdrop {
+  background: rgba(15, 23, 42, 0.25);
+}
+.command-palette > input {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 15px;
+  padding: 9px 11px;
+}
+.command-palette .command-results {
+  display: flex;
+  flex-direction: column;
+  max-height: 50vh;
+  overflow: auto;
+  margin-top: 8px;
+}
+.command-palette .command-results > button {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  border: 0;
+  background: none;
+  padding: 7px 10px;
+  border-radius: 6px;
+}
+.command-palette .command-results > button.active {
+  background: var(--accent-soft, #e0f2f1);
+}
+.command-palette .command-results small {
+  opacity: 0.7;
+  white-space: nowrap;
+}

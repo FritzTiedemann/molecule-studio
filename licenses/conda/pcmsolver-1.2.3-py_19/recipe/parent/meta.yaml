@@ -1,0 +1,176 @@
+{% set name = "PCMSolver" %}
+{% set version = "1.2.3" %}
+{% set sha256 = "d1ef6bdc268a2e719b36c85125c3543df7a26e1a738daf4483f4ded0c76f5b60" %}
+{% set build = 19 %}
+
+package:
+  name: {{ name|lower }}-split
+  version: {{ version }}
+
+source:
+  url: https://github.com/{{ name }}/{{ name|lower }}/archive/v{{ version }}.tar.gz
+  patches:
+    # 0004 and 0005 introduced at build=10
+    # 0009 conda catch2 wrong toolchain for m2w64 win
+    - 0001-update-cmake-adapt-for-win-add-licenses.patch
+    - 0002-final-touches.patch
+    - 0003-likely-catch-fix-for-osx_arm64.patch
+    - 0004-fix-regex-warnings.patch
+    - 0005-posdef-error-into-warning.patch
+    - 0006-cpp-std-11-into-14.patch
+    - 0007-gauss-error-into-warning.patch
+    - 0008-win-path-re-fixes.patch
+    - 0009-external-and-modernize-Catch2.patch  # [unix]
+    - 0010-external-and-v5-ok-Eigen3.patch
+    - 0011-avoid-sre_constants.patch
+    - 0012-final-osx-path-to-avoid-merge-and-wrong-discard-by-c.patch
+  sha256: {{ sha256 }}
+
+build:
+  number: {{ build }}
+  # Only build for one python version because python module is repackaged as noarch
+  skip: true                              # [py != 313]
+
+requirements:
+  build:
+    - python                              # [build_platform != target_platform]
+    - cross-python_{{ target_platform }}  # [build_platform != target_platform]
+    - {{ compiler('c') }}                 # [unix]
+    - {{ stdlib("c") }}                   # [unix]
+    - {{ compiler('cxx') }}               # [unix]
+    - {{ compiler('fortran') }}           # [unix]
+    - {{ stdlib('m2w64_c') }}             # [win]
+    - {{ compiler('m2w64_c') }}           # [win]
+    - {{ compiler('m2w64_cxx') }}         # [win]
+    - {{ compiler('m2w64_fortran') }}     # [win]
+    - cmake
+    - ninja
+  host:
+    - libboost-devel
+    - eigen
+    - python
+    - zlib
+    - catch2                              # [unix]
+  run:
+    - python
+
+outputs:
+  - name: pcmsolver
+    build:
+      noarch: python
+      # Only one pcmsolver variant by having a shared build string for all platforms
+      string: py_{{ build }}
+      run_exports:
+        - {{ pin_subpackage('pcmsolver', max_pin='x.x.x') }}
+        - {{ pin_subpackage('libpcm', max_pin='x.x.x') }}
+    requirements:
+      host:
+        - python
+      run:
+        - python
+        - {{ pin_subpackage('libpcm', max_pin='x.x.x') }}
+    files:
+      - bin/*.py                                                       # [unix]
+      - lib/python3.13/site-packages/pcmsolver                         # [unix]
+      - Library/bin/*.py                                               # [win]
+      - Lib/site-packages/pcmsolver                                    # [win]
+    test:
+      imports:
+        - pcmsolver
+      files:
+        - molecule.inp
+      commands:
+        # Verify library
+        - test -L $PREFIX/lib/libpcm$SHLIB_EXT                         # [unix]
+        - test ! -f $PREFIX/lib/libpcm.a                               # [unix]
+        - test -f $SP_DIR/pcmsolver/pcmparser.py                       # [unix]
+        - if not exist %PREFIX%\\Library\\lib\\libpcm.dll.a exit 1     # [win]   # gnu import lib
+        - if not exist %PREFIX%\\Library\\lib\\libpcm.lib exit 1       # [win]   # ms import lib
+        - if not exist %PREFIX%\\Library\\bin\\libpcm.dll exit 1       # [win]   # gnu/ms dyn lib
+        - if exist %PREFIX%\\Library\\lib\\libpcm.a exit 1             # [win]   # gnu static lib removed
+        - if not exist %SP_DIR%\\pcmsolver\\pcmparser.py exit 1        # [win]
+        # Verify executable
+        - test -f $PREFIX/bin/go_pcm.py                                # [unix]
+        - test -f $PREFIX/bin/run_pcm                                  # [unix]
+        - if not exist %PREFIX%\\Library\\bin\\go_pcm.py exit 1        # [win]
+        - if not exist %PREFIX%\\Library\\bin\\run_pcm.exe exit 1      # [win]
+        # Verify accessories
+        - test -e $PREFIX/include/PCMSolver/pcmsolver.h                # [unix]
+        - test -e $PREFIX/share/cmake/PCMSolver/PCMSolverConfig.cmake  # [unix]
+        - if not exist %PREFIX%\\Library\\include\\PCMSolver\\pcmsolver.h exit 1  # [win]
+        - if not exist %PREFIX%\\Library\\share\\cmake\\PCMSolver\\PCMSolverConfig.cmake exit 1  # [win]
+        # Inspect linkage
+        - ldd -v $PREFIX/lib/libpcm$SHLIB_EXT                          # [linux and build_platform == target_platform]
+        - otool -L $PREFIX/lib/libpcm$SHLIB_EXT                        # [osx]
+        # Actually test
+        - python $PREFIX/bin/go_pcm.py --inp molecule.inp --exe $PREFIX/bin  # [unix]
+        - python %PREFIX%\\Library\\bin\\go_pcm.py --inp molecule.inp --exe %PREFIX%\\Library\\bin  # [win]
+        - cat molecule.out                                             # [unix]
+        - type molecule.out                                            # [win]
+
+  - name: libpcm
+    build:
+      run_exports:
+        - {{ pin_subpackage('libpcm', max_pin='x.x.x') }}
+    requirements:
+      build:
+        - {{ stdlib("c") }}                # [unix]
+        - {{ compiler('c') }}              # [unix]
+        - {{ compiler('cxx') }}            # [unix]
+        - {{ compiler('fortran') }}        # [unix]
+        - {{ stdlib("m2w64_c") }}          # [win]
+        - {{ compiler('m2w64_c') }}        # [win]
+        - {{ compiler('m2w64_cxx') }}      # [win]
+        - {{ compiler('m2w64_fortran') }}  # [win]
+      host:
+        - libboost-headers
+        - eigen
+        - zlib
+    files:
+      - bin/run_pcm                        # [unix]
+      - lib/libpcm*                        # [unix]
+      - share/cmake/PCMSolver              # [unix]
+      - include/PCMSolver                  # [unix]
+      - Library/include/PCMSolver          # [win]
+      - Library/bin/run_pcm*               # [win]
+      - Library/bin/libpcm*                # [win]
+      - Library/lib/libpcm*                # [win]
+      - Library/share/cmake/PCMSolver      # [win]
+    test:
+      commands:
+        # Verify library
+        - test -L $PREFIX/lib/libpcm$SHLIB_EXT                         # [unix]
+        - test ! -f $PREFIX/lib/libpcm.a                               # [unix]
+        - if not exist %PREFIX%\\Library\\lib\\libpcm.dll.a exit 1     # [win]   # gnu import lib
+        - if not exist %PREFIX%\\Library\\lib\\libpcm.lib exit 1       # [win]   # ms import lib
+        - if not exist %PREFIX%\\Library\\bin\\libpcm.dll exit 1       # [win]   # gnu/ms dyn lib
+        - if exist %PREFIX%\\Library\\lib\\libpcm.a exit 1             # [win]   # gnu static lib removed
+        # Verify executable
+        - test -f $PREFIX/bin/run_pcm                                  # [unix]
+        - if not exist %PREFIX%\\Library\\bin\\run_pcm.exe exit 1      # [win]
+        # Verify accessories
+        - test -e $PREFIX/include/PCMSolver/pcmsolver.h                # [unix]
+        - test -e $PREFIX/share/cmake/PCMSolver/PCMSolverConfig.cmake  # [unix]
+        - if not exist %PREFIX%\\Library\\include\\PCMSolver\\pcmsolver.h exit 1  # [win]
+        - if not exist %PREFIX%\\Library\\share\\cmake\\PCMSolver\\PCMSolverConfig.cmake exit 1  # [win]
+        # Inspect linkage
+        - ldd -v $PREFIX/lib/libpcm$SHLIB_EXT                          # [linux and build_platform == target_platform]
+        - otool -L $PREFIX/lib/libpcm$SHLIB_EXT                        # [osx]
+
+about:
+  home: https://github.com/PCMSolver/pcmsolver
+  dev_url: https://github.com/PCMSolver/pcmsolver
+  doc_url: https://pcmsolver.readthedocs.io/en/stable/
+  doc_source_url: https://github.com/PCMSolver/pcmsolver/tree/master/doc
+  license: LGPL-3.0-only AND MIT AND MIT-0 AND Apache-2.0
+  license_url: https://opensource.org/license/lgpl-3-0/
+  license_file:
+    - LICENSE
+    - THIRD-PARTY-LICENSES
+  license_family: LGPL
+  summary: "R. Di Remigio & L. Frediani's Polarizable Continuum Model (PCM)"
+
+extra:
+  recipe-maintainers:
+    - loriab
+    - robertodr
