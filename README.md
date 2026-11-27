@@ -22,4 +22,4 @@ beim Installieren eine Warnung.
 
 © 2026 Fritz Tiedemann. Lizenziert unter der [EUPL-1.2](LICENSE) ([deutsche Fassung](LIZENZ.txt)); mitgelieferte Fremdkomponenten
 unter ihren eigenen Lizenzen.
-Bei der Erstellung des Programmes wurden teilweise GPT 6.2 und Claude Opus verwendet. Es ist ein kleines Projekt von mir, welches Studenten das Studium, und wenn möglich dem Unipersonal die Arbeit erleichtern soll.
+Bei der Erstellung des Programmes wurden teilweise GPT 6.2 und Claude Opus verwendet. Es ist ein kleines Projekt von mir, welches Studenten das Studium, und wenn möglich dem Unipersonal die Arbeit erleichtern soll. Da jedoch KI bei der Erstellung verwendet wurde, möchte ich explizit keine Anerkennung, da prinzipiell jeder mit ausreichend Zeit in der Lage wäre ein solches Programm zu erstellen, und ich selbst nicht mehr als grundliegende Programmierkenntnisse besitze. 
