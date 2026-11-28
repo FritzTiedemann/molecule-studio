@@ -657,6 +657,36 @@ function groupName(env: Env, c: number, members: number[], nucleus: Nucleus): st
 // matched, the shifts spread more than twice that, a ¹⁹F or ³¹P atom on a metal, or a hydrogen on O, N or S (broad),
 // whose shift moves with the solvent and the concentration (ChemDraw rates shifts that depend on the solvent rough;
 // on held-out spectra those rated good were 0.5 ppm out). Medium otherwise.
+// Studio (audit F04/F05, 27.11.2026): a signal matched on its own atom alone (one sphere) is the mean of every shift of
+// that element in the tables, not a prediction for its surroundings: the α, β and γ phosphorus of ATP all came out at
+// −5.1 ppm. Such a signal is "unresolved". Two signals closer than their spread can overlap.
+export const unresolved = (s: Signal) => !s.estimate && !s.broad && (s.level ?? 0) <= 1;
+export function overlapping(p: Prediction): [Signal, Signal][] {
+  const out: [Signal, Signal][] = [], list = [...p.signals].sort((a, b) => b.shift - a.shift);
+  for (let i = 0; i + 1 < list.length; i++) {
+    const a = list[i], b = list[i + 1];
+    if (Math.abs(a.shift - b.shift) < Math.max(a.sd, b.sd, NUCLEI[p.nucleus].tight / 3)) out.push([a, b]);
+  }
+  return out;
+}
+/** What a copied line or table should say about how far to trust it (empty when every signal is resolved). */
+export function caveats(p: Prediction, de: boolean): string[] {
+  const n = p.nucleus, open = p.signals.filter(unresolved), lines: string[] = [];
+  if (open.length) {
+    const at = [...new Set(open.map((s) => shiftText(s.shift, n) + " ±" + s.sd.toFixed(NUCLEI[n].decimals)))].join(", ");
+    lines.push(de
+      ? `${open.length} ${open.length === 1 ? "Signal" : "Signale"} nicht aufgelöst (${at} ppm): Für diese Umgebung gibt es keine Referenzdaten; gezeigt ist nur der Mittelwert aller ${NUCLEI[n].name}-Daten.`
+      : `${open.length} ${open.length === 1 ? "signal" : "signals"} unresolved (${at} ppm): the reference data have nothing for this environment; only the mean of all ${NUCLEI[n].name} data is shown.`);
+    if (n === "31P") lines.push(de
+      ? "³¹P-Verschiebungen von Phosphaten hängen stark von pH, Gegenionen (z. B. Mg²⁺) und Lösungsmittel ab."
+      : "³¹P shifts of phosphates depend strongly on pH, counter-ions (e.g. Mg²⁺) and solvent.");
+  }
+  const close = overlapping(p).filter(([a, b]) => !(unresolved(a) && unresolved(b) && a.shift === b.shift));
+  if (close.length) lines.push(de
+    ? "Mögliche Überlagerung: " + close.map(([a, b]) => `${shiftText(a.shift, n)} und ${shiftText(b.shift, n)}`).join("; ") + " ppm liegen innerhalb ihrer Streuung beieinander."
+    : "Possible overlap: " + close.map(([a, b]) => `${shiftText(a.shift, n)} and ${shiftText(b.shift, n)}`).join("; ") + " ppm lie within their spread of each other.");
+  return lines;
+}
 export function quality(s: Signal, nucleus: Nucleus): "good" | "medium" | "rough" {
   const level = s.level ?? 0, tight = NUCLEI[nucleus].tight;
   if (level <= 2 || s.sd > 2 * tight || s.metal || s.broad) return "rough";
@@ -674,9 +704,9 @@ export function detailsTable(p: Prediction): string {
   const head = ["Group", "δ (ppm)", ...(split ? ["Multiplicity", "J (Hz)"] : []), NUCLEI[n].trace ? "Integral" : { "13C": "Carbons", "31P": "Phosphorus atoms", "1H": "", "19F": "" }[n], "Spheres matched", "Measured shifts", "Measured in", "Spread (ppm)", "Quality"];
   const rows = [...p.signals].sort((a, b) => b.shift - a.shift).map((s) => [
     s.group ?? "", shiftText(s.shift, n, true), ...(split ? [multiplicity(s), s.couplings.map((c) => c.j.toFixed(1)).join(", ")] : []),
-    NUCLEI[n].trace ? countText(s, n) : String(s.nuclei), String(s.level ?? ""), String(s.based), s.estimate ? "typical value: " + s.estimate : s.solvent ?? "any solvent", s.sd.toFixed(NUCLEI[n].decimals), quality(s, n),
+    NUCLEI[n].trace ? countText(s, n) : String(s.nuclei), String(s.level ?? ""), String(s.based), s.estimate ? "typical value: " + s.estimate : s.solvent ?? "any solvent", s.sd.toFixed(NUCLEI[n].decimals), unresolved(s) ? "unresolved" : quality(s, n),
   ]);
-  return [head, ...rows].map((r) => r.join("\t")).join("\n");
+  return [head, ...rows, ...caveats(p, false).map((c) => [c])].map((r) => r.join("\t")).join("\n");
 }
 
 // --- Text --------------------------------------------------------------------------------------------------------

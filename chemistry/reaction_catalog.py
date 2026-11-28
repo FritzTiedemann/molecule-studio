@@ -30,6 +30,14 @@ R('sn1','SN1-Solvolyse','Substitution / Eliminierung',['Alkylhalogenid','Wasser 
   S('Ionisierung zum Carbokation',[B(1,2,0),Q(1,1),Q(2,-1)],[(P(1,2),A(2))]),
   S('Angriff des Lösungsmittels',[B(1,10,1),Q(1,-1),Q(10,1)],[(E(10),A(1))]),deprot(10,11,20)],
   gate='sn1',conditions='Polar-protisches Medium',note='Sekundäre/tertiäre Zentren. Umlagerungen und SN1/E1-Konkurrenz werden nicht vorhergesagt; ein festgelegtes angegriffenes Zentrum verliert seine Konfiguration.')
+# Audit R17 (27.11.2026): SN1 with a 1,2-hydride shift from a neighbouring tertiary C-H to the secondary cation, so
+# 2-bromo-3-methylbutane and water give 2-methylbutan-2-ol (the rearranged, more stable tertiary cation).
+R('sn1_hydride_shift','SN1 mit 1,2-Hydridverschiebung','Substitution / Eliminierung',['Sekundäres Alkylhalogenid neben tertiärem C–H','Wasser / Alkohol','Wasser als Base'],
+  ['[C;X4;H1:1]([Cl,Br,I:2])-[C;X4;H1:3]([H:4])([#6])[#6]',ALCOHOL,WATER],['CC(C)C(C)Br','O','O'],['CCC(C)(C)O','[Br-]','[OH3+]'],[
+  S('Ionisierung zum Carbokation',[B(1,2,0),Q(1,1),Q(2,-1)],[(P(1,2),A(2))]),
+  S('1,2-Hydridverschiebung zum tertiären Carbokation',[B(3,4,0),B(1,4,1),Q(1,-1),Q(3,1)],[(P(3,4),A(1))]),
+  S('Angriff des Lösungsmittels',[B(3,10,1),Q(3,-1),Q(10,1)],[(E(10),A(3))]),deprot(10,11,20)],
+  gate='sn1',conditions='Polar-protisches Medium',note='Umlagerung über eine 1,2-Hydridverschiebung: Das sekundäre Carbokation wird zum stabileren tertiären. Daneben entstehen in der Praxis auch das nicht umgelagerte Produkt und Alkene (E1).')
 R('e1','E1-Eliminierung','Substitution / Eliminierung',['Alkylhalogenid','Wasser als Base'],
   ['[C;X4:1]([Cl,Br,I:2])-[C;X4:3]-[H:4]','[O;X2;+0:10]([H])[H]'],['CC(C)(C)Br','O'],['C=C(C)C','[Br-]','[OH3+]'],[
   S('Ionisierung',[B(1,2,0),Q(1,1),Q(2,-1)],[(P(1,2),A(2))]),
@@ -44,7 +52,7 @@ R('hx','Hydrohalogenierung von Alkenen','Alkene / Alkine',['Alken','Halogenwasse
 R('halogenation','Bromierung / Chlorierung eines Alkens','Alkene / Alkine',['Alken','Br₂ oder Cl₂'],
   [ALKENE,'[Br,Cl:10]-[Br,Cl:11]'],['C=C','BrBr'],['BrCCBr'],[
   S('Haloniumion bilden',[B(1,2,1),B(10,11,0),B(1,10,1),B(2,10,1),Q(10,1),Q(11,-1)],[(P(1,2),A(10)),(P(10,11),A(11)),(E(10),A(2))]),
-  S('Haloniumring öffnen',[B(2,10,0),B(2,11,1),Q(10,-1),Q(11,1)],[(E(11),A(2)),(P(2,10),A(10))])],sameElements=(10,11),note='Halonium-Zwischenstufe. Die neue relative/absolute Konfiguration wird noch nicht zugewiesen; für substituierte Alkene fachlich festlegen.')
+  S('Haloniumring öffnen',[B(2,10,0),B(2,11,1),Q(10,-1),Q(11,1)],[(E(11),A(2)),(P(2,10),A(10))])],sameElements=(10,11),anti=(1,2,10,11),note='Halonium-Zwischenstufe: anti-Addition, die beiden Halogenatome stehen trans (aus Cyclohexen trans-1,2-Dihalogenid). Aus einem achiralen Alken entsteht das Racemat; gezeigt ist ein Enantiomer.')
 R('hydration','Säurekatalysierte Alkenhydratisierung','Alkene / Alkine',['Alken','Wasser','Proton (Katalysator)'],
   [ALKENE,'[O:10]([H:11])[H:12]','[H+:20]'],['C=CC','O','[H+]'],['CC(C)O','[H+]'],[
   S('Alken protonieren',[B(1,2,1),B(1,20,1),Q(2,1),Q(20,-1)],[(P(1,2),A(20))]),
@@ -194,6 +202,54 @@ R('claisen','Claisen-Kondensation','Enolate / Kondensation',['Ester mit mindeste
   enolize(20),S('Ester-Enolat acyliert den Partner',[B(1,2,2),B(2,3,1),B(3,10,1),B(10,11,1),Q(1,1),Q(11,-1)],[(E(1),P(1,2)),(P(2,3),A(10)),(P(10,11),A(11))]),
   S('Alkoxid tritt aus',[B(10,11,2),B(10,12,0),Q(11,1),Q(12,-1)],[(E(11),P(10,11)),(P(10,12),A(12))]),
   S('β-Dicarbonyl deprotonieren',[B(3,5,0),B(12,5,1),B(10,11,1),B(3,10,2),Q(11,-1),Q(12,1)],[(E(12),A(5)),(P(3,5),P(3,10)),(P(10,11),A(11))])],note='Endpunkt ist das β-Dicarbonyl-Enolat vor der sauren Aufarbeitung. Alkoxid und Ester-Alkoxygruppe sollten zusammenpassen; keine Vorhersage gekreuzter Selektivität.')
+# Audit 27.11.2026 (R cases, F12): named reactions that had no rule, so the search ran to its time limit.
+R('dieckmann','Dieckmann-Kondensation (Fünfring)','Enolate / Kondensation',['Diester (Adipinsäureester)','Alkoxidbase'],
+  ['[O:1]=[C:2](-[O]-[#6])-[C;X4:3](-[H:4])(-[H:5])-[C;X4]-[C;X4]-[C;X4]-[C:10](=[O:11])-[O:12]-[#6]','[O-:20]-[#6]'],['CCOC(=O)CCCCC(=O)OCC','CC[O-]'],['CCOC(=O)C1=C([O-])CCC1','CCO','CCO'],[
+  enolize(20),S('Ester-Enolat acyliert den Partner',[B(1,2,2),B(2,3,1),B(3,10,1),B(10,11,1),Q(1,1),Q(11,-1)],[(E(1),P(1,2)),(P(2,3),A(10)),(P(10,11),A(11))]),
+  S('Alkoxid tritt aus',[B(10,11,2),B(10,12,0),Q(11,1),Q(12,-1)],[(E(11),P(10,11)),(P(10,12),A(12))]),
+  S('β-Dicarbonyl deprotonieren',[B(3,5,0),B(12,5,1),B(10,11,1),B(3,10,2),Q(11,-1),Q(12,1)],[(E(12),A(5)),(P(3,5),P(3,10)),(P(10,11),A(11))])],note='Intramolekulare Claisen-Kondensation. Endpunkt ist das cyclische β-Ketoester-Enolat vor der sauren Aufarbeitung.')
+R('dieckmann6','Dieckmann-Kondensation (Sechsring)','Enolate / Kondensation',['Diester (Pimelinsäureester)','Alkoxidbase'],
+  ['[O:1]=[C:2](-[O]-[#6])-[C;X4:3](-[H:4])(-[H:5])-[C;X4]-[C;X4]-[C;X4]-[C;X4]-[C:10](=[O:11])-[O:12]-[#6]','[O-:20]-[#6]'],['CCOC(=O)CCCCCC(=O)OCC','CC[O-]'],['CCOC(=O)C1=C([O-])CCCC1','CCO','CCO'],[
+  enolize(20),S('Ester-Enolat acyliert den Partner',[B(1,2,2),B(2,3,1),B(3,10,1),B(10,11,1),Q(1,1),Q(11,-1)],[(E(1),P(1,2)),(P(2,3),A(10)),(P(10,11),A(11))]),
+  S('Alkoxid tritt aus',[B(10,11,2),B(10,12,0),Q(11,1),Q(12,-1)],[(E(11),P(10,11)),(P(10,12),A(12))]),
+  S('β-Dicarbonyl deprotonieren',[B(3,5,0),B(12,5,1),B(10,11,1),B(3,10,2),Q(11,-1),Q(12,1)],[(E(12),A(5)),(P(3,5),P(3,10)),(P(10,11),A(11))])],note='Intramolekulare Claisen-Kondensation. Endpunkt ist das cyclische β-Ketoester-Enolat vor der sauren Aufarbeitung.')
+R('pinacol','Pinakol-Umlagerung','Umlagerungen',['Vicinales Diol','Proton (Katalysator)'],
+  ['[#6:7]-[C;X4:4](-[O:5]-[H:6])-[C;X4:1]-[O:2]-[H:3]','[H+:20]'],['CC(C)(O)C(C)(C)O','[H+]'],['CC(=O)C(C)(C)C','O','[H+]'],[
+  S('Hydroxygruppe protonieren',[B(2,20,1),Q(2,1),Q(20,-1)],[(E(2),A(20))]),
+  S('Wasser tritt aus',[B(1,2,0),Q(1,1),Q(2,-1)],[(P(1,2),A(2))]),
+  S('1,2-Verschiebung zum Carbokation',[B(4,7,0),B(1,7,1),Q(1,-1),Q(4,1)],[(P(4,7),A(1))]),
+  S('Oxocarbeniumion bilden',[B(4,5,2),Q(4,-1),Q(5,1)],[(E(5),P(4,5))]),
+  S('Katalysator regenerieren',[B(5,6,0),Q(5,-1),Q(6,1)],[(P(5,6),A(5))])],conditions='Säure, Erwärmen',note='Welche Hydroxygruppe austritt und welche Gruppe wandert, ist wählbar; stabileres Carbokation und Wanderungsfähigkeit werden nicht vorhergesagt.')
+R('baeyer_villiger','Baeyer–Villiger-Oxidation','Redox',['Keton','Peroxycarbonsäure'],
+  ['[C;X3:1](=[O:2])(-[#6:3])-[#6:4]','[C:10](=[O:11])-[O:12]-[O:13]-[H:14]'],['CC(C)=O','CC(=O)OO'],['COC(C)=O','CC(=O)O'],[
+  S('Peroxysäure greift an',[B(1,2,1),B(1,13,1),Q(2,-1),Q(13,1)],[(E(13),A(1)),(P(1,2),A(2))]),
+  S('Protonenübertragung (Criegee-Zwischenstufe)',[B(13,14,0),B(2,14,1),Q(13,-1),Q(2,1)],[(E(2),A(14)),(P(13,14),A(13))]),
+  S('Gruppe wandert, Carboxylat tritt aus',[B(1,4,0),B(13,4,1),B(12,13,0),B(1,2,2),Q(2,1),Q(12,-1)],[(E(2),P(1,2)),(P(1,4),A(13)),(P(12,13),A(12))]),
+  S('Protonenübertragung',[B(2,14,0),B(12,14,1),Q(2,-1),Q(12,1)],[(E(12),A(14)),(P(2,14),A(2))])],conditions='Peroxycarbonsäure (z. B. mCPBA)',note='Die wandernde Gruppe ist wählbar. Erfahrungsgemäß wandert die höher substituierte Gruppe bevorzugt (tertiär > sekundär ≈ Aryl > primär > Methyl); das wird nicht berechnet.')
+R('cannizzaro','Cannizzaro-Reaktion','Redox',['Aldehyd ohne α-H (Hydriddonor)','Aldehyd ohne α-H (Hydridakzeptor)','Hydroxid'],
+  ['[C;X3:1](=[O:2])(-[H:4])-[c]','[C;X3:10](=[O:11])-[c]','[O-:20]-[H:21]'],['O=Cc1ccccc1','O=Cc1ccccc1','[OH-]'],['O=C([O-])c1ccccc1','OCc1ccccc1'],[
+  S('Hydroxid greift an',[B(1,2,1),B(1,20,1),Q(2,-1),Q(20,1)],[(E(20),A(1)),(P(1,2),A(2))]),
+  S('Hydridübertragung',[B(1,2,2),B(1,4,0),B(10,4,1),B(10,11,1),Q(2,1),Q(11,-1)],[(E(2),P(1,2)),(P(1,4),A(10)),(P(10,11),A(11))]),
+  S('Protonenübertragung',[B(20,21,0),B(11,21,1),Q(20,-1),Q(11,1)],[(E(11),A(21)),(P(20,21),A(20))])],conditions='Konzentrierte Lauge',note='Disproportionierung eines aromatischen Aldehyds ohne α-H: ein Molekül wird zum Carboxylat oxidiert, das andere zum Alkohol reduziert.')
+R('benzilic_acid','Benzilsäure-Umlagerung','Umlagerungen',['1,2-Diketon','Hydroxid'],
+  ['[O:2]=[C:1](-[c:7])-[C:4]=[O:5]','[O-:20]-[H:21]'],['O=C(c1ccccc1)C(=O)c1ccccc1','[OH-]'],['O=C([O-])C(O)(c1ccccc1)c1ccccc1'],[
+  S('Hydroxid greift an',[B(1,2,1),B(1,20,1),Q(2,-1),Q(20,1)],[(E(20),A(1)),(P(1,2),A(2))]),
+  S('1,2-Arylverschiebung',[B(1,2,2),B(1,7,0),B(4,7,1),B(4,5,1),Q(2,1),Q(5,-1)],[(E(2),P(1,2)),(P(1,7),A(4)),(P(4,5),A(5))]),
+  S('Protonenübertragung',[B(20,21,0),B(5,21,1),Q(20,-1),Q(5,1)],[(E(5),A(21)),(P(20,21),A(20))])],conditions='Hydroxid, danach saure Aufarbeitung',note='Endpunkt ist das α-Hydroxycarboxylat (Benzilat) vor der sauren Aufarbeitung.')
+R('beckmann','Beckmann-Umlagerung','Umlagerungen',['Ketoxim','Proton (Katalysator)','Wasser'],
+  ['[C:1](=[N:2]-[O:3]-[H:4])(-[#6:5])-[#6:6]','[H+:20]','[O:10](-[H:11])-[H:12]'],['CC(C)=NO','[H+]','O'],['CNC(C)=O','O','[H+]'],[
+  S('Hydroxygruppe protonieren',[B(3,20,1),Q(3,1),Q(20,-1)],[(E(3),A(20))]),
+  S('Wanderung, Wasser tritt aus (Nitriliumion)',[B(1,5,0),B(2,5,1),B(2,3,0),B(1,2,3),Q(2,1),Q(3,-1)],[(P(1,5),A(2)),(P(2,3),A(3)),(E(2),P(1,2))]),
+  S('Wasser greift an',[B(1,10,1),B(1,2,2),Q(10,1),Q(2,-1)],[(E(10),A(1)),(P(1,2),A(2))]),
+  S('Deprotonierung zur Imidsäure',[B(10,11,0),Q(10,-1),Q(11,1)],[(P(10,11),A(10))]),
+  S('Stickstoff protonieren',[B(2,11,1),Q(2,1),Q(11,-1)],[(E(2),A(11))]),
+  S('Deprotonierung zum Amid',[B(10,12,0),B(1,10,2),B(1,2,1),Q(2,-1),Q(12,1)],[(P(10,12),P(1,10)),(P(1,2),A(2))])],conditions='Säure (z. B. H₂SO₄)',note='Es wandert die Gruppe anti zur Abgangsgruppe am N; welche das ist, hängt von der E/Z-Konfiguration des Oxims ab und ist hier wählbar.')
+R('heck','Heck-Reaktion','C–C-Knüpfung / Cycloaddition',['Arylhalogenid','Terminales Alken','Tertiäres Amin als Base'],
+  ['[c:1]-[Br,I:2]','[C:10](-[H:12])(-[H:13])=[C:11]','[N;X3;H0;+0:20]'],['Brc1ccccc1','C=CC(=O)OC','CCN(CC)CC'],['COC(=O)C=Cc1ccccc1','[Br-]','CC[NH+](CC)CC'],[
+  S('Kupplung: Gesamtbilanz',[B(1,2,0),B(10,12,0),B(1,10,1),B(20,12,1),Q(2,-1),Q(20,1)])],mode='net',conditions='Pd-Katalyse · Base',note='Arylierung am endständigen C. Der Pd-Zyklus (oxidative Addition, Insertion, β-H-Eliminierung) wird nicht als Einzelschritte behauptet; meist entsteht das E-Alken.')
+R('robinson','Robinson-Anellierung','Enolate / Kondensation',['Keton mit α-H','Methylvinylketon','Hydroxid (Katalysator)'],
+  ['[O:1]=[C:2]-[C;X4:3]-[H:4]','[C:13]=[C:12]-[C:10](=[O:11])-[C;X4:15](-[H:16])-[H:17]','[O-:20]-[H:21]'],['O=C1CCCCC1','C=CC(C)=O','[OH-]'],['O=C1CCC2CCCCC2=C1','O','[OH-]'],[
+  S('Michael-Addition, Aldolreaktion und Wasserabspaltung: Gesamtbilanz',[B(3,4,0),B(12,4,1),B(12,13,1),B(3,13,1),B(15,16,0),B(15,17,0),B(1,2,0),B(2,15,2),B(1,16,1),B(1,17,1)])],mode='net',conditions='Base, Erwärmen',note='Gesamtbilanz aus Michael-Addition, intramolekularer Aldolreaktion und Wasserabspaltung. Die Einzelschritte zeigen die Regeln „Michael-Addition“ und „Aldolkondensation“.')
 R('acetal','Säurekatalysierte Acetal-/Ketalbildung','Carbonyle',['Aldehyd / Keton','Erstes Alkoholäquivalent','Proton (Katalysator)','Zweites Alkoholäquivalent'],
   [CARBONYL,ALCOHOL,'[H+:20]','[O;X2;+0:30]([H:31])[#6]'],['CC=O','CO','[H+]','CO'],['COC(C)OC','O','[H+]'],[
   S('Carbonyl protonieren',[B(2,20,1),Q(2,1),Q(20,-1)],[(E(2),A(20))]),

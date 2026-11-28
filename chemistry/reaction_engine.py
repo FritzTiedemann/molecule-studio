@@ -115,6 +115,42 @@ def summary(core,m):
  for a in m.GetAtoms():a.SetAtomMapNum(0)
  return core.name_identity(Chem.RemoveHs(m))
 
+def anti_addition(rw,alkene,site,spec):
+ """Tetrahedral configuration of an anti addition across a former C=C bond (audit F01: the bromination of
+ cyclohexene lost trans). spec=(c1,c2,x,y): x adds to c1 and y to c2 from opposite faces. Known geometry of the
+ alkene: a ring of up to 8 atoms (the ring bonds are cis) or E/Z given. False when it is not known.
+ A hydrogen that is not drawn as an atom is index -1; RDKit counts it as the last neighbour."""
+ from mechanisms import permutation_odd
+ c1,c2,x,y=(site[n] for n in spec);bond=alkene.GetBondBetweenAtoms(c1,c2)
+ if bond is None:return False
+ def others(centre,partner):
+  atom=alkene.GetAtomWithIdx(centre)
+  return [n.GetIdx() for n in atom.GetNeighbors() if n.GetIdx()!=partner]+[-1]*atom.GetTotalNumHs()
+ others1,others2=others(c1,c2),others(c2,c1)
+ if len(others1)!=2 or len(others2)!=2:return False
+ # A centre with two equal substituents (=CH2, =CMe2 …) is no stereocentre: nothing relative to assign.
+ if len(set(others1))<2 or len(set(others2))<2:return True
+ # Rings of the combined starting materials (CombineMols keeps no ring information).
+ cis=None;rings=[set(r) for r in Chem.GetSymmSSSR(Chem.Mol(alkene)) if c1 in r and c2 in r and len(r)<=8]
+ if rings:
+  ring=min(rings,key=len)
+  p=[n for n in others1 if n in ring];q=[n for n in others2 if n in ring]
+  if len(p)==1 and len(q)==1:cis=(p[0],q[0])
+ elif bond.GetStereo() in (Chem.BondStereo.STEREOCIS,Chem.BondStereo.STEREOZ,Chem.BondStereo.STEREOTRANS,Chem.BondStereo.STEREOE) and len(bond.GetStereoAtoms())==2:
+  s,t=bond.GetStereoAtoms()
+  if s in others2:s,t=t,s
+  if s in others1 and t in others2:
+   same=bond.GetStereo() in (Chem.BondStereo.STEREOCIS,Chem.BondStereo.STEREOZ)
+   cis=(s,t if same else next(n for n in others2 if n!=t))
+ if not cis:return False
+ a1,a2=cis;b1=next(n for n in others1 if n!=a1);b2=next(n for n in others2 if n!=a2)
+ # Seen from x (above the former plane), c2→a1→b1 runs counter-clockwise; seen from y (below), c1→a2→b2 does too.
+ for centre,wanted,hydrogens in ((c1,[x,c2,a1,b1],others1.count(-1)),(c2,[y,c1,a2,b2],others2.count(-1))):
+  atom=rw.GetAtomWithIdx(centre);actual=[b.GetOtherAtomIdx(centre) for b in atom.GetBonds()]+[-1]*hydrogens
+  if sorted(actual)!=sorted(wanted):return False
+  atom.SetChiralTag(Chem.ChiralType.CHI_TETRAHEDRAL_CW if permutation_odd(actual,wanted) else Chem.ChiralType.CHI_TETRAHEDRAL_CCW)
+ return True
+
 def preview(core,req):
  from mechanisms import visible,inventory,permutation_odd
  rule,items,molecules,original=prepare(core,req);choices=matches(rule,molecules)
@@ -145,7 +181,7 @@ def preview(core,req):
   parts=Chem.GetMolFrags(m,asMols=True,sanitizeFrags=True)
   result=[visible(core,p,original,prefix+str(i)) for i,p in enumerate(parts)]
   return sorted(result,key=lambda p:-sum(a['element']!='H' for a in p['graph']['atoms']))
- frames=[];current=combined;initial_inventory=inventory(combined);initial_charge=Chem.GetFormalCharge(combined)
+ anti_note='';frames=[];current=combined;initial_inventory=inventory(combined);initial_charge=Chem.GetFormalCharge(combined)
  for index,step in enumerate(rule['steps']):
   before=Chem.Mol(current);rw=Chem.RWMol(current);flows=[dict(start=reference(a,before),end=reference(b,before)) for a,b in step['flows']]
   stereo={a.GetIdx():([n.GetIdx() for n in a.GetNeighbors()],a.GetChiralTag()) for a in before.GetAtoms() if a.GetChiralTag()!=Chem.ChiralType.CHI_UNSPECIFIED}
@@ -173,6 +209,8 @@ def preview(core,req):
      order=[removed[0] if n==added[0] else n for n in new]
      if not permutation_odd(order,old):atom.InvertChirality()
     else:atom.SetChiralTag(Chem.ChiralType.CHI_UNSPECIFIED)
+  if rule.get('anti') and index==len(rule['steps'])-1 and not anti_addition(rw,combined,site,rule['anti']):
+   anti_note=tr('Die Geometrie des Alkens ist nicht festgelegt; die relative Konfiguration bleibt offen.','The geometry of the alkene is not given; the relative configuration stays open.')
   current=rw.GetMol()
   # The old wedge is a drawing instruction for the old neighbour set. Keeping
   # it after inversion makes WedgeMolBonds retain a physically wrong picture.
@@ -195,5 +233,5 @@ def preview(core,req):
   if not core.check_reaction(sources+products)['balanced']:raise ValueError(tr('Die unabhängige Bilanzprüfung hat die Zwischenstufe zurückgewiesen.','The independent balance check rejected the intermediate.'))
   certificate=from_drawings(before,current,flows) if rule['mode']=='mechanism' else None
   frames.append(dict(label=step['label'],sources=sources,products=products,flows=flows,index=index,valid=True,balanced=True,electronValidation=certificate))
- notes=[rule.get('note',''),NOTICE]
+ notes=[rule.get('note',''),anti_note,NOTICE]
  return dict(kind=req['kind'],label=rule['label'],candidate={k:v for k,v in choice.items() if k!='site'},mode=rule['mode'],steps=frames,sources=frames[0]['sources'],products=frames[-1]['products'],flows=frames[0]['flows'],reactiveMaps=sorted(combined.GetAtomWithIdx(i).GetAtomMapNum() for i in used if combined.GetAtomWithIdx(i).GetAtomMapNum()),geometry=None,conditions=rule.get('conditions',''),valid=True,balanced=True,local=True,proposal=True,notes=[n for n in notes if n],catalogVersion=VERSION,electronVerified=rule['mode']=='mechanism')

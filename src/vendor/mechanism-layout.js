@@ -313,7 +313,11 @@ MechanismUI.scene = function (data, settings = {}) {
       text:
         (settings.view === 'overall'
           ? tr('In Gesamtbilanz gekürzt: ', 'Cancelled in the overall balance: ')
-          : tr('Unverändert: ', 'Unchanged: ')) + unchanged.join(', '),
+          : tr('Unverändert: ', 'Unchanged: ')) +
+        // Formulas with subscripts (C₂H₆O, not C2H6O).
+        unchanged
+          .map(f => String(f).replace(/(?<=[A-Za-z)])(\d+)/g, n => n.replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d])))
+          .join(', '),
       size: 14,
     });
   }
@@ -390,7 +394,7 @@ MechanismUI.audit = function (scene) {
       if ((boxes[i].object !== boxes[j].object || boxes[i].atom !== boxes[j].atom) && overlap(boxes[i], boxes[j]))
         issues.push({
           code: 'label-overlap',
-          message: 'Atombeschriftungen liegen sehr nah beieinander.',
+          message: tr('Atombeschriftungen liegen sehr nah beieinander.', 'Atom labels are very close together.'),
           objects: [boxes[i].object, boxes[j].object],
         });
   if (
@@ -446,6 +450,100 @@ MechanismUI.audit = function (scene) {
   };
 };
 
+/* For the scheme (user report 5.7.0, "HO—H" instead of H₂O): a hydrogen atom that no electron arrow of this step
+   starts or ends at is folded into its neighbour's label (OH, H₂O, HO⁺), as a textbook draws it. Hydrogens an arrow
+   uses stay atoms, as do H⁺, H₂ and hydride. Arrows refer to atom ids, so they keep their anchors. */
+MechanismUI.foldHydrogens = function (scene) {
+  const used = new Set(),
+    take = ref => {
+      if (!ref) return;
+      const m = scene.objects.find(o => o.id === ref.objectId);
+      if (ref.atom) used.add(ref.atom);
+      if (ref.bond && m?.graph) {
+        const b = m.graph.bonds.find(b => b.id === ref.bond);
+        if (b) (used.add(b.a), used.add(b.b));
+      }
+      for (const child of ref.between || []) take(child);
+    };
+  for (const o of scene.objects) if (o.flow) (take(o.flow.start), take(o.flow.end));
+  for (const o of scene.objects) {
+    const g = o.graph;
+    if (!g) continue;
+    const byId = new Map(g.atoms.map(a => [a.id, a])),
+      drop = new Set();
+    for (const h of g.atoms) {
+      if (h.element !== 'H' || used.has(h.id) || h.charge || h.radicals || h.isotope) continue;
+      const bonds = g.bonds.filter(b => b.a === h.id || b.b === h.id);
+      if (bonds.length !== 1 || bonds[0].order !== 1 || (bonds[0].kind && bonds[0].kind !== 'covalent')) continue;
+      const heavy = byId.get(bonds[0].a === h.id ? bonds[0].b : bonds[0].a);
+      if (!heavy || heavy.element === 'H' || heavy.radicals || drop.has(heavy.id)) continue;
+      if (heavy.noImplicit) heavy.explicitHs = (heavy.explicitHs || 0) + 1;
+      drop.add(h.id);
+    }
+    if (!drop.size) continue;
+    g.atoms = g.atoms.filter(a => !drop.has(a.id));
+    g.bonds = g.bonds.filter(b => !drop.has(b.a) && !drop.has(b.b));
+  }
+  // C=O⁺–H (and C=N–H) carries "unknown E/Z" because of its H, drawn crossed. A configuration given only by an H
+  // on the heteroatom is not drawn in a mechanism: a plain double bond, whether the H is folded or an arrow uses it.
+  for (const o of scene.objects) {
+    const g = o.graph;
+    if (!g) continue;
+    const element = new Map(g.atoms.map(a => [a.id, a.element]));
+    for (const b of g.bonds) {
+      if (b.order !== 2 || (b.stereo !== 'STEREOANY' && b.style !== 'crossed')) continue;
+      const onlyH = [b.a, b.b].some(
+        id =>
+          element.get(id) !== 'C' &&
+          g.bonds.every(x => x === b || (x.a !== id && x.b !== id) || element.get(x.a === id ? x.b : x.a) === 'H'),
+      );
+      if (!onlyH) continue;
+      b.stereo = 'STEREONONE';
+      b.style = 'plain';
+    }
+  }
+  return scene;
+};
+
+/* A plus sign under an electron arrow's curve (user report 5.7.0) moves off it, to the side the curve does not
+   bulge to, until it is clear of every curve. */
+function clearSigns(scene) {
+  const curves = scene.objects.filter(o => o.flow).map(D.curvePoints);
+  if (!curves.length) return;
+  // Distances in bond lengths: the drawing editor draws the sign larger than the preview does.
+  const lengths = scene.objects
+    .filter(o => o.graph)
+    .flatMap(o => {
+      const at = new Map(o.graph.atoms.map(a => [a.id, a]));
+      return o.graph.bonds.map(
+        b => Math.hypot(at.get(b.a).x - at.get(b.b).x, at.get(b.a).y - at.get(b.b).y) * (o.scale || 1),
+      );
+    })
+    .filter(n => n > 0)
+    .sort((a, b) => a - b);
+  const bond = lengths[Math.floor(lengths.length / 2)] || 30;
+  for (const sign of scene.objects.filter(o => o.type === 'plus')) {
+    const near = () =>
+      curves.filter(points => {
+        const b = D.objectBounds(sign);
+        return points.some(
+          p =>
+            Math.hypot(Math.max(b.x - p.x, 0, p.x - b.x - b.w), Math.max(b.y - p.y, 0, p.y - b.y - b.h)) < 0.45 * bond,
+        );
+      });
+    let hit = near();
+    if (!hit.length) continue;
+    const points = hit.flat(),
+      above = points.reduce((s, p) => s + p.y, 0) / points.length < sign.y,
+      start = sign.y;
+    for (let shift = 0.1 * bond; shift <= 1.4 * bond && hit.length; shift += 0.1 * bond) {
+      sign.y = start + (above ? shift : -shift);
+      hit = near();
+    }
+    if (hit.length) sign.y = start;
+  }
+}
+
 MechanismUI.finalize = function (scene, bend = 65) {
   StudioFlow.sync(scene, opts());
   const arrows = scene.objects.filter(o => o.flow);
@@ -454,6 +552,7 @@ MechanismUI.finalize = function (scene, bend = 65) {
   for (const a of arrows) a.routed = true;
   for (const a of arrows) MechanismUI.route(scene, a, bend);
   for (const a of arrows) delete a.routed;
+  clearSigns(scene);
   scene.mechanism.layoutCheck = MechanismUI.audit(scene);
   return scene;
 };

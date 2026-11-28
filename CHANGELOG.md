@@ -1,5 +1,63 @@
 # Änderungen
 
+## 5.7.0 – 28.11.2026
+
+### Reaktionen und Mechanismen
+- **Mechanismen ohne KI-Assistent:** Die regelbasierte Mechanismussuche läuft jetzt auch, wenn der KI-Assistent nicht
+  eingerichtet ist. Ergebnisse ohne KI tragen kein KI-Etikett mehr.
+- **Mechanismen im Schema:** Ein eingefügter Mechanismus kommt mit echten Elektronenpfeilen des Zeichen-Editors an, mit
+  seinen Hervorhebungen an Atomen und Bindungen und mit tiefgestellten Zahlen in Formeln.
+- **Getrennte Suchen:** Der Reaktionsplaner hat getrennte Knöpfe für die regelbasierte Suche (immer verfügbar, auch
+  mit eingeschaltetem KI-Assistenten), die Suche mit dem KI-Assistenten und die Suche mit dem lokalen Reaktionsmodell
+  (FlowER, wenn die KI-Reaktionsmodelle installiert sind). Sind Assistent und Modelle da, startet „Alle Suchen“ alles
+  zusammen; der Assistent bewertet die Wege und zeigt den wahrscheinlichsten zuerst, mit Begründung.
+- **Mechanismus im Schema aufgeräumt:** Keine Atom-Mapping-Nummern mehr, wenn die Atomnummern aus sind. Wasserstoffe,
+  die kein Pfeil benutzt, stehen in der Beschriftung (OH, H₂O). C=O⁺–H ist keine gekreuzte Doppelbindung mehr.
+  Pluszeichen liegen nicht mehr unter Elektronenpfeilen.
+- **Stereochemie der Bromaddition:** Die Halogenierung von Alkenen ist eine anti-Addition. Aus Cyclohexen entsteht
+  trans-1,2-Dibromcyclohexan, aus trans-2-Buten die meso-Form, aus cis-2-Buten das Racemat. Passt nur die Konstitution
+  (etwa beim cis-Produkt), nennt die Suche den Grund.
+- **Abgleich nach Aufarbeitung:** Endet ein Regelweg bei einer anderen Protonierungs- oder Ionenform als das gezeichnete
+  Produkt, wird er trotzdem gefunden und entsprechend gekennzeichnet. Das betrifft zum Beispiel das Enolat statt des
+  β-Ketoesters bei der Claisen-Kondensation und Br⁻ statt HBr bei E1 und Sonogashira.
+- **Weitere Suchfälle:** Ein gezeichnetes Wasser oder ein Alkohol darf als Nukleophil und als Base dienen. Neu ist die
+  Regel „SN1 mit 1,2-Hydridverschiebung“.
+- **Neue Namensreaktionen** mit geprüften Einzelschritten: Dieckmann-Kondensation, Pinakol-Umlagerung,
+  Baeyer–Villiger-Oxidation, Cannizzaro-Reaktion, Benzilsäure-Umlagerung und Beckmann-Umlagerung. Heck-Reaktion und
+  Robinson-Anellierung kommen als Nettoumwandlung hinzu. Diese Fälle findet die Suche jetzt in unter einer Sekunde;
+  vorher lief sie bis zum Zeitlimit.
+- Bei einer Nettoumwandlung sagt der Planer jetzt klar, dass keine Einzelschritte erzeugt wurden, und wie man sie im
+  Schema von Hand ergänzt. Eine Regel, die E/Z oder R/S offenlässt, passt jetzt auch zu einem Produkt mit gezeichneter
+  Konfiguration; diese Konfiguration ist dann als nicht geprüft markiert.
+- **Stoff hinzufügen** im Reaktionsplaner sucht wie die Suche im lokalen Wörterbuch und auf Wunsch online (PubChem).
+
+### Analyse
+- **Spektren:** Signale ohne passende Referenzumgebung heißen „Nicht aufgelöst“; vorher zeigten etwa die drei P-Atome
+  von ATP denselben Mittelwert. Bei ³¹P steht ein Hinweis auf pH, Gegenionen und Lösungsmittel. Mögliche Überlagerungen
+  werden genannt, und beim Kopieren gehen diese Hinweise mit. Fehlt eine Vorhersage, steht der Grund da (Radikal,
+  Isotopenmarkierung, Komplexbindung).
+- **3D und Partialladungen** sagen schon vor dem Start, wenn sie eine Struktur nicht rechnen können, etwa ein Salz aus
+  getrennten Ionen, ein Metallion oder einen Komplex.
+- **Koordinationszahl:** Sie zählt alle Bindungen vom Metall zu den Liganden. Cisplatin hat jetzt 4 statt 2.
+- **Namen ohne Internet:** Salze (z. B. Natriumbenzoat, Calciumdibenzoat) und isotopenmarkierte Moleküle (z. B.
+  (2-¹³C)Ethanol) bekommen lokal geprüfte Namen. Bei Radikalen nennt die Meldung den Grund.
+- **Lange Rechnungen** zeigen nach 15 Sekunden einen Hinweis, dass lokal gerechnet wird und „Abbrechen“ sofort beendet.
+  Lokale Namen werden zwischengespeichert.
+
+### Dateien und Export
+- **cis/trans an Platin und anderen quadratisch-planaren Metallen** bleibt beim Speichern als OCT, CDXML und CDX und im
+  Zeichen-Editor erhalten. Der Export nennt bei solchen Strukturen vorher die geeigneten Formate.
+
+### Programm
+- **Electron 45.5.0** (vorher 45.0.0) mit den aktuellen Sicherheitskorrekturen von Chromium.
+
+### Fehlerbehebungen
+- Beim Rechtsklick auf eine leere Fläche zeigte das Menü einen unnötigen Rollbalken.
+- Seltener Startfehler „ERR_UNEXPECTED (-9)“: Die Oberfläche wird jetzt direkt aus dem Programmpaket geladen. Ein
+  gescheiterter erster Versuch wird protokolliert und einmal wiederholt.
+- „Gespeicherte Ergebnisse löschen“ bricht nur noch die zugehörigen Berechnungen ab, nicht etwa eine laufende
+  Orbitalrechnung. Ein Reiterwechsel unter „Varianten und Mesomerie“ löscht keine gespeicherten Ergebnisse mehr.
+
 ## 5.6.8 – 27.11.2026
 
 - Molecule Studio ist jetzt Open Source unter der **EUPL-1.2** (© 2026 Fritz Tiedemann). Der Quelltext steht auf

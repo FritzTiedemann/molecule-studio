@@ -70,6 +70,14 @@ export const tasks = new (window as any).StudioTaskQueue.Queue(
     lane: (row: any) => (row.action === 'assistantRun' ? 'assistant' : 'chemistry'),
   },
 );
+/** The saved result each background calculation belongs to (see resultKeys in AnalysisWorkspace). */
+export const taskResultKey: Record<string, string> = {
+  conformer: '3d',
+  molecularOrbitals: '3d',
+  orbitalSurface: '3d',
+  potentialSurface: '3d',
+  assistantRun: 'reaction',
+};
 export const cancelTask = (id: string) => tasks.cancel(id, (id: string) => window.studio.cancelJob(id).catch(() => {}));
 const sessions = new Map<string, any>();
 export function sessionKey(source: any) {

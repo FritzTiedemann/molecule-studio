@@ -806,6 +806,15 @@ svg {
   color: var(--accent);
   border-radius: 6px;
 }
+/* A long calculation's note (Busy, after 15 s) on a line of its own. */
+.job-status {
+  flex-wrap: wrap;
+}
+.job-elapsed-note {
+  flex-basis: 100%;
+  font-size: 11px;
+  color: var(--muted, inherit);
+}
 .job-status button {
   margin-left: auto;
   font-size: 12px;

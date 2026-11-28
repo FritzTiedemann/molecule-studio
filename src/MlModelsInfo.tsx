@@ -86,8 +86,14 @@ export function MlModelsInfo({
       <h3>{tr('KI-Reaktionsmodelle', 'AI reaction models')}</h3>
       <p>
         {tr(
-          'Lokale Modelle für die Reaktionsvorhersage (FlowER: sagt Elektronenflüsse und Mechanismusschritte voraus) und die Vorläufersuche (Retrosynthese). Sie werden im Reaktionsplaner verwendet: „Mit Modell suchen“.',
-          'Local models for reaction prediction (FlowER: predicts electron flow and mechanism steps) and precursor search (retrosynthesis). Used in the reaction planner: “Search with model”.',
+          'Lokale Modelle für die Reaktionsvorhersage (FlowER: sagt Elektronenflüsse und Mechanismusschritte voraus) und die Vorläufersuche (Retrosynthese).' +
+            ' Nach der Installation stehen sie unter Reaktion → Reaktion und Mechanismus bereit:' +
+            ' „Mit Reaktionsmodell suchen (FlowER, lokal)“, auch ohne KI-Assistent.' +
+            ' Mit KI-Assistent kommt „Alle Suchen starten“ hinzu: Regeln, Reaktionsmodell und Assistent, der den wahrscheinlichsten Weg wählt.',
+          'Local models for reaction prediction (FlowER: predicts electron flow and mechanism steps) and precursor search (retrosynthesis).' +
+            ' Once installed, they are available under Reaction → Reaction and mechanism:' +
+            ' “Search with reaction model (FlowER, local)”, also without the AI assistant.' +
+            ' With the AI assistant, “Run all searches” is added: rules, reaction model and the assistant choosing the most likely route.',
         )}
       </p>
       {job ? (

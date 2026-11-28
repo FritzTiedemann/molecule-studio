@@ -130,6 +130,7 @@ const PYTHON_QUICK = [
   'stereo_p567_science',
   'reaction_analysis_test',
   'reactions44',
+  'audit570_science',
 ];
 const PYTHON_SLOW = [
   'charges415_science',

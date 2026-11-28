@@ -565,9 +565,11 @@ html[data-theme='dark'] [aria-checked='true'] > .studio-switch-track {
 .studio-octet-overlay .context-list .submenu-caret {
   grid-column: 3;
 }
+/* A right-click menu never scrolls: its entries are grouped into sub-menus and always fit. Before (until 5.6.8) a
+   2-pixel difference between the menu's inner layout and its box showed a needless scroll bar beside every menu. */
 .studio-octet-overlay .context-list .menu-body {
-  max-height: calc(100vh - 28px);
-  overflow-y: auto;
+  max-height: none;
+  overflow: visible;
 }
 .octet-surface.embedded-properties .prop-check {
   min-height: 18px;

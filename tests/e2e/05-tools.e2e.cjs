@@ -53,6 +53,15 @@ module.exports = {
           );
         for (const gone of ['Struktur anordnen', 'Alles auswählen', 'Stoff suchen', 'Namen und Identität'])
           t.check(!all.includes(gone), 'Gehört nicht in den Rechtsklick der leeren Fläche: ' + gone);
+        // A right-click menu never scrolls (no scroll bar beside it, user report 27.11.2026).
+        const scroll = await t.page.evaluate(() => {
+          const body = document.querySelector('.context-list .menu-body');
+          return body && { bar: body.offsetWidth - body.clientWidth, overflow: getComputedStyle(body).overflowY };
+        });
+        t.check(
+          scroll && scroll.bar === 0 && scroll.overflow !== 'auto',
+          'Rollbalken im Rechtsklickmenü: ' + JSON.stringify(scroll),
+        );
         for (const english of ['Molecule and copy', 'Turn, flip and arrange', 'Display and copy'])
           t.check(
             !menu.entries.includes(english) && !(english in menu.subs),

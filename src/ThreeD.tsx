@@ -15,6 +15,7 @@ import { useJob, Busy, PanelProps } from './ToolPanels';
 import { Box, Camera, Copy, Play, RefreshCw, ArrowLeft } from 'lucide-react';
 import { eV } from './number-format';
 import { ModelOptions, OrbitalAdvanced, PotentialOptions, QualityOptions } from './ThreeDOptions';
+import { covalentLimit } from './structure-limits';
 /** An energy as shown in the diagrams: "−11,98 eV". */
 const jobMessage = (e: any) => String(e?.message || e).replace(/^Error invoking remote method '[^']+': Error: /, '');
 export function ThreeDPanel(p: PanelProps) {
@@ -145,8 +146,13 @@ export function ThreeDPanel(p: PanelProps) {
     }
     return value;
   };
+  // Said before starting what the model cannot take (audit F08), instead of a worker error afterwards.
+  const limit = covalentLimit(initial.current, '3d');
   useEffect(() => {
-    if (!cached.current.model) makeModel();
+    if (!cached.current.model) {
+      if (limit) setModelError(limit);
+      else makeModel();
+    }
     const hydrate = (e: Event) => {
       const updated = (e as CustomEvent).detail?.updated || [];
       if (!updated.some((k: string) => ['model', 'manifest', 'surface', 'potential'].includes(k))) return;
@@ -1120,7 +1126,9 @@ export function ThreeDPanel(p: PanelProps) {
           {tab === 'model' ? (
             <>
               <h2>{ui('3D-Modell', '3D model')}</h2>
-              <p className="hint">{model?.method || ui('Modell wird vorbereitet …', 'Preparing model…')}</p>
+              {!(limit && !model) && (
+                <p className="hint">{model?.method || ui('Modell wird vorbereitet …', 'Preparing model…')}</p>
+              )}
               {modelError && (
                 <p className="warning" role="alert">
                   {modelError}

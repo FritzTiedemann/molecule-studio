@@ -7351,7 +7351,18 @@ export default function Editor({studio}: {studio: import("../../src/octet-editor
   const nmr = useMemo(() => {
     if (!nucleusOpen || !loaded || !nmrTarget?.length) return undefined;
     const ids = [...nmrTarget].sort((a, b) => a - b), { mol, from } = expandWithOrigins(subset(nmrDoc, new Set(ids)), true), g = graphOf(mol);
-    return { prediction: g && nmrTables ? predict(g, nucleusOpen, nmrSolvent, settings.nmrDecouple?.[nucleusOpen]) : undefined, toDoc: from.map((i) => ids[i]) };
+    const prediction = g && nmrTables ? predict(g, nucleusOpen, nmrSolvent, settings.nmrDecouple?.[nucleusOpen]) : undefined;
+    // Studio (audit F06): why there is no prediction, instead of an empty plot.
+    const atoms = mol.atoms, el = NUCLEI[nucleusOpen].el;
+    const refusal = prediction || !nmrTables ? undefined
+      : atoms.some((a) => a.radical) ? loc("Keine Vorhersage für Radikale: Ungepaarte Elektronen verschieben die Signale stark (paramagnetisch); dafür gibt es keine Referenzdaten.","No prediction for radicals: unpaired electrons shift the signals strongly (paramagnetic); there are no reference data for that.")
+      : atoms.some((a) => a.isotope || a.label === "D" || a.label === "T") ? loc("Keine Vorhersage für isotopenmarkierte Atome (z. B. ¹³C, D, ¹⁸O): Die Referenzdaten unterscheiden sie nicht. Für eine Schätzung die Markierung in einer Kopie entfernen.","No prediction for isotope-labelled atoms (e.g. ¹³C, D, ¹⁸O): the reference data do not tell them apart. For an estimate, remove the label in a copy.")
+      : mol.bonds.some((b) => b.type < 1 || b.type > 3) ? loc("Keine Vorhersage für Koordinations-, Ionen- oder Mehrzentrenbindungen (Metallkomplexe): Sie liegen außerhalb der Referenzdaten.","No prediction for coordinate, ionic or multicentre bonds (metal complexes): they are outside the reference data.")
+      : atoms.some((a) => a.text) ? loc("Keine Vorhersage, solange Beschriftungen oder Abkürzungen nicht als Atome ausgeschrieben sind.","No prediction while labels or abbreviations are not written out as atoms.")
+      : nucleusOpen === "1H" ? (g && g.atoms.every((a) => !a.h) ? loc("Die Struktur hat keine Wasserstoffatome.","The structure has no hydrogen atoms.") : loc("Für keine Umgebung dieser Struktur gibt es ¹H-Referenzdaten.","There are no ¹H reference data for any environment of this structure."))
+      : atoms.some((a) => a.label === el) ? loc(`Für keine ${NUCLEI[nucleusOpen].name}-Umgebung dieser Struktur gibt es Referenzdaten.`,`There are no ${NUCLEI[nucleusOpen].name} reference data for any environment of this structure.`)
+      : loc(`Die Struktur enthält kein ${el}.`,`The structure contains no ${el}.`);
+    return { prediction, refusal, toDoc: from.map((i) => ids[i]) };
   }, [nucleusOpen, loaded, nmrDoc, nmrTarget, nmrTables, nmrSolvent, settings.nmrDecouple]); // eslint-disable-line react-hooks/exhaustive-deps
   // The session marks on the atoms (B1.12), kept up to date with no undo step of their own: each session's structure
   // carries its id, and no other atom does. A drawing saved as it is stays saved. Sessions whose structures were
@@ -11158,6 +11169,7 @@ export default function Editor({studio}: {studio: import("../../src/octet-editor
           decoupled={!!nucleusOpen && (settings.nmrDecouple?.[nucleusOpen] ?? NUCLEI[nucleusOpen].decouple)}
           onDecouple={(on) => nucleusOpen && setSettings((y) => ({ ...y, nmrDecouple: { ...y.nmrDecouple, [nucleusOpen]: on } }))}
           prediction={nmr?.prediction}
+          refusal={nmr?.refusal}
           mhz={settings.nmrMhz}
           solvent={nmrSolvent}
           lit={new Set([hover.atom, ...(groupPoint !== undefined ? linkedAtoms.get(groupPoint) ?? [] : [])].flatMap((d) => [...nmrLit(d)]))}

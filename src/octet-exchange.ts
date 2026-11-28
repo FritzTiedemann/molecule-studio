@@ -162,6 +162,52 @@ export function writtenOut(m: any, identity?: { atoms: string[]; bonds: string[]
   return { mol: { ...m, atoms, bonds }, identity: ids };
 }
 
+// Metals that are square planar with four donor atoms (d8), as Octet reads them (octet/src/complexes.ts SQUARE).
+const SQUARE_PLANAR = new Set(['Ni', 'Pd', 'Pt', 'Rh', 'Ir', 'Au']);
+/** The cis/trans arrangement at a square planar metal, read from the drawing as Octet's names read it: four donor
+ *  atoms drawn as a cross (each bond opposite one other and at a right angle to the other two, within 25°), no wedge
+ *  or hash. The drawing is the only record of it in OCT, CDXML and CDX files and in the drawing editor, so without this
+ *  cis- and trans-[PtCl₂(NH₃)₂] came back from them as the same structure (audit F02). RDKit's permutation counts the
+ *  metal's bonds in their order: SP1 has the 1st and 3rd bond opposite, SP2 the 1st and 2nd, SP3 the 1st and 4th.
+ *  Donor sets without stereoisomers ([Ma4], [Ma3b]) stay without configuration. */
+function squarePlanar(atoms: Atom[], bonds: Bond[]) {
+  const byId = new Map(atoms.map(a => [a.id, a]));
+  for (const metal of atoms) {
+    if (!SQUARE_PLANAR.has(metal.element) || metal.chiral) continue;
+    const own = bonds.filter(b => b.a === metal.id || b.b === metal.id);
+    if (own.length !== 4 || own.some(b => b.style === 'wedge' || b.style === 'hash')) continue;
+    const donors = own.map(b => byId.get(b.a === metal.id ? b.b : b.a)!);
+    const kinds = Object.values(
+      donors.reduce(
+        (n: Record<string, number>, d) => (
+          (n[d.element + (d.charge || 0)] = (n[d.element + (d.charge || 0)] || 0) + 1),
+          n
+        ),
+        {},
+      ),
+    );
+    if (kinds.length < 2 || kinds.includes(3)) continue;
+    const directions = donors.map(d => {
+      const dx = d.x - metal.x,
+        dy = d.y - metal.y,
+        length = Math.hypot(dx, dy) || 1;
+      return [dx / length, dy / length];
+    });
+    const angle = (i: number, j: number) =>
+      (Math.acos(Math.max(-1, Math.min(1, directions[i][0] * directions[j][0] + directions[i][1] * directions[j][1]))) *
+        180) /
+      Math.PI;
+    const opposite = [0, 1, 2, 3].map(i => [0, 1, 2, 3].filter(j => j !== i && angle(i, j) > 155));
+    if (opposite.some(o => o.length !== 1)) continue;
+    if (
+      [0, 1, 2, 3].some(i => [0, 1, 2, 3].some(j => j !== i && j !== opposite[i][0] && Math.abs(angle(i, j) - 90) > 25))
+    )
+      continue;
+    metal.chiral = 'CHI_SQUAREPLANAR';
+    metal.chiralPermutation = { 2: 1, 1: 2, 3: 3 }[opposite[0][0]];
+  }
+}
+
 export function graphFrom(m: any, identity?: { atoms: string[]; bonds: string[] }): Graph {
   ({ mol: m, identity } = writtenOut(m, identity));
   const atoms = m.atoms.map((value: any, index: number) => ({
@@ -233,6 +279,7 @@ export function graphFrom(m: any, identity?: { atoms: string[]; bonds: string[] 
         ))
     )
       b.stereo = 'STEREOANY';
+  squarePlanar(atoms, bonds);
   m.atoms.forEach((value: any, i: number) => {
     if (value.shown === false) visible[atoms[i].id] = 'hide';
     else if (value.shown || value.text) visible[atoms[i].id] = 'show';
@@ -585,6 +632,15 @@ function legacyArtwork(o: SceneObject, id: number): { kind: 'shape' | 'arrow' | 
       middle = toPoint(curve[12].x, curve[12].y),
       cx = 2 * middle[0] - (a + c) / 2,
       cy = 2 * middle[1] - (b + d) / 2;
+    // An electron arrow of a mechanism is Octet's own electron arrow (a circular arc: "curved" for a pair, "fishhook"
+    // for one electron) through the same ends and the same middle point: Octet then treats it as an electron arrow,
+    // not as a pen curve (until 5.6.8 mechanisms inserted into schemes kept the old engine's free curves).
+    // bend: the middle's distance off the straight line, a fraction of its length, to the left from start to end.
+    const length = Math.hypot(c - a, d - b);
+    if (length > 1e-6) {
+      const bend = ((middle[0] - (a + c) / 2) * -(d - b) + (middle[1] - (b + d) / 2) * (c - a)) / (length * length);
+      return { kind: 'arrow', value: { ...common, kind: type === 'fishhook' ? 'fishhook' : 'curved', bend } };
+    }
     return {
       kind: 'arrow',
       value: {

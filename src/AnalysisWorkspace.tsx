@@ -4,7 +4,7 @@ import { store } from './store';
 import { drawingBesidePanels } from './analysis-layout';
 import { ANALYSIS_KINDS, REACTION_KINDS } from './AnalysisOverview';
 import { analysisSource, analysisRecords, getAnalysis, loadAnalyses, clearAnalyses } from './analysis-results';
-import { tasks, cancelTask, sessionKey } from './tasks';
+import { tasks, cancelTask, sessionKey, taskResultKey } from './tasks';
 export const resultKeys: any = {
   partialCharges: ['partial-charges', 'polarity-review'],
   names: ['names', 'name-review'],
@@ -64,8 +64,12 @@ export function AnalysisWorkspace({ kind, children }: { kind: string; children: 
     stale = saved.some((key: string) => records[key].stamp !== source.stamp);
   const clear = () => {
     try {
+      // Only calculations for the results being cleared stop (audit F18: clearing names also stopped orbitals).
       for (const row of tasks.rows.filter(
-        (r: any) => ['running', 'queued'].includes(r.status) && sessionKey(r.source) === sessionKey(source),
+        (r: any) =>
+          ['running', 'queued'].includes(r.status) &&
+          sessionKey(r.source) === sessionKey(source) &&
+          keys.includes(taskResultKey[r.action]),
       ))
         cancelTask(row.id);
       clearAnalyses(source, keys);

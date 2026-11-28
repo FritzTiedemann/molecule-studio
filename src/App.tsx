@@ -1,7 +1,7 @@
 import { useAssistantStatus } from './AISettings';
 import { PanelBoundary } from './PanelBoundary';
 import { appLanguage, subscribeLanguage } from './app-language';
-import { studioToOctet } from './octet-exchange';
+import { studioToOctet, encodeDrawing, decodeDrawing } from './octet-exchange';
 import { addLibrarySet } from '@studio/octet-editor';
 import { report } from './error-report';
 import { Splitter, useStoredWidth } from './Splitter';
@@ -688,6 +688,15 @@ export function App() {
           sourceContext,
           octet,
           figureTransfer,
+          // The open scheme as the drawing editor receives it (tests: mechanisms arrive as Octet's own arrows).
+          toOctet: () => studioToOctet(store.reaction!, store.state.document.settings).mol,
+          // A structure written to a drawing format and read back (tests: what OCT/CDXML/CDX keep).
+          drawingRoundTrip: (graph: any, format: 'oct' | 'cdxml' | 'cdx') =>
+            decodeDrawing({
+              name: 'probe.' + format,
+              extension: '.' + format,
+              text: encodeDrawing(graph, format, 'probe', store.state.document.settings).text,
+            } as any),
         };
     });
   }, []);

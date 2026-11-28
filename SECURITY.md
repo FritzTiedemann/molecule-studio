@@ -1,6 +1,6 @@
 # Sicherheit und Datenschutz
 
-Kurzüberblick für Anwender und Rechenzentren. Stand: Version 5.6.8.
+Kurzüberblick für Anwender und Rechenzentren. Stand: Version 5.7.0.
 
 ## Installation
 - Installation pro Benutzer nach `%LOCALAPPDATA%\Programs\Molecule Studio`, ohne Administratorrechte (wahlweise für

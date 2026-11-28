@@ -10,7 +10,8 @@ import { memo, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } fr
 import { createPortal } from "react-dom";
 import { ChartLine, CopySimple, LinkBreak, ListBullets, Plus, Tag, Trash } from "@phosphor-icons/react";
 import { CloseX, PanelControls, ResizeEdge, type Sizing } from "./PanelControls";
-import { acsText, countText, detailsTable, isNucleus, multiplicity, NUCLEI, quality, shiftText, type Nucleus, type Prediction, type Signal } from "./nmr";
+import { acsText, caveats, countText, detailsTable, isNucleus, multiplicity, NUCLEI, quality, shiftText, unresolved, type Nucleus, type Prediction, type Signal } from "./nmr";
+import { appLanguage } from "@studio/language";
 import { levels, measuredText, nameOf, nucleusText, reversed, type Analysis, type Measured } from "./measured";
 import { Select } from "./Select";
 import { NumberField, Segmented } from "./Fields";
@@ -102,7 +103,7 @@ type Props = {
   // read it from.
   decoupled: boolean; onDecouple: (on: boolean) => void;
   // Studio: in its Spektren panel (hosted) there is no strip, pill or tab bar, so these are left out there.
-  title?: string; formulaTitle?: boolean; onPointTitle?: (on: boolean) => void; addable?: string[]; onAddKey?: (key: string) => void; onCloseTab?: (key: string) => void; noStructure?: boolean;
+  title?: string; formulaTitle?: boolean; onPointTitle?: (on: boolean) => void; addable?: string[]; onAddKey?: (key: string) => void; onCloseTab?: (key: string) => void; noStructure?: boolean; refusal?: string;
 };
 
 // While it is minimised the panel does not draw again: nothing of it shows.
@@ -256,8 +257,11 @@ function Panel(p: Props) {
   };
 
   const { out: tickAt, places } = ticks(lo, hi, width);
+  // Studio (audit F05): what limits a prediction is shown under it and goes with the copied line.
+  const warnings = p.prediction && nucleus && !showM ? caveats(p.prediction, appLanguage() !== "en") : [];
   const predictedText = p.prediction && nucleus ? acsText(p.prediction, p.mhz, p.solvent) : "";
   const text = showM && m && a ? measuredText(m, a, m.kind === "nmr" ? p.solvent : undefined) : predictedText;
+  const copied = text && warnings.length ? text + " [" + local("Vorhersage", "Prediction") + ": " + warnings.join(" ") + "]" : text;
   const chosenM = p.chosenGroup !== undefined ? a?.groups.find((g) => g.id === p.chosenGroup) : undefined;
 
   // The predicted signal under the pointer: the nearest whose lines span the pointer, within 8 px.
@@ -339,7 +343,7 @@ function Panel(p: Props) {
           onPick={(what) => p.onAdd(what as "spectrum" | "shifts" | "key", [lo, hi])}>
           {local("Zur Zeichnung hinzufügen","Add to drawing")}
         </Pick>
-        <button className="spectrum-button" onClick={() => p.onCopy(text)} disabled={!text} data-tip={local("Charakterisierungszeile kopieren","Copy the characterisation line")}><CopySimple size={16} /> {local("Kopieren","Copy")}</button>
+        <button className="spectrum-button" onClick={() => p.onCopy(copied)} disabled={!text} data-tip={local("Charakterisierungszeile kopieren","Copy the characterisation line")}><CopySimple size={16} /> {local("Kopieren","Copy")}</button>
         {m && <button className="spectrum-button" onClick={p.onRemove} data-tip="Remove the measured spectrum from the drawing" aria-label="Remove measured spectrum"><Trash size={16} /></button>}
       </div>
       <div className="spectrum-body">
@@ -542,7 +546,7 @@ function Panel(p: Props) {
                         </>
                       ) : <td className="num">{s.nuclei}</td>}
                       <td>{s.level} {s.level === 1 ? "sphere" : "spheres"} matched, {s.based} measured in {s.solvent ?? "any solvent"}, ±{s.sd.toFixed(NUCLEI[nucleus!].decimals)}</td>
-                      <td><span className={`quality ${q}`}>{q[0].toUpperCase() + q.slice(1)}</span></td>
+                      <td>{unresolved(s) ? <span className="quality rough">{local("Nicht aufgelöst","Unresolved")}</span> : <span className={`quality ${q}`}>{({ good: local("Gut","Good"), medium: local("Mittel","Medium"), rough: local("Grob","Rough") })[q]}</span>}</td>
                     </tr>
                   );
                 })}
@@ -554,6 +558,8 @@ function Panel(p: Props) {
       })()}
       <footer className="spectrum-foot">
         <p className="spectrum-text">{text}</p>
+        {warnings.length > 0 && <p className="spectrum-caveats" role="note">{warnings.join(" ")}</p>}
+        {showP && !p.noStructure && !p.prediction && p.refusal && <p className="spectrum-caveats" role="status">{p.refusal}</p>}
         {showP && <span className="spectrum-credit" data-tip={NOTICE}>nmrshiftdb2</span>}
       </footer>
       {/* Last in the tab order (B1.14), at the top right of the header. */}

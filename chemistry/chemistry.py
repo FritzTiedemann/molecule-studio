@@ -699,7 +699,7 @@ def conformer(g):
     import conformer_wedges
     if any(b.get('kind','covalent')!='covalent' for b in g.get('bonds',[])):raise ValueError(tr('Dieses 3D-Verfahren unterstützt kovalente Moleküle. Koordinationskomplexe und Kontaktverbände können in 2D gezeichnet und exportiert werden; für ihre Geometrie ist ein geeignetes Metall-/Wechselwirkungsmodell nötig.','This 3D method supports covalent molecules. Coordination complexes and contact assemblies can be drawn and exported in 2D; their geometry needs a suitable metal/interaction model.'))
     m=from_graph(g)
-    if len(Chem.GetMolFrags(m))!=1:raise ValueError(tr('3D wird für einen zusammenhängenden Bestandteil berechnet. Unter „Bestandteile anzeigen / bereinigen“ zuerst das gewünschte Molekül auswählen. Eine zufällige Anordnung getrennter Moleküle wäre keine berechnete Komplexstruktur.','3D is calculated for one connected part. Under “Show / clean up parts”, choose the molecule you want first. A random arrangement of separate molecules would not be a calculated complex structure.'))
+    if len(Chem.GetMolFrags(m))!=1:raise ValueError(tr('3D wird für einen zusammenhängenden Bestandteil berechnet. Den gewünschten Teil zuerst in ein eigenes Molekül kopieren. Eine zufällige Anordnung getrennter Moleküle wäre keine berechnete Komplexstruktur.','3D is calculated for one connected part. Copy the part you want into a molecule of its own first. A random arrangement of separate molecules would not be a calculated complex structure.'))
     identity=name_identity(m)
     wedges,unresolved=conformer_wedges.constraints(m,g)
     m=Chem.AddHs(m);p=AllChem.ETKDGv3();p.randomSeed=42;p.maxIterations=1200;p.enforceChirality=True

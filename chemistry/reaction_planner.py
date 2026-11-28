@@ -5,7 +5,7 @@ families share one bounded pool. Only fully forward-applied and independently
 checked elementary recipes are returned as detailed mechanisms.
 """
 import collections
-from i18n import tr
+from i18n import tr, localize
 import copy
 import hashlib
 import itertools
@@ -18,6 +18,7 @@ from reaction_catalog import RULES
 from retrosynthesis import identity
 
 COMMON_NAMES={'O=S=O':'Schwefeldioxid','O=S(=O)(Cl)Cl':'Sulfurylchlorid','O=S(Cl)Cl':'Thionylchlorid','C1CCCCC1':'Cyclohexan','ClC1CCCCC1':'Chlorcyclohexan','ClCl':'Chlor','BrBr':'Brom','C':'Methan','CC':'Ethan','CCC':'Propan','CCCC':'Butan','CCCO':'Propan-1-ol','CCCCO':'Butan-1-ol','CCCCCO':'Pentan-1-ol','CCCCl':'1-Chlorpropan','CCCBr':'1-Brompropan','CCCI':'1-Iodpropan','[SH-]':'Hydrogensulfidion'}
+SOLVENTS = {'O', 'CO', 'CCO'}
 SPECTATORS = {'[Na+]', '[K+]', '[Li+]', '[Cs+]', '[Ca+2]', '[Mg+2]'}
 ACID = {'fischer', 'hydration', 'acetal', 'imine', 'enamine', 'alcohol_halide', 'alcohol_sn1', 'ether_cleavage'}
 BASE = {'e2', 'saponification', 'amide_hydrolysis', 'thioester_hydrolysis', 'enolate', 'aldol', 'aldol_condensation', 'michael', 'claisen'}
@@ -39,6 +40,45 @@ def constitution(m):
     m = Chem.Mol(m)
     Chem.RemoveStereochemistry(m)
     return identity(m)
+
+
+def mirror(smiles):
+    """The enantiomer of a stereo identity (every tetrahedral centre inverted)."""
+    m = Chem.MolFromSmiles(smiles)
+    if m is None:
+        return smiles
+    for a in m.GetAtoms():
+        if a.GetChiralTag() in (Chem.ChiralType.CHI_TETRAHEDRAL_CW, Chem.ChiralType.CHI_TETRAHEDRAL_CCW):
+            a.InvertChirality()
+    return identity(m)
+
+
+_NEUTRAL = {}
+
+
+def charged(smiles):
+    m = Chem.MolFromSmiles(smiles)
+    return m is not None and any(a.GetFormalCharge() for a in m.GetAtoms())
+
+
+def worked_up(smiles):
+    """A predicted species as the drawn product may show it after workup: a charged species in its neutral form, a
+    neutral one as it is (a neutral imidic acid is not its amide: only an ion is worked up)."""
+    return neutral(smiles) if charged(smiles) else smiles
+
+
+def neutral(smiles):
+    """A species in its neutral, canonical tautomer form: an enolate and its β-keto ester, Br⁻ and HBr, H₃O⁺ and water,
+    triethylammonium and triethylamine are the same here (audit F10: the product after the usual workup)."""
+    if smiles not in _NEUTRAL:
+        from rdkit.Chem.MolStandardize import rdMolStandardize
+        m = Chem.MolFromSmiles(smiles)
+        try:
+            m = rdMolStandardize.TautomerEnumerator().Canonicalize(rdMolStandardize.Uncharger().uncharge(m))
+            _NEUTRAL[smiles] = identity(m)
+        except Exception:
+            _NEUTRAL[smiles] = smiles
+    return _NEUTRAL[smiles]
 
 
 def counter(rows, core, stereo=True):
@@ -252,6 +292,7 @@ def complete(core, req):
     agents = [r for r in agents if r not in spectators]
     target = counter(products, core)
     coarse_target = counter(products, core, False)
+    neutral_target = collections.Counter({neutral(k): n for k, n in coarse_target.items()})
     molecules = [core.from_graph(r['graph']) for r in products]
     main_targets = {identity(m) for m in molecules if any(a.GetAtomicNum() == 6 for a in m.GetAtoms())}
     neural = []
@@ -299,6 +340,7 @@ def complete(core, req):
     candidates = []
     rejected = collections.Counter()
     signatures = set()
+    stereo_only = []  # rules whose product has the drawn constitution but a different configuration
     attempts = 0
     complete_search = True
 
@@ -314,7 +356,66 @@ def complete(core, req):
                 predicted[r['_identity']] -= 1
                 if not predicted[r['_identity']]:
                     del predicted[r['_identity']]
+        # A target drawn without stereo also matches a product with configuration (anti addition gives one).
+        flat = {}
+        for key in predicted:
+            if key not in target:
+                plain = Chem.MolFromSmiles(key)
+                plain = constitution(plain) if plain is not None else key
+                if plain in target:
+                    flat[key] = plain
+        if flat:
+            predicted = collections.Counter({flat.get(k, k): n for k, n in predicted.items()})
+        # From achiral starting materials a new stereocentre pair forms as a racemate: the drawn enantiomer of the
+        # product counts as well (audit F01: trans-1,2-dibromocyclohexane drawn as (R,R) or (S,S)).
+        if target-predicted and not any(Chem.FindMolChiralCenters(core.from_graph(r['graph']), includeUnassigned=False) for r in inputs):
+            mirrored = collections.Counter({mirror(s): n for s, n in predicted.items()})
+            if not target-mirrored:
+                predicted = mirrored
+        # A rule that leaves E/Z or R/S open (no stereo in its product) does not contradict a drawn configuration: the
+        # product counts, with the configuration marked as not determined (Heck with the E alkene drawn).
+        open_stereo = []
         if target-predicted:
+            plain = {}
+            for k in target:
+                m = Chem.MolFromSmiles(k)
+                if m is not None:
+                    plain.setdefault(constitution(m), k)
+            mapped = collections.Counter()
+            for k, n in predicted.items():
+                m = Chem.MolFromSmiles(k)
+                drawn = None
+                if k not in target and m is not None and not any(ch in k for ch in '@/\\'):
+                    drawn = plain.get(constitution(m))
+                if drawn and drawn != k:
+                    open_stereo.append(drawn)
+                mapped[drawn or k] += n
+            predicted = mapped
+        # Audit F10: the rule may end at another protonation state or ion form than the drawn product (Claisen at the
+        # enolate, E1 and Sonogashira with Br⁻ and the ammonium ion instead of HBr). Accepted, said as a workup note.
+        workup = []
+        if target-predicted:
+            forms = {neutral(k): k for k in target}
+            forms.update({k: k for k in target})
+            mapped = collections.Counter()
+            for k, n in predicted.items():
+                drawn = k if k in target else forms.get(worked_up(k))
+                if drawn and drawn != k:
+                    workup.append((k, drawn))
+                mapped[drawn or k] += n
+            if not target-mapped:
+                predicted = mapped
+            else:
+                workup = []
+        if target-predicted:
+            def flat_counter(c):
+                out = collections.Counter()
+                for k, n in c.items():
+                    m = Chem.MolFromSmiles(k)
+                    out[constitution(m) if m is not None else k] += n
+                return out
+            if not flat_counter(target)-flat_counter(predicted):
+                stereo_only.append(label)
             return
         missing = []
         for i, r in enumerate(inputs):
@@ -331,12 +432,20 @@ def complete(core, req):
         if any(r['_virtual'] and r['_identity']=='[H-]' for r in inputs):assumptions+=tr(' Hydrid ist hier ein formales Äquivalent; konkretes Reduktionsmittel und Aufarbeitung sind noch offen.',' Hydride is a formal equivalent here; the actual reducing agent and work-up are still open.')
         if spectators:
             assumptions += tr(' Nettoionische Darstellung; Gegenionen bleiben Zuschauer: ',' Net ionic representation; counter-ions remain spectators: ')+', '.join(r.get('name', '') for r in spectators)+'.'
+        if open_stereo:
+            assumptions += tr(' Die gezeichnete Konfiguration (E/Z oder R/S) legt diese Regel nicht fest; sie ist nicht geprüft.',' This rule does not determine the drawn configuration (E/Z or R/S); it is not checked.')
+        if workup:
+            assumptions += tr(' Abgleich nach Aufarbeitung: Der Regelweg endet bei ',' Matched after workup: the rule route ends at ')+', '.join(sorted({a for a, _ in workup}))+tr('; gezeichnet ist die neutrale Form ','; the neutral form is drawn ')+', '.join(sorted({b for _, b in workup}))+tr(' (z. B. nach saurer Aufarbeitung oder als Säure statt Ion).',' (e.g. after acidic workup, or as the acid instead of the ion).')
         prepared = [dict(r, id='input-'+str(i), coefficient=1) for i, r in enumerate(inputs)] + copy.deepcopy(products)
-        score = (80 if electronic else 30)-len(missing)*5-len(extras)*2
+        # A partner made up from the target itself (e.g. the product's own anion) ranks below a reagent family such as
+        # water: otherwise "protonate the amide anion" came before the Beckmann rearrangement of the drawn oxime.
+        derived = sum(r['_virtual'] and r['_source'] == tr('Aus Zielstruktur abgeleitet','Derived from the target structure') for r in inputs)
+        score = (80 if electronic else 30)-len(missing)*5-len(extras)*2-derived*10
         candidates.append(dict(id='plan-'+str(len(candidates)), label=label, mode=data.get('mode', 'mechanism'), kind=kind,
-                               source=source, exact=not missing and not extras, preview=data, conditions=assumptions,
+                               source=source, exact=not missing and not extras and not workup, preview=data, conditions=assumptions,
+                               **({'workup': [dict(predicted=a, drawn=b) for a, b in workup]} if workup else {}),
                                missingReactants=missing, missingProducts=extras, unusedInputs=[], preparedItems=prepared,
-                               score=score, checks=dict(mandatory=True, target=True, balance=True, electrons=electronic, forward='elementary-rule', stereo=True),
+                               score=score, checks=dict(mandatory=True, target=True, balance=True, electrons=electronic, forward='elementary-rule', stereo=not open_stereo),
                                evidence=tr('Geprüfter formaler Schrittweg','Checked formal step route') if electronic else tr('Geprüfte Nettoumwandlung; Detailmechanismus fehlt','Checked net conversion; detailed mechanism missing')))
 
     import radical_mechanisms
@@ -376,17 +485,23 @@ def complete(core, req):
                 if time.monotonic()-started > budget or attempts >= 2600:
                     complete_search = False
                     break
-                if not mandatory.issubset(set(indices)) or any(indices.count(i) > 1 for i in indices if i < known):
+                # A drawn solvent (water, methanol, ethanol) may serve twice, as nucleophile and as base (SN1, E1).
+                if not mandatory.issubset(set(indices)) or any(indices.count(i) > 1 for i in indices if i < known and pool[i]['_identity'] not in SOLVENTS):
                     continue
                 # Existing identical equivalents need separate cards/factors;
                 # virtual equivalents may be proposed more than once.
                 inputs = [pool[i] for i in indices]
                 elements = collections.Counter(a.GetAtomicNum() for i in indices for a in mols[i].GetAtoms() if a.GetAtomicNum() != 1)
-                if any(elements[z] < n for z, n in target_elements.items() if z != 1) or elements[6] > target_elements[6]+4:
+                # Carbon in excess of the target: a drawn reagent (a base such as triethylamine) may stay outside the
+                # drawn products, as its ammonium ion (audit F10: Sonogashira with HBr drawn was never tried).
+                carbons = sum(a.GetAtomicNum() == 6 for i in indices if pool[i].get('role') != 'reagent' for a in mols[i].GetAtoms())
+                if any(elements[z] < n for z, n in target_elements.items() if z != 1) or carbons > target_elements[6]+4:
                     continue
                 attempts += 1
                 try:
-                    hits = any(not(coarse_target-pred) for pred in fast_outcomes(kind, inputs, mols))
+                    # Also a hit when only the protonation state or ion form differs (audit F10, see neutral()).
+                    hits = any(not(coarse_target-pred) or not(neutral_target-collections.Counter({neutral(worked_up(k)): n for k, n in pred.items()}))
+                               for pred in fast_outcomes(kind, inputs, mols))
                     if not hits:
                         continue
                     options = core.run(dict(action='mechanismOptions', kind=kind, items=inputs))['candidates']
@@ -445,6 +560,9 @@ def complete(core, req):
         if 'O=S(=O)(Cl)Cl' in given_sources:
             summary = tr('Sulfurylchlorid erkannt. ','Sulfuryl chloride recognised. ')+(tr('Der verfügbare radikalische Weg ist bei dieser Bedingungsauswahl ausgeschlossen. Unter bekannten Radikalbedingungen „Radikalisch“ oder „Offen“ wählen.','The available radical route is excluded by this choice of conditions. Under known radical conditions, choose “Radical” or “Open”.') if condition not in ('auto','radical') else tr('Der geprüfte Austausch einer C–H-Bindung gegen C–Cl erreicht das gezeichnete Ziel nicht. Struktur, Faktoren und weitere Partner prüfen.','The checked exchange of a C–H bond for C–Cl does not reach the drawn target. Check the structure, factors and further partners.'))
         status = 'unsupported'
+        if stereo_only:
+            # Audit F01 (cis counter-check): name why, instead of only "no route".
+            summary = tr('Die gezeichnete Konstitution passt zu ','The drawn constitution fits ')+'„'+localize(stereo_only[0])+'“'+tr(', die gezeichnete Stereochemie aber nicht. Diese Regel ergibt eine andere relative Konfiguration (zum Beispiel trans bei einer anti-Addition).',', but the drawn stereochemistry does not. This rule gives another relative configuration (for example trans for an anti addition).')
     if not complete_search:
         summary += tr(' Suchlimit erreicht; weitere Wege sind möglich.',' Search limit reached; further routes are possible.')
     return dict(result, status=status, summary=summary, note=tr('Formal geprüfte Hypothesen; keine berechnete Ausbeute oder experimentell bestätigte Mechanismuszuordnung. Vorläufersuche und Detailmechanismus sind getrennt bewertet.','Formally checked hypotheses; no calculated yield or experimentally confirmed mechanism assignment. Precursor search and detailed mechanism are assessed separately.'))

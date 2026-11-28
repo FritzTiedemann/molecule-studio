@@ -38,6 +38,35 @@ const pickSchema = ids => ({
   },
   required: ['rankedIds', 'reason'],
 });
+const rankSchema = ids => ({
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    rankedIds: { type: 'array', minItems: ids.length, maxItems: ids.length, items: { type: 'string', enum: ids } },
+    reason: {
+      type: 'string',
+      maxLength: 350,
+      description: tr('Kurze fachliche Begründung auf Deutsch', 'Short technical reason in English'),
+    },
+  },
+  required: ['rankedIds', 'reason'],
+});
+function rankAnswer(value, ids) {
+  if (
+    !value ||
+    Object.keys(value).sort().join() !== 'rankedIds,reason' ||
+    typeof value.reason !== 'string' ||
+    value.reason.length > 2000 ||
+    !Array.isArray(value.rankedIds) ||
+    value.rankedIds.length !== ids.length ||
+    new Set(value.rankedIds).size !== ids.length ||
+    value.rankedIds.some(id => !ids.includes(id))
+  )
+    throw Error(
+      tr('Die Rangfolge besitzt nicht das vereinbarte Format.', 'The ranking does not have the agreed format.'),
+    );
+  return value;
+}
 function judgeAnswer(value, ids) {
   if (
     !value ||
@@ -200,6 +229,9 @@ async function runAssistant({ runtime, chem, cancelChem, request }) {
         conditionsText: String(request.conditionsText || '').slice(0, 3000),
         useRetrosynthesis: true,
         seconds: 25,
+        // "Alle Suchen": the rule routes and the routes of the local reaction model, assessed together.
+        includeModel: !!request.includeModel,
+        thorough: !!request.thorough,
       });
       if (base.issues?.length || base.status === 'incomplete')
         return {
@@ -435,8 +467,38 @@ async function runAssistant({ runtime, chem, cancelChem, request }) {
             ),
         );
       }
+      // "Alle Suchen": the assistant orders the plausible routes (rules and reaction model) by how likely they are under
+      // the given conditions; the first one is shown. Without a ranking answer the order stays as it was.
+      let ranking = null;
+      if (request.includeModel && chosen.length > 1 && used < runtime.config.maxCalls && !signal.aborted) {
+        try {
+          const ids = chosen.map(c => c.id),
+            answer = await ask(
+              judge() +
+                '\nRank ALL given plausible mechanisms from most to least likely under the stated conditions. Use every id exactly once. Give one short reason for the first place.',
+              {
+                condition: request.condition || 'auto',
+                conditionsText: request.conditionsText || '',
+                responseLanguage: tr('Deutsch', 'English'),
+                targets: base.problem.targets,
+                molecules: base.moleculeContext,
+                candidates: chosen.map(c => ({ ...c.assessmentInput, assessment: c.assessment?.reason || '' })),
+              },
+              rankSchema(ids),
+              value => rankAnswer(value, ids),
+            );
+          chosen = answer.rankedIds.map(id => chosen.find(c => c.id === id));
+          ranking = { reason: answer.reason, first: chosen[0].id };
+        } catch (e) {
+          if (signal.aborted && signal.reason?.code !== 'time-limit') throw e;
+          ranking = {
+            reason: tr('Keine Rangfolge der KI: ', 'No ranking by the AI: ') + String(e.message).slice(0, 300),
+            first: null,
+          };
+        }
+      }
       const precursor = base.candidates.filter(c => c.mode === 'precursors').slice(0, 2),
-        candidates = [...chosen, ...contested, ...pending, ...precursor].slice(0, 6);
+        candidates = [...chosen, ...contested, ...pending, ...precursor].slice(0, request.includeModel ? 9 : 6);
       return {
         ...base,
         candidates,
@@ -482,6 +544,8 @@ async function runAssistant({ runtime, chem, cancelChem, request }) {
             'KI-bewertete Hypothesen; keine berechnete Aktivierungsbarriere, Ausbeute oder experimentelle Bestätigung. ',
             'AI-assessed hypotheses; no calculated activation barrier, yield or experimental confirmation. ',
           ) + note,
+        ranking,
+        modelSearch: base.modelSearch,
         assistant: {
           provider: runtime.config.mode,
           calls: used,

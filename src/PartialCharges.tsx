@@ -6,9 +6,11 @@ import { clone } from './core';
 import { Action, Field } from './App';
 import { useJob, Busy, PanelProps } from './ToolPanels';
 import { useAssistantStatus, assistantPhase } from './AISettings';
+import { covalentLimit } from './structure-limits';
 export function PartialCharges(p: PanelProps) {
   const s = useSyncExternalStore(store.subscribe, store.snapshot),
     g = store.graph!,
+    chargeLimit = covalentLimit(g, 'charges'),
     policy = g.presentation?.partialCharges || {},
     selected = s.selection.atoms,
     status = useAssistantStatus(p.onError),
@@ -125,7 +127,15 @@ export function PartialCharges(p: PanelProps) {
           'Gasteiger–Marsili: a quick charge comparison for suitable covalent structures, including all H. A model approximation; values depend on the method.',
         )}
       </p>
-      <Action disabled={calc.busy || !g.atoms.length} onClick={() => calc.run('partialCharges', { graph: clone(g) })}>
+      {chargeLimit && (
+        <p className="warning" role="note">
+          {chargeLimit}
+        </p>
+      )}
+      <Action
+        disabled={calc.busy || !g.atoms.length || !!chargeLimit}
+        onClick={() => calc.run('partialCharges', { graph: clone(g) })}
+      >
         {ui('Partialladungen berechnen', 'Calculate partial charges')}
       </Action>
       <Busy job={calc} label={ui('Partialladungen berechnen …', 'Calculating partial charges…')} />

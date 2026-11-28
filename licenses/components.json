@@ -41,7 +41,7 @@
     },
     {
       "name": "electron",
-      "version": "45.0.0",
+      "version": "45.5.0",
       "license": "MIT",
       "repository": "https://github.com/electron/electron"
     }

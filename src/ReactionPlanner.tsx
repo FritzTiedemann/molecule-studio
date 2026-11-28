@@ -30,7 +30,7 @@ import { clone, chem, StudioJoints, ChemDraw, fullSVG, StudioFlow, opts, uid } f
 import { Busy, useJob } from './ToolPanels';
 import type { PanelProps } from './ToolPanels';
 import { StructureThumb } from '@studio/octet-editor';
-import { studioToOctet, structureOnly } from './octet-exchange';
+import { studioToOctet, structureOnly, graphFrom } from './octet-exchange';
 import type { Graph } from './types';
 import { PlannerResults } from './ReactionPlannerResults';
 
@@ -67,14 +67,19 @@ function Evidence({ c }: { c: any }) {
         [ui('Ziel abgeglichen', 'Target matched'), c.target],
         [ui('Bilanz geprüft', 'Balance checked'), c.balance],
         [ui('Pfeile geprüft', 'Electron arrows checked'), c.electrons],
-        [
-          c.plausibility === 'contested'
-            ? ui('KI hat Einwände', 'AI raised concerns')
-            : c.plausibility === 'not-assessed'
-              ? ui('KI-Bewertung offen', 'AI assessment pending')
-              : ui('KI-Plausibilität bewertet', 'Plausibility assessed by AI'),
-          c.plausibility === 'model-assessed',
-        ],
+        // Only when the AI took part: a rule-based result has no plausibility of its own (it is not "pending").
+        ...(c.plausibility === undefined
+          ? []
+          : [
+              [
+                c.plausibility === 'contested'
+                  ? ui('KI hat Einwände', 'AI raised concerns')
+                  : c.plausibility === 'not-assessed'
+                    ? ui('KI-Bewertung offen', 'AI assessment pending')
+                    : ui('KI-Plausibilität bewertet', 'Plausibility assessed by AI'),
+                c.plausibility === 'model-assessed',
+              ],
+            ]),
       ].map(([label, ok]) => (
         <span key={String(label)} className={ok ? 'passed' : 'pending'}>
           {ok ? <Check size={13} /> : <span className="rp-dot" />}
@@ -113,8 +118,11 @@ export function ReactionPlanner(p: PanelProps) {
     [input, setInput] = useState(''),
     [inputMode, setInputMode] = useState<'smiles' | 'name'>('name'),
     [library, setLibrary] = useState(false),
+    [onlineLookup, setOnlineLookup] = useState(true),
     [thorough, setThorough] = useState(false),
     [modelNote, setModelNote] = useState<any>(null),
+    [modelsInstalled, setModelsInstalled] = useState(false),
+    [searchKind, setSearchKind] = useState<'rules' | 'assistant' | 'all'>('rules'),
     [loadingExample, setLoadingExample] = useState(false),
     [zoom, setZoom] = useState(1),
     [inserting, setInserting] = useState(false);
@@ -228,7 +236,11 @@ export function ReactionPlanner(p: PanelProps) {
       alive = false;
     };
   }, [data, stateIndex, step, polarity, numbers, bend, highlights]);
-  const calculate = async () => {
+  // Separate searches (user request 5.7.0): rule-based (local, no AI), with the AI assistant (LLM), with the local
+  // reaction model (FlowER, searchModel) and "all": rules, assistant and FlowER, the assistant choosing the most likely
+  // route. Before, the rule search could not be started on its own once the assistant was on.
+  const calculate = async (kind: 'rules' | 'assistant' | 'all') => {
+    setSearchKind(kind);
     setStateIndex(null);
     model.cancel();
     setModelNote(null);
@@ -239,7 +251,11 @@ export function ReactionPlanner(p: PanelProps) {
     context.current = sourceContext();
     const generation = (getReactionSession(context.current)?.generation || 0) + 1;
     saveReactionSession(context.current, { result: null, generation });
-    const value = await planner.run('assistantRun', {
+    // The rule-based search is the same one the assistant starts from (planReaction, local, no AI).
+    const local = kind === 'rules' || !assistant?.enabled;
+    const value = await planner.run(local ? 'planReaction' : 'assistantRun', {
+      ...(local ? { useRetrosynthesis: true, seconds: 25 } : {}),
+      ...(kind === 'all' && !local ? { includeModel: true, thorough } : {}),
       items: clone(items),
       condition,
       conditionsText: [
@@ -276,17 +292,38 @@ export function ReactionPlanner(p: PanelProps) {
   const add = async () => {
     if (!input.trim()) return;
     const version = ticket.current,
-      text = input.trim(),
-      value = await lookup.run(inputMode === 'smiles' ? 'import' : 'resolveName', { text, online: false });
-    if (!value || version !== ticket.current) return;
-    const rows = (Array.isArray(value) ? value : value.items || value.results || [value]).filter((r: any) => r.graph);
+      text = input.trim();
+    const found = (value: any) =>
+      value ? (Array.isArray(value) ? value : value.items || value.results || [value]).filter((r: any) => r.graph) : [];
+    // Names as the search does it (audit F17): the local dictionary first, then the offline name resolver, then,
+    // when "Online" is on, the online name search. Before, only the offline resolver was asked.
+    let rows: any[] = [];
+    if (inputMode === 'smiles') rows = found(await lookup.run('import', { text }));
+    else {
+      try {
+        const drawing = await p.octet?.current?.lookupStructure(text);
+        if (drawing?.atoms?.length) rows = [{ graph: graphFrom(drawing), name: text }];
+      } catch {
+        // not in the dictionary
+      }
+      if (!rows.length)
+        rows = found(await lookup.run('resolveName', { text, online: false }, onlineLookup ? () => {} : p.onError));
+      if (!rows.length && onlineLookup && version === ticket.current)
+        rows = found(await lookup.run('resolveName', { text, online: true }));
+    }
+    if (version !== ticket.current) return;
     if (!rows.length) {
       p.onError(
         Error(
-          ui(
-            'Kein lokaler Strukturtreffer. Anderen Namen oder SMILES verwenden.',
-            'No local structure match. Try another name or SMILES.',
-          ),
+          onlineLookup || inputMode === 'smiles'
+            ? ui(
+                'Kein Strukturtreffer. Anderen Namen oder SMILES verwenden.',
+                'No structure match. Try another name or SMILES.',
+              )
+            : ui(
+                'Kein lokaler Strukturtreffer. „Online suchen“ einschalten oder SMILES verwenden.',
+                'No local structure match. Turn on “Search online” or use SMILES.',
+              ),
         ),
       );
       return;
@@ -334,33 +371,38 @@ export function ReactionPlanner(p: PanelProps) {
     setStateIndex(null);
     setModelNote(null);
   };
+  // The search with the local reaction model is offered once the AI reaction models are installed (audit F15).
+  useEffect(() => {
+    let alive = true;
+    window.studio
+      .mlStatus()
+      .then((s: any) => alive && setModelsInstalled(!!s?.installed))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
   const searchModel = async () => {
-    if (result && (context.current.documentId !== store.state.documentId || !sourceMatches(context.current))) {
-      p.onError(
-        Error(
-          ui(
-            'Das Quelldokument wurde verändert. Bitte neu berechnen.',
-            'The source document has changed. Please calculate again.',
-          ),
-        ),
-      );
-      return;
-    }
-    const version = ticket.current,
-      selected = clone(
-        candidate || {
-          preparedItems: items,
-          missingReactants: [],
-          conditions: ui('Bedingungen durch das Modell nicht bestimmt.', 'Conditions not determined by the model.'),
-        },
-      );
+    setStateIndex(null);
+    planner.cancel();
+    setFigure(null);
+    setResult(null);
+    const version = ++ticket.current,
+      selected = {
+        preparedItems: clone(items),
+        missingReactants: [],
+        conditions: ui('Bedingungen durch das Modell nicht bestimmt.', 'Conditions not determined by the model.'),
+      };
     source.current = { id: store.state.documentId, revision: store.state.revision };
+    context.current = sourceContext();
+    const generation = (getReactionSession(context.current)?.generation || 0) + 1;
+    saveReactionSession(context.current, { result: null, generation });
     setModelNote(null);
     const value = await model.run('exploreReaction', { items: selected.preparedItems, thorough });
-    if (!value || version !== ticket.current) return;
+    if (!value || version !== ticket.current || getReactionSession(context.current)?.generation !== generation) return;
     setModelNote(value);
-    if (value.candidates?.length) {
-      const additions = value.candidates.map((c: any) => ({
+    {
+      const additions = (value.candidates || []).map((c: any) => ({
         ...c,
         id: 'model-' + uid(),
         checks: {
@@ -375,10 +417,37 @@ export function ReactionPlanner(p: PanelProps) {
         missingReactants: selected.missingReactants,
         conditions: selected.conditions,
       }));
-      setResult((old: any) => ({ ...old, candidates: [...(old?.candidates || []), ...additions] }));
-      setChoice(candidates.length);
+      const next = {
+        status: additions.length ? 'matched' : 'unsupported',
+        summary: value.summary,
+        candidates: additions,
+      };
+      saveReactionSession(context.current, { result: next, choice: 0, step: 0 });
+      setResult(next);
+      setChoice(0);
       setStep(0);
     }
+  };
+  // A mechanism scene with its highlights on its atoms and bonds, when highlights are on.
+  const withHighlights = (scene: any) =>
+    keepShownMaps(
+      highlights
+        ? (window as any).StudioMechanismHighlights.decorate({ ...scene, showMechanismHighlights: true })
+        : scene,
+    );
+  // The drawing editor shows every atom map number it gets (blue numbers on the inserted mechanism, user report
+  // 5.7.0). Only the numbers the preview shows go into the scheme: none when "Atomnummern" is off, else the reactive
+  // ones or all, as chosen. Arrows and highlights refer to atom ids, not to map numbers.
+  const keepShownMaps = (scene: any) => {
+    const shown = !scene.showAtomMaps
+      ? new Set<number>()
+      : scene.atomMapScope === 'reactive'
+        ? new Set<number>(scene.mechanism?.reactiveMaps || [])
+        : null;
+    if (shown)
+      for (const o of scene.objects || [])
+        for (const a of o.graph?.atoms || []) if (a.atomMap && !shown.has(a.atomMap)) delete a.atomMap;
+    return scene;
   };
   const insertHere = async (complete: boolean) => {
     if (!data || !figure || inserting || !store.reaction) return;
@@ -407,10 +476,12 @@ export function ReactionPlanner(p: PanelProps) {
       if (!parts.length) return;
       const prepared = [];
       for (const part of parts) {
-        const next = mechanismView.instantiate(part);
+        const next = mechanismView.foldHydrogens(mechanismView.instantiate(part));
         await Promise.all(next.objects.filter((o: any) => o.graph).map((o: any) => window.ElectronView.ready(o.graph)));
         mechanismView.finalize(next, bend);
-        prepared.push(next);
+        // Highlights (start and end of each electron arrow) go onto the atoms and bonds themselves, so the scheme
+        // shows them as the preview does (until 5.6.8 only export applied them).
+        prepared.push(withHighlights(next));
       }
       if (!active() || !store.reaction)
         throw Error(
@@ -468,14 +539,16 @@ export function ReactionPlanner(p: PanelProps) {
       const series = uid(),
         views = overall ? ['overall'] : ['overall', ...frames.map((_: any, i: number) => i)],
         scenes = views.map((view: any) =>
-          (window as any).MechanismUI.instantiate(
-            (window as any).MechanismUI.scene(data, {
-              view,
-              polarity,
-              numbers: view === 'overall' ? false : numbers,
-              bend,
-              bondLength: store.state.length,
-            }),
+          (window as any).MechanismUI.foldHydrogens(
+            (window as any).MechanismUI.instantiate(
+              (window as any).MechanismUI.scene(data, {
+                view,
+                polarity,
+                numbers: view === 'overall' ? false : numbers,
+                bend,
+                bondLength: store.state.length,
+              }),
+            ),
           ),
         );
       for (const scene of scenes) {
@@ -484,6 +557,7 @@ export function ReactionPlanner(p: PanelProps) {
         );
         (window as any).MechanismUI.finalize(scene, bend);
       }
+      for (const [i, scene] of scenes.entries()) scenes[i] = withHighlights(scene);
       if (context.current.documentId !== store.state.documentId || !sourceMatches(context.current))
         throw Error(
           ui(
@@ -572,28 +646,30 @@ export function ReactionPlanner(p: PanelProps) {
       )}
     </section>
   );
-  if (!assistant?.enabled)
-    return (
-      <div className="option-column">
-        {schemaRoles}
-        {assistant && (
-          <button onClick={() => p.onNavigate('settings', { assistantFocus: true, returnToReaction: true })}>
-            {ui('Assistent in den Einstellungen einrichten', 'Set up assistant in Settings')}
-          </button>
-        )}
-      </div>
-    );
+  // Without the assistant the rule-based search runs locally (F14); the assistant only adds its own suggestions.
+  const localOnly = !assistant?.enabled,
+    ready = !working && items.some(r => r.role === 'product') && !items.some(r => !r.role);
   return (
     <div ref={container} className={'reaction-planner' + (result ? ' has-result' : '')}>
       <div className="ai-mode-line">
         <span>
-          {assistant.mode === 'local'
-            ? ui('Lokaler Reaktionsassistent · auf diesem PC', 'Local reaction assistant · on this PC')
-            : ui('Online-Reaktionsassistent · ', 'Online reaction assistant · ') + assistant.online.model}
-          {working ? ' · ' + assistantPhase(assistant) : ''}
+          {localOnly
+            ? ui(
+                'Regelbasierte Suche · lokal, ohne KI-Assistent',
+                'Rule-based search · local, without the AI assistant',
+              )
+            : assistant.mode === 'local'
+              ? ui('Lokaler Reaktionsassistent · auf diesem PC', 'Local reaction assistant · on this PC')
+              : ui('Online-Reaktionsassistent · ', 'Online reaction assistant · ') + assistant.online.model}
+          {working && !localOnly ? ' · ' + assistantPhase(assistant) : ''}
         </span>
-        <button disabled={working} onClick={() => p.onNavigate('settings', { returnToReaction: true })}>
-          {ui('Assistenteneinstellungen', 'Assistant settings')}
+        <button
+          disabled={working}
+          onClick={() => p.onNavigate('settings', { assistantFocus: localOnly, returnToReaction: true })}
+        >
+          {localOnly
+            ? ui('KI-Assistent einrichten (optional)', 'Set up AI assistant (optional)')
+            : ui('Assistenteneinstellungen', 'Assistant settings')}
         </button>
       </div>
       <div className="rp-intro">
@@ -612,7 +688,7 @@ export function ReactionPlanner(p: PanelProps) {
         </div>
         <span className="rp-local">
           <FlaskConical size={17} />
-          {assistant.mode === 'local'
+          {localOnly || assistant.mode === 'local'
             ? ui('Lokal auf deinem PC', 'On this PC')
             : ui('Gewählter Online-Anbieter', 'Selected online provider')}
         </span>
@@ -739,7 +815,7 @@ export function ReactionPlanner(p: PanelProps) {
             </div>
             <input
               aria-label={ui('Weiterer Reaktionsstoff', 'Additional compound')}
-              placeholder={inputMode === 'smiles' ? 'z. B. CCO' : 'z. B. Ethanol'}
+              placeholder={inputMode === 'smiles' ? ui('z. B. CCO', 'e.g. CCO') : ui('z. B. Ethanol', 'e.g. ethanol')}
               value={input}
               onChange={e => setInput(e.target.value)}
               onKeyDown={e => {
@@ -750,6 +826,15 @@ export function ReactionPlanner(p: PanelProps) {
               <Plus size={14} />
               {ui('In Entwurf aufnehmen', 'Add to draft')}
             </button>
+            {inputMode === 'name' && (
+              <label className="check">
+                <input type="checkbox" checked={onlineLookup} onChange={e => setOnlineLookup(e.target.checked)} />
+                {ui(
+                  'Auch online suchen (PubChem), wenn lokal nichts passt',
+                  'Also search online (PubChem) when nothing matches locally',
+                )}
+              </label>
+            )}
             <Busy job={lookup} label={ui('Struktur suchen …', 'Finding structure…')} />
             <button onClick={() => setLibrary(!library)}>{ui('Aus Bibliothek wählen', 'Choose from library')}</button>
             {library && (
@@ -868,17 +953,67 @@ export function ReactionPlanner(p: PanelProps) {
               </select>
             </label>
           </details>
-          <button
-            className="primary rp-start"
-            disabled={working || !items.some(r => r.role === 'product') || items.some(r => !r.role)}
-            onClick={calculate}
-          >
-            <Search size={17} />
-            {planner.busy
-              ? ui('Vorschläge werden geprüft …', 'Checking suggestions…')
-              : ui('Mechanismus suchen', 'Find mechanism')}
-          </button>
-          <Busy job={planner} label={assistantPhase(assistant)} />
+          <div className="rp-searches">
+            <button className="primary rp-start" disabled={!ready} onClick={() => calculate('rules')}>
+              <Search size={17} />
+              {planner.busy && searchKind === 'rules'
+                ? ui('Vorschläge werden geprüft …', 'Checking suggestions…')
+                : ui('Regelbasiert suchen (ohne KI)', 'Rule-based search (no AI)')}
+            </button>
+            {!localOnly && (
+              <button className="rp-start" disabled={!ready} onClick={() => calculate('assistant')}>
+                <Search size={16} />
+                {ui('Mit KI-Assistent suchen', 'Search with the AI assistant')}
+              </button>
+            )}
+            {modelsInstalled && (
+              <button className="rp-start" disabled={!ready} onClick={searchModel}>
+                <Workflow size={16} />
+                {ui('Mit Reaktionsmodell suchen (FlowER, lokal)', 'Search with reaction model (FlowER, local)')}
+              </button>
+            )}
+            {/* Only with every AI part in place: the assistant and the installed reaction models. */}
+            {!localOnly && modelsInstalled && (
+              <button className="rp-start" disabled={!ready} onClick={() => calculate('all')}>
+                <Workflow size={16} />
+                {ui(
+                  'Alle Suchen starten, KI wählt den wahrscheinlichsten Weg',
+                  'Run all searches, AI picks the most likely route',
+                )}
+              </button>
+            )}
+            {modelsInstalled && (
+              <label className="check">
+                <input type="checkbox" checked={thorough} onChange={e => setThorough(e.target.checked)} />
+                {ui(
+                  'Reaktionsmodell gründlich (bis etwa 3 Minuten)',
+                  'Reaction model thorough (up to about 3 minutes)',
+                )}
+              </label>
+            )}
+          </div>
+          <Busy
+            job={planner}
+            label={
+              searchKind === 'rules' || localOnly
+                ? ui('Reaktionsregeln werden geprüft', 'Checking reaction rules')
+                : searchKind === 'all'
+                  ? ui('Regeln, Reaktionsmodell und KI-Assistent · ', 'Rules, reaction model and AI assistant · ') +
+                    assistantPhase(assistant)
+                  : assistantPhase(assistant)
+            }
+          />
+          <Busy
+            job={model}
+            label={ui('Das Reaktionsmodell rechnet lokal …', 'The reaction model is calculating locally…')}
+          />
+          {modelNote && !model.busy && (
+            <p className="hint">
+              {modelNote.summary}
+              {modelNote.seconds ? ' · ' + Math.round(modelNote.seconds) + ' s' : ''}
+              {modelNote.device ? ' · ' + modelNote.device : ''}
+            </p>
+          )}
           {!schemaItems.length && (
             <details className="rp-examples">
               <summary>{ui('Mit einem Beispiel ausprobieren', 'Try an example')}</summary>
@@ -902,15 +1037,21 @@ export function ReactionPlanner(p: PanelProps) {
             <h3>{candidate ? candidate.label : ui('Mechanismusvorschau', 'Mechanism preview')}</h3>
             {candidate && (
               <span className="tag">
-                {candidate.checks.electrons
-                  ? candidate.checks.plausibility === 'contested'
-                    ? ui('Formal geprüft · KI-Einwände', 'Formally checked · AI objections')
-                    : candidate.checks.plausibility === 'not-assessed'
-                      ? ui('Formal geprüft · KI offen', 'Formally checked · AI pending')
-                      : ui('Formal geprüft · KI-Hypothese', 'Formally checked · AI hypothesis')
-                  : candidate.mode === 'net'
-                    ? 'Nettoumwandlung'
-                    : ui('Vorläuferhypothese', 'Precursor hypothesis')}
+                {candidate.checks.forward === 'model'
+                  ? candidate.checks.electrons
+                    ? ui('Reaktionsmodell · Pfeile formal geprüft', 'Reaction model · arrows formally checked')
+                    : ui('Reaktionsmodell · Pfeile nicht geprüft', 'Reaction model · arrows not checked')
+                  : candidate.checks.electrons
+                    ? candidate.checks.plausibility === undefined
+                      ? ui('Formal geprüft · regelbasiert, ohne KI', 'Formally checked · rule-based, no AI')
+                      : candidate.checks.plausibility === 'contested'
+                        ? ui('Formal geprüft · KI-Einwände', 'Formally checked · AI objections')
+                        : candidate.checks.plausibility === 'not-assessed'
+                          ? ui('Formal geprüft · KI offen', 'Formally checked · AI pending')
+                          : ui('Formal geprüft · KI-Hypothese', 'Formally checked · AI hypothesis')
+                    : candidate.mode === 'net'
+                      ? ui('Nettoumwandlung · keine Einzelschritte', 'Net conversion · no individual steps')
+                      : ui('Vorläuferhypothese', 'Precursor hypothesis')}
               </span>
             )}
           </div>
@@ -925,8 +1066,8 @@ export function ReactionPlanner(p: PanelProps) {
               <p>
                 {result?.summary ||
                   ui(
-                    'Links Stoffe und Rollen prüfen und „Mechanismus suchen“ wählen. Deine Zeichnung wird während der Suche nicht verändert.',
-                    'Check substances and roles on the left and choose “Find mechanism”. Your drawing is not changed during the search.',
+                    'Links Stoffe und Rollen prüfen und eine Suche starten. Deine Zeichnung wird während der Suche nicht verändert.',
+                    'Check substances and roles on the left and start a search. Your drawing is not changed during the search.',
                   )}
               </p>
             </div>
@@ -934,6 +1075,44 @@ export function ReactionPlanner(p: PanelProps) {
           {candidate && (
             <>
               <Evidence c={candidate.checks} />
+              {result.ranking?.reason && (
+                <p className="hint rp-ranking">
+                  {result.ranking.first === candidate.id
+                    ? ui(
+                        'Von der KI als wahrscheinlichster Weg gewählt: ',
+                        'Chosen by the AI as the most likely route: ',
+                      )
+                    : ui('Rangfolge der KI: ', 'AI ranking: ')}
+                  {result.ranking.reason}
+                </p>
+              )}
+              {result.modelSearch?.summary && (
+                <p className="hint">
+                  {ui('Reaktionsmodell: ', 'Reaction model: ')}
+                  {result.modelSearch.summary}
+                  {result.modelSearch.seconds ? ' · ' + Math.round(result.modelSearch.seconds) + ' s' : ''}
+                </p>
+              )}
+              {candidate.mode === 'net' && (
+                // Audit F09: say plainly that only the net product was recognised, and how to add steps by hand.
+                <p className="hint rp-net">
+                  {ui(
+                    'Nettoprodukt erkannt, keine Formalschritte erzeugt: Für diese Umwandlung sind keine geprüften Einzelschritte hinterlegt (z. B. ein Katalysezyklus).' +
+                      ' Die Gesamtgleichung lässt sich ins Schema einfügen und dort mit Elektronenpfeilen von Hand in Schritte gliedern.',
+                    'Net product recognised, no formal steps generated: no checked individual steps are stored for this conversion (e.g. a catalytic cycle).' +
+                      ' Insert the overall equation into the scheme and divide it into steps there by hand with electron arrows.',
+                  )}
+                </p>
+              )}
+              {candidate.workup?.length > 0 && (
+                // Audit F10: the rule ends at another protonation state or ion form than the drawn product.
+                <p className="hint rp-workup">
+                  {ui(
+                    'Abgleich nach Aufarbeitung: Der Regelweg endet bei einer anderen Protonierungs- oder Ionenform als die gezeichneten Produkte (z. B. Enolat statt β-Ketoester, Br⁻ statt HBr).',
+                    'Matched after workup: the rule route ends at another protonation state or ion form than the drawn products (e.g. the enolate instead of the β-keto ester, Br⁻ instead of HBr).',
+                  )}
+                </p>
+              )}
               {result.safety?.notices?.length > 0 && (
                 <details className="reaction-input-notices">
                   <summary>{ui('Hinweise zu deinen Vorgaben', 'Notes on your inputs')}</summary>
@@ -965,7 +1144,7 @@ export function ReactionPlanner(p: PanelProps) {
                         : ui('Regeneration nicht vollständig nachgewiesen.', 'Regeneration not fully shown.')}
                     {c.participationSteps?.length > 0 && (
                       <span className="catalyst-step-links">
-                        Beteiligt in{' '}
+                        {ui('Beteiligt in', 'Involved in')}{' '}
                         {c.participationSteps.map((i: number) => (
                           <button
                             key={i}

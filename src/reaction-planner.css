@@ -277,6 +277,16 @@
   line-height: 1.4;
   min-height: 42px;
 }
+/* The searches (5.7.0): rule-based always; with the AI assistant, with the reaction model (FlowER) and "all" when
+   the assistant is on or the reaction models are installed. */
+.rp-searches {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rp-searches .check {
+  font-size: 12px;
+}
 .rp-inputs .job-status {
   font-size: 11px;
   flex-wrap: wrap;

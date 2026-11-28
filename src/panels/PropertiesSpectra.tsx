@@ -31,6 +31,10 @@ export function SpectraWorkspace(p: PanelProps) {
       p.onError(error);
     }
   };
+  const subject =
+    (store.state.editObjectId && (store.reaction?.objects.find(o => o.id === store.state.editObjectId) as any)?.name) ||
+    store.molecule?.name ||
+    label('die gewählte Struktur', 'the selected structure');
   const hasMeasured = !!store.graph?.spectra?.length || !!store.reaction?.spectra?.length;
   // Predicted nuclei (octet/src/nmr.ts NUCLEI); any other section is a measured spectrum's kind.
   const measured = section !== undefined && !['1H', '13C', '19F', '31P'].includes(section);
@@ -45,9 +49,10 @@ export function SpectraWorkspace(p: PanelProps) {
               'Für eine Vorhersage wähle eine Struktur im Schema aus und öffne Spektren erneut.',
               'To run a prediction, select a structure in the scheme and reopen Spectra.',
             )
-          : label(
-              'Die Vorhersage schätzt Signallagen und Kopplungen aus der gewählten Struktur.',
-              'The prediction estimates chemical shifts and couplings for the selected structure.',
+          : // Audit F16: name the structure, the model and where the nucleus and the reliability are chosen and shown.
+            label(
+              `Vorhersage für „${subject}“ aus Messwerten ähnlicher Atomumgebungen (NMRShiftDB2, HOSE-Codes, lokal). Den Kern oben wählen; „Signaldetails“ zeigt, wie sicher jeder Wert ist.`,
+              `Prediction for “${subject}” from measured shifts of similar atom environments (NMRShiftDB2, HOSE codes, local). Choose the nucleus above; “Details” shows how reliable each value is.`,
             )}
       </p>
       {(!measured || hasMeasured) && <EditorPane kind="spectra" section={section} register={p.setOctetPane} />}

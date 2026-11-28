@@ -46,8 +46,14 @@ const EDITOR_FORMATS: Record<string, string> = {
   generic: 'expand_generic_sdf',
 };
 
+// Configurations at a metal (cis/trans square planar, trigonal bipyramidal, octahedral) that MOL, SDF and RXN cannot
+// carry with the current runtime (the export refuses them); SMILES and the drawing formats keep them.
+const METAL_CONFIGURATIONS = new Set(['CHI_SQUAREPLANAR', 'CHI_TRIGONALBIPYRAMIDAL', 'CHI_OCTAHEDRAL']);
+
 export function ExchangePanel(p: PanelProps) {
-  const [format, setFormat] = useState(store.graph ? 'mol' : 'rxn'),
+  // Audit F07: say before choosing which formats keep the configuration, instead of failing after the choice.
+  const metalConfiguration = !!store.graph?.atoms.some(a => METAL_CONFIGURATIONS.has(a.chiral || ''));
+  const [format, setFormat] = useState(store.graph ? (metalConfiguration ? 'smi' : 'mol') : 'rxn'),
     [busy, setBusy] = useState(false),
     job = useJob(p.onError);
   const exportText = async () => {
@@ -135,8 +141,10 @@ export function ExchangePanel(p: PanelProps) {
       <div className="button-row">
         <Field label={ui('Austauschformat', 'File format')}>
           <select value={format} onChange={e => setFormat(e.target.value)}>
-            <option value="mol" disabled={!store.graph}>
-              MOL
+            <option value="mol" disabled={!store.graph || metalConfiguration}>
+              {metalConfiguration
+                ? ui('MOL · ohne Metallkonfiguration nicht möglich', 'MOL · not possible with a metal configuration')
+                : 'MOL'}
             </option>
             <option value="sdf">{ui('SDF · Projektmoleküle', 'SDF · project molecules')}</option>
             <option value="smi" disabled={!store.graph}>
@@ -164,6 +172,16 @@ export function ExchangePanel(p: PanelProps) {
         </Action>
       </div>
       <Busy job={job} />
+      {metalConfiguration && (
+        <p className="warning" role="note">
+          {ui(
+            'Diese Struktur legt die Anordnung am Metall fest (z. B. cis/trans).' +
+              ' SMILES behält sie; OCT, CDXML und CDX behalten sie, solange die Zeichnung sie zeigt (quadratisch-planar als Kreuz). MOL, SDF und RXN können sie nicht übertragen.',
+            'This structure fixes the arrangement at the metal (e.g. cis/trans).' +
+              ' SMILES keeps it; OCT, CDXML and CDX keep it as long as the drawing shows it (square planar as a cross). MOL, SDF and RXN cannot carry it.',
+          )}
+        </p>
+      )}
       <p className="hint">
         {ui(
           'Projektverlauf, Analysen und Molecule-Studio-spezifische Daten werden in der Projektdatei gespeichert.',

@@ -166,6 +166,15 @@ export function Busy({
         </span>
       )}
       <button onClick={job.cancel}>{ui('Abbrechen', 'Cancel')}</button>
+      {/* Audit F13: a long calculation says what it uses and that it can be stopped. */}
+      {elapsed >= 15 && (
+        <small className="job-elapsed-note">
+          {ui(
+            'Rechnet lokal auf diesem Rechner (Prozessor und Arbeitsspeicher); große Strukturen brauchen länger. „Abbrechen“ beendet die Rechnung sofort.',
+            'Calculating locally on this computer (processor and memory); large structures take longer. “Cancel” stops the calculation at once.',
+          )}
+        </small>
+      )}
     </div>
   ) : null;
 }

@@ -183,6 +183,22 @@ def prepare(core,req):
  import reaction_safety
  base['safety']=reaction_safety.inspect(core,req)
  base['problem']=initial;base['knowledge']=knowledge;base['context']=ep.CONTEXT+'\n\nSelected teaching notes (context, not experimental evidence):\n'+knowledge['context'];base['context']+='\nIndependent input notices: '+json.dumps(base['safety'],ensure_ascii=False);base['proposalSchema']=ep.SCHEMA
+ # "Alle Suchen": the routes of the local reaction model (FlowER) are assessed together with the rule routes, so the
+ # assistant can choose the most likely one among all of them. A failing model run only leaves a note.
+ if req.get('includeModel'):
+  import model_analysis
+  try:
+   found=model_analysis.explore(core,dict(items=original,thorough=bool(req.get('thorough'))))
+   added=[]
+   for i,m in enumerate(c for c in found['candidates'] if c.get('preview',{}).get('electronVerified')):
+    if i>=3:break
+    m.update(id='model-'+str(i),kind=m.get('kind','flower'),preparedItems=copy.deepcopy(original),missingReactants=[],checks=dict(mandatory=True,target=True,balance=True,electrons=True,stereo=False,forward='model',plausibility='pending'),evidence=tr('Weg des lokalen Reaktionsmodells; Pfeile formal geprüft','Route of the local reaction model; arrows formally checked'))
+    added.append(m)
+   base['candidates']+=added
+   base['modelSearch']=dict(summary=found.get('summary',''),seconds=found.get('seconds'),device=found.get('device'),routes=len(added))
+   if added and base.get('status') not in ('matched','ambiguous'):base['status']='ambiguous'
+  except Exception as e:
+   base['modelSearch']=dict(summary=tr('Reaktionsmodell nicht verfügbar: ','Reaction model not available: ')+str(e)[:400],routes=0)
  for c in base['candidates']:
   d=c.get('preview');summaries=[]
   if d:

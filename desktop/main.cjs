@@ -19,7 +19,6 @@ const {
 const fs = require('node:fs/promises');
 const fss = require('node:fs');
 const path = require('node:path');
-const { pathToFileURL } = require('node:url');
 const { spawn } = require('node:child_process');
 
 const { ManagedStorage } = require('./storage.cjs');
@@ -136,8 +135,12 @@ function handler(name, fn) {
   });
 }
 
+// The rule-based reaction search (planReaction) and the search with the local reaction model (exploreReaction, FlowER,
+// needs the AI reaction models package) need no assistant; only the assistant's own steps do (audit F14/F15: they
+// could not be reached without the assistant).
+const LOCAL_REACTION_ACTIONS = new Set(['planReaction', 'exploreReaction']);
 function chemistry(request) {
-  if (AI_ACTIONS.has(request?.action) && !ai?.status().enabled) {
+  if (AI_ACTIONS.has(request?.action) && !LOCAL_REACTION_ACTIONS.has(request?.action) && !ai?.status().enabled) {
     return Promise.reject(
       Error(
         local(
@@ -1120,12 +1123,23 @@ async function ready() {
 
   const appSession = session.fromPartition('studio-ui', { cache: false });
   const dist = path.join(app.getAppPath(), 'dist');
-  appSession.protocol.handle('studio', request => {
+  // The interface's own files, read directly (also from inside app.asar) and sent with their type. Before 5.7.0 they
+  // were passed on to net.fetch(file://…), which now and then failed with ERR_UNEXPECTED (-9) at start (audit S01).
+  appSession.protocol.handle('studio', async request => {
     const url = new URL(request.url);
     const rel = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
     const target = path.resolve(dist, '.' + rel);
     if (url.host !== 'app' || !target.startsWith(dist + path.sep)) return new Response('Not found', { status: 404 });
-    return net.fetch(pathToFileURL(target).href);
+    try {
+      const body = await fs.readFile(target);
+      return new Response(body, {
+        status: 200,
+        headers: { 'content-type': CONTENT_TYPES[path.extname(target).toLowerCase()] || 'application/octet-stream' },
+      });
+    } catch (error) {
+      if (error?.code !== 'ENOENT' && error?.code !== 'EISDIR') errorLog.write('studio://', error);
+      return new Response('Not found', { status: 404 });
+    }
   });
   appSession.setPermissionRequestHandler((_, __, callback) => callback(false));
 
@@ -1193,7 +1207,46 @@ async function ready() {
     }
   });
   await updateMenu();
-  await window.loadURL('studio://app/index.html');
+  await loadInterface(window);
+}
+
+/** Types of the interface's files (served by the studio:// protocol). */
+const CONTENT_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.wasm': 'application/wasm',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.ttf': 'font/ttf',
+  '.otf': 'font/otf',
+  '.txt': 'text/plain; charset=utf-8',
+  '.tsv': 'text/tab-separated-values; charset=utf-8',
+  '.map': 'application/json; charset=utf-8',
+};
+
+/** Loads the interface; a failed first load (e.g. ERR_UNEXPECTED, -9) is logged and tried once more. */
+async function loadInterface(target) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await target.loadURL('studio://app/index.html');
+      return;
+    } catch (error) {
+      errorLog.write(
+        'start',
+        `Laden der Oberfläche, Versuch ${attempt}: ${error?.code || ''} ${error?.message || error}`,
+      );
+      if (attempt >= 2 || target.isDestroyed()) throw error;
+      await new Promise(resolve => setTimeout(resolve, 400));
+    }
+  }
 }
 
 app.on('second-instance', (_event, argv) => {
@@ -1240,9 +1293,20 @@ else
     .whenReady()
     .then(ready)
     .catch(error => {
+      errorLog.write('start', error);
+      // Test runs end with the error in the log and an exit code, never with a dialog nobody can close.
+      if (process.env.MOLECULE_STUDIO_TEST) {
+        console.error('Molecule Studio konnte nicht starten: ' + (error?.stack || error));
+        app.exit(1);
+        return;
+      }
       dialog.showErrorBox(
         local('Molecule Studio konnte nicht starten', 'Molecule Studio could not start'),
-        String(error),
+        String(error) +
+          local(
+            '\n\nBitte noch einmal starten. Das Fehlerprotokoll liegt unter %APPDATA%\\Molecule Studio\\logs.',
+            '\n\nPlease start again. The error log is in %APPDATA%\\Molecule Studio\\logs.',
+          ),
       );
       app.quit();
     });
