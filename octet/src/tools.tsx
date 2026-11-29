@@ -15,7 +15,7 @@ import { columnsFor, DEFAULT_COLUMNS, Menu, menuWidth, type MenuItem } from "./M
 import { Exit, reduced, timing } from "./motion";
 import { BracketGlyph, BRACKETS, ElementGlyph, ORBITAL_GRID, OrbitalGlyph, orbitalName, SHAPE_EXTRA, SHAPE_GRID, shapeName } from "./elements";
 import { elementFacts } from "./periodic.ts";
-import { PeriodicTable } from "./PeriodicTable";
+import { TextPalette, type TextFormat, type TextTarget } from "./TextPalette";
 
 export type Tool = "select" | "bond" | "chain" | "ring" | "template" | "symbol" | "orbital" | "arrow" | "cycle" | "sequence" | "shape" | "bracket" | "tlc" | "gel" | "plasmid" | "table" | "fragment" | "massspec" | "synthesis" | "retro" | "map" | "text" | "erase";
 
@@ -477,7 +477,7 @@ export function TemplateGlyph({ mol: whole }: { mol: Mol }) {
   );
 }
 
-type PaletteProps = { editingText?:boolean; textSize?:number; onTextSize?:(size:number)=>void; onTextSymbol?:(symbol:string)=>void; schema?: boolean; language?: "de"|"en"; reactionPlus?:boolean; onReactionPlus?:(sign:"+"|"−")=>void; cancelReactionPlus?:()=>void; nativeHistory?:boolean;
+type PaletteProps = { editingText?:boolean; textTarget?:TextTarget; textSize?:number; onTextSize?:(size:number)=>void; onTextFormat?:(what:TextFormat)=>void; onTextSymbol?:(symbol:string)=>void; schema?: boolean; language?: "de"|"en"; reactionPlus?:boolean; onReactionPlus?:(sign:"+"|"−")=>void; cancelReactionPlus?:()=>void; nativeHistory?:boolean;
   tool: Tool;
   coach?: Tool; // the tool the tutorial asks for: it pulses until chosen
   variants: Variants;
@@ -584,6 +584,8 @@ export function Palette(p: PaletteProps) {
     const away = (e: PointerEvent) => {
       const at = e.target as Element;
       if (nav.current?.contains(at) || at.closest?.(".context-menu")) return;
+      // The Text tool's palette stays open while text is written and marked in the drawing (Molecule Studio).
+      if (open === "text" && at.closest?.(".octet-surface")) return;
       if (!libraryOpen || !at.closest?.(".canvas")) return setOpen(undefined);
       const up = (ev: PointerEvent) => {
         removeEventListener("pointerup", up);
@@ -591,12 +593,14 @@ export function Palette(p: PaletteProps) {
       };
       addEventListener("pointerup", up);
     };
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); setOpen(undefined); } };
+    // Escape that ends the text being typed leaves the Text tool's palette open.
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape" && !(open === "text" && (e.target as Element)?.closest?.("[contenteditable]"))) { e.preventDefault(); setOpen(undefined); } };
     addEventListener("pointerdown", away);
     addEventListener("keydown", esc);
     return () => { removeEventListener("pointerdown", away); removeEventListener("keydown", esc); };
   }, [open, libraryOpen]);
   useEffect(() => { if (open !== "arrow") setCurves(false); if (open !== "ring") setLibrary(false); }, [open]);
+  useEffect(() => { if (p.tool !== "text") setOpen((o) => (o === "text" ? undefined : o)); }, [p.tool]);
   useEffect(() => { if (arrived) { const t = setTimeout(() => setArrived(undefined), 400); return () => clearTimeout(t); } }, [arrived]);
   // Lists the user keeps in a strip: curved arrows in the Arrow strip, library templates in the Ring strip.
   const keptIn = (tool: Strip) => (tool === "arrow" ? p.curvedArrows : tool === "ring" ? p.libraryRings : []);
@@ -855,26 +859,13 @@ export function Palette(p: PaletteProps) {
             </button>
             {t.id==="text"&&open==="text"&&<div className="strip studio-text-palette" role="dialog" aria-label={p.language==="en"?"Text options":"Textoptionen"}
               ref={el=>{if(el){const end=el.closest(".octet-surface")?.getBoundingClientRect().bottom??innerHeight;const top=el.offsetParent?.getBoundingClientRect().top??0;el.style.top=Math.min(-4,end-top-el.offsetHeight-8)+"px";}}}>
-              <label><span>{p.language==="en"?"Font size for new text (pt)":"Schriftgröße für neuen Text (pt)"}</span>
-                <input key={p.textSize} type="number" min="4" max="144" step="0.5" defaultValue={p.textSize}
-                  onBlur={e=>{const n=Number(e.target.value);if(n>=4&&n<=144)p.onTextSize?.(n);else e.target.value=String(p.textSize??"");}}
-                  onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();e.currentTarget.blur();}}}/>
-              </label>
-              <span>{p.language==="en"?"Insert special character":"Sonderzeichen einfügen"}</span>
-              <div className="studio-text-symbols">
-                {Array.from("αβγδεζηθικλμνξοπρστυφχψωΑΒΓΔΘΛΞΠΣΦΨΩ°±−·×→⇌‡").map(symbol=>
-                  <button key={symbol} type="button" onPointerDown={e=>e.preventDefault()} onClick={()=>{p.onTextSymbol?.(symbol);setOpen(undefined);}}>{symbol}</button>)}
-              </div>
+              <TextPalette language={p.language} target={p.textTarget??"new"} size={p.textSize} onSize={p.onTextSize} onFormat={p.onTextFormat} onSymbol={p.onTextSymbol}/>
             </div>}
             <Exit>{group && open === t.id && (
               // The specialist tools; any can be dragged onto the toolbar.
               <Menu label="More tools" groups={[studioSpecial.map((id) => ({ key: id, name: SPECIAL_TOOLS[id].name, icon: SPECIAL_TOOLS[id].icon, checked: p.tool === id }))]}
                 columns={columnsOf("more")} onColumns={(n) => p.onStripWidth("more", menuWidth(n))}
                 onPress={(e, id) => startCarry(e, `more:${id}`)} onChoose={(id) => { if (!dragged.current) choose("more", id); }} onRelease={(id) => { if (held) choose("more", id); }} />
-            )}</Exit>
-            <Exit>{t.id === "text" && open === "text" && (
-              <PeriodicTable current={p.element} onChoose={(el) => { p.onElement(el); setOpen(undefined); }}
-                onRelease={(el) => { if (held) { p.onElement(el); setOpen(undefined); } }} />
             )}</Exit>
             <Exit>{t.id === "template" && open === "template" && (
               <LibraryPanel schema={p.schema} current={p.variants.template} mine={mine} {...own("template")}

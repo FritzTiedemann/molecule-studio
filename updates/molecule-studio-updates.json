@@ -3,6 +3,177 @@
   "product": "Molecule Studio",
   "versions": [
     {
+      "version": "5.8.1",
+      "date": "2026-11-29",
+      "notes": "- **Text-Werkzeug:** Neben der Palette erscheint wieder kein Periodensystem, sondern die Textoptionen: Schriftgröße für\n  das Textfeld, das gerade bearbeitet wird, für ausgewählte Textfelder oder für das nächste (mit − und +); Kursiv,\n  Hochgestellt, Tiefgestellt und „Normal“ für die markierten Zeichen; griechische Buchstaben und Sonderzeichen\n  (°, ±, ⇌, ‡, δ⁺ und weitere). Die Optionen bleiben offen, solange mit dem Text-Werkzeug geschrieben wird.",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "MoleculeStudio-Setup-5.8.1-x64.exe",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.8.1/MoleculeStudio-Setup-5.8.1-x64.exe",
+          "size": 670465329,
+          "sha256": "c044b78946d837828c28ab4b1c738458f84cdaf015d840e60bc59762304dcd21"
+        }
+      ],
+      "components": [
+        {
+          "id": "electron",
+          "set": "program",
+          "hash": "1b47ca03eaf786c69426482ed18aad955a94a13ba1d7172868b58ea23224784c",
+          "archive": {
+            "name": "program-electron-1b47ca03eaf7.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.7.0/program-electron-1b47ca03eaf7.zip",
+            "size": 49394813,
+            "sha256": "f229b6bf7757f39cbb192e26620ded69be3ec2ac733f401c5011f30b02516f00"
+          }
+        },
+        {
+          "id": "launcher",
+          "set": "program",
+          "hash": "db58b5b3bf78fd294ec017b1594563957a51939c1c4d4e94afe0aa6b0f5afd85",
+          "chunked": true
+        },
+        {
+          "id": "app",
+          "set": "program",
+          "hash": "f909daf24d6d6bb49abe345105d53918d206b1f33fc2190600892433a2176978",
+          "archive": {
+            "name": "program-app-f909daf24d6d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.8.1/program-app-f909daf24d6d.zip",
+            "size": 21297539,
+            "sha256": "66cb447fa7d410986edeb5c442b30ae61f3c2fe70b867fd7815f85c9714f7225"
+          }
+        },
+        {
+          "id": "chemistry",
+          "set": "program",
+          "hash": "9d58d73ba6fb295b7bf08a6046230889efef838b266b1f5a8bbc5ea2ff665e45",
+          "archive": {
+            "name": "program-chemistry-9d58d73ba6fb.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.8.0/program-chemistry-9d58d73ba6fb.zip",
+            "size": 24708830,
+            "sha256": "624e9d408e9acca2bcf2adc454e0f2e14eec93e5306369a45d51ca548e5fbda8"
+          }
+        },
+        {
+          "id": "java",
+          "set": "program",
+          "hash": "4294778e145df0c4081ef0aa2aa5cc7157ca30306bfc83c5cc15efb6d144488b",
+          "archive": {
+            "name": "program-java-4294778e145d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/program-java-4294778e145d.zip",
+            "size": 49209596,
+            "sha256": "02cac73245684a91875153944093b36c69cb25d05759f1b40fc349e2a2a12440"
+          }
+        },
+        {
+          "id": "python",
+          "set": "program",
+          "hash": "7b3dc2d9b5ff19958a957275179735321955418b19b9fe491bc61659d8a3008c",
+          "archive": {
+            "name": "program-python-7b3dc2d9b5ff.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/program-python-7b3dc2d9b5ff.zip",
+            "size": 87119909,
+            "sha256": "a9e23da01027b13e97df3fe68597d8cf3edff9de2d16ef21c308bc4548be29ff"
+          }
+        },
+        {
+          "id": "quantum",
+          "set": "program",
+          "hash": "2c93e4287d2dc58d9c1a7958f4a8d0d35cb6a8e0755838955f37eabb61c6e2c9",
+          "archive": {
+            "name": "program-quantum-2c93e4287d2d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/program-quantum-2c93e4287d2d.zip",
+            "size": 355626560,
+            "sha256": "f4bbab27b55e51a9034cd1002f127f576755e69ce6c578e43249846377e1e79b"
+          }
+        },
+        {
+          "id": "ml-meta",
+          "set": "ml",
+          "hash": "0c09a3f2896e76d6cdff3bfea127807fbfb09fbfb28dd0f68fc2d6e84fa23074",
+          "archive": {
+            "name": "ml-ml-meta-0c09a3f2896e.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-meta-0c09a3f2896e.zip",
+            "size": 14018,
+            "sha256": "1f886ec865e75e04365de8d716589cde1415d9a2e54e35c22869ba8c6532d820"
+          }
+        },
+        {
+          "id": "ml-flower",
+          "set": "ml",
+          "hash": "80008e83510f65a09bb2945bf4460e2d83cbae2e437f86259e71bb2ff96e14e6",
+          "archive": {
+            "name": "ml-ml-flower-80008e83510f.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-flower-80008e83510f.zip",
+            "size": 59389220,
+            "sha256": "2a593d214e5730d126eddef70438a1fc96da23a499a10c057a3118735d87d397"
+          }
+        },
+        {
+          "id": "ml-torch",
+          "set": "ml",
+          "hash": "0bec01ccc99ad29be383835c0b20fb867a7081796dde3c9d19709351307517a2",
+          "archive": {
+            "name": "ml-ml-torch-0bec01ccc99a.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-torch-0bec01ccc99a.zip",
+            "size": 97554857,
+            "sha256": "85ad741d9ebb284a9018ad683ca552c2ca28acdbd5eca23ecd5860d5d995653d"
+          }
+        },
+        {
+          "id": "ml-deps",
+          "set": "ml",
+          "hash": "6c0990b9e4e5022dd74f47c214025d01a8cd276f5b2e5833ccd715a1dc124e9d",
+          "archive": {
+            "name": "ml-ml-deps-6c0990b9e4e5.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-deps-6c0990b9e4e5.zip",
+            "size": 14385231,
+            "sha256": "3ee55f9520409236fe273e7b968e1e9ec57aad77f05a5e50213f76200e85ecf4"
+          }
+        },
+        {
+          "id": "ml-retro",
+          "set": "ml",
+          "hash": "17d7a84aaa381adf13db2ccc2d792a26c69a0d2c30267ae3c8c054fa0740a0d3",
+          "archive": {
+            "name": "ml-ml-retro-17d7a84aaa38.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-retro-17d7a84aaa38.zip",
+            "size": 87036194,
+            "sha256": "cc09d3c0f01716e19d9bb8f4be6f54f7f3b89d60d319229896d823fcb928ffab"
+          }
+        }
+      ],
+      "chunkPacks": [
+        {
+          "name": "program-launcher-chunks-5.8.1.bin",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.8.1/program-launcher-chunks-5.8.1.bin",
+          "size": 1048576,
+          "sha256": "72f44d1a9f8c8a303d2bd1a6db0235ba3786f4cf01ab9cf3086429972ef1b1a8",
+          "chunks": [
+            {
+              "sha256": "72f44d1a9f8c8a303d2bd1a6db0235ba3786f4cf01ab9cf3086429972ef1b1a8",
+              "size": 1048576
+            }
+          ]
+        }
+      ],
+      "manifests": {
+        "program": {
+          "name": "program-manifest-5.8.1.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.8.1/program-manifest-5.8.1.json",
+          "size": 3763108,
+          "sha256": "af75a818ba61c9a291d043d284d0cc83e5ad315c077cb65fb82e46254e811d92"
+        },
+        "ml": {
+          "name": "ml-manifest-5.8.1.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.8.1/ml-manifest-5.8.1.json",
+          "size": 803961,
+          "sha256": "6e9a34ad6c8c51d384c069dd6ea9c2e9f3c536bc8daae473978383962915139f"
+        }
+      }
+    },
+    {
       "version": "5.8.0",
       "date": "2026-11-29",
       "notes": "### Polymer-Editor (neu)\n- **Polymere als dritte Zeichnungsart** neben Molekülen und Schemata: Kunststoffe (synthetische Polymere), Peptide und\n  Proteine, DNA und RNA. Sie stehen in der Projektleiste unter „Polymere“ und lassen sich wie Zeichnungen umbenennen,\n  in Ordner verschieben, löschen und rückgängig machen. Ein neues Polymer beginnt mit einem Beispiel, leer, aus Text\n  (FASTA, HELM), aus einer Datei oder mit einer Online-Suche. Ein Dokument beschreibt ein Molekül; mehrere Einträge\n  einer Datei oder eines Texts werden mehrere Dokumente, ein Komplex aus einer Strukturdatei bleibt eines.\n- **Sequenz ohne Längengrenze:** Die Zeilen brechen nach der Fensterbreite in Zehnerblöcken um, mit der Position über\n  jedem Block und Anfang und Ende jeder Zeile. Buchstaben lassen sich nach Art färben. Jede Ansicht ist zoombar (−/+\n  oder Strg+Mausrad). Weitere Ansichten: Perlenkette, bei DNA Basensymbole (eine Leiter mit farbigen, ineinander\n  greifenden Bausteinen) und Doppelstrang, bei RNA Sekundärstruktur und Basensymbole. Gesucht wird nach Position oder\n  Motiv. „Laden“ holt eine Datei oder ein Online-Ergebnis in das offene Dokument.\n- **Kennzahlen mit Herkunft:** Summenformel, mittlere und monoisotopische Masse, Ladung bei pH 7, pI und ε₂₈₀ (mit\n  Disulfidbrücken), GC-Gehalt und eine Tm-Näherung für Oligonukleotide. Jeder Wert nennt sein Verfahren.\n- **Analyse:** Hydropathie entlang der Kette (Kyte–Doolittle, mögliche Membranhelices), Nettoladung gegen pH,\n  Zusammensetzung, GRAVY, aliphatischer Index und Aromatenanteil; bei DNA und RNA GC-Verlauf, offene Leseraster in\n  allen Rahmen und Schnittstellen von 20 gängigen Restriktionsenzymen.\n- **3D für jede Art:** DNA und RNA als idealisiertes Modell und mit allen Atomen (B-DNA bzw. A-RNA aus\n  Standardgeometrie); Proteinstrukturen mit Band, Band mit Seitenketten, Rückgrat-Spur, Stäbchen, Kugel-Stab, Kalotten\n  oder Oberfläche, gefärbt nach Sekundärstruktur, Kette, Regenbogen, Hydrophobie, Element oder Vertrauen; Kunststoffe\n  als berechnetes Kettenstück (ETKDG und MMFF94) mit farbig abgesetzten Einheiten. Jede 3D-Ansicht lässt sich als\n  Bild speichern oder kopieren; unten steht klein die Herkunft der Struktur und „Molecule Studio“. Das gilt jetzt\n  auch für die 3D-Ansicht von Molekülen.\n- **Mehrere Strukturen je Molekül als Tabs:** neue Struktur mit „+“, Umbenennen per Doppelklick, Schließen mit „×“\n  (mit Rückfrage, wenn nicht exportiert); jede Struktur als PDB- oder mmCIF-Datei exportierbar. Zwei Tabs lassen sich\n  überlagert oder nebeneinander vergleichen: RMSD, Identität, abweichende Reste rot. Auch Strukturen anderer Sequenz\n  (rechts als „Andere Sequenz“ genannt). Die Struktursuche findet in der PDB Ketten gleicher Form (TM-Score).\n- **NMR-Ensembles:** Jeder Tab zeigt genau ein Modell („Modell 1 von 30“), nicht mehr alle übereinander. Die Modelle\n  und Ketten einer Datei lassen sich mit ihrer Abweichung (RMSD) auflisten und als eigene Tabs öffnen, auch die ganze\n  Datei mit allen Ketten; die Datei liegt dabei nur einmal im Projekt. In der Struktursuche steht die eigene Struktur\n  als erster Treffer, Treffer mit mehreren Modellen lassen sich aufklappen. Im Vergleich hat jede Struktur eine eigene\n  Farbe für ihre abweichenden Stellen; deren Stäbchen lassen sich abschalten.\n- **Struktur aktualisieren:** Passt eine Struktur nach einer Sequenzänderung nicht mehr, sagt das eine Meldung; „Neu\n  berechnen“ (Vorhersage), „Neu laden“ (Datenbank) bzw. „Neu zuordnen“ (Datei) bringt sie auf den Stand.\n- **Aus Datenbanken geöffnet:** Sequenz, Form und Enden sind zunächst schreibgeschützt („Bearbeitung erlauben“).\n- **Seitenleiste:** Die Überschriften Moleküle, Schemata und Polymere sind größer und klappen ihre Zeichnungen ein;\n  eingeklappte Abschnitte und Ordner bleiben es auch nach einem Neustart.\n- **Enden in 3D:** Ein 3′-Phosphat bei DNA und RNA erscheint jetzt im 3D-Modell (bisher änderte nur das 5′-Ende etwas);\n  das Modell beschriftet die Enden mit „5′-P/OH“ und „3′-P/OH“. Die RN",

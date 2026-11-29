@@ -319,18 +319,65 @@ html[data-theme='dark'] [aria-checked='true'] > .studio-switch-track {
 .octet-surface .studio-text-palette {
   display: grid;
   gap: 9px;
-  width: 248px;
-  max-height: min(330px, 65vh);
+  width: 260px;
+  max-height: min(520px, 80vh);
   overflow: auto;
   padding: 12px;
   color: var(--ink);
 }
-.studio-text-palette label {
-  display: grid;
-  gap: 5px;
+.studio-text-target {
+  margin: 0;
+  color: var(--muted, var(--ink));
+  font-size: 12px;
+  line-height: 1.35;
 }
-.studio-text-palette input {
-  width: 84px;
+.studio-text-heading {
+  font-weight: 600;
+  font-size: 12px;
+}
+.studio-text-size {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.studio-text-size input {
+  width: 64px;
+  text-align: center;
+}
+.studio-text-size button {
+  width: 28px;
+  min-height: 26px;
+  padding: 0;
+  border-radius: 4px;
+  font-size: 15px;
+}
+.studio-text-format {
+  display: grid;
+  grid-template-columns: repeat(3, 34px) 1fr;
+  gap: 4px;
+}
+.studio-text-format button {
+  min-height: 28px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.studio-text-format i {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+}
+.studio-text-format sup,
+.studio-text-format sub {
+  font-size: 9px;
+}
+.studio-text-format button:disabled,
+.studio-text-size button:disabled {
+  opacity: 0.45;
+}
+.studio-text-format button:not(:disabled):hover,
+.studio-text-size button:not(:disabled):hover {
+  background: var(--studio-tint);
+  color: var(--studio-accent);
 }
 .studio-text-symbols {
   display: grid;

@@ -1,6 +1,6 @@
 {
   "name": "molecule-studio",
-  "version": "5.8.0",
+  "version": "5.8.1",
   "updateFeed": "https://github.com/FritzTiedemann/molecule-studio/releases/latest/download/molecule-studio-updates.json",
   "updateDownloadBase": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v{version}/",
   "updateFeedFallback": "https://molecule-studio.com/updates/molecule-studio-updates.json",

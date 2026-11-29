@@ -1,5 +1,12 @@
 # Änderungen
 
+## 5.8.1 – 29.11.2026
+
+- **Text-Werkzeug:** Neben der Palette erscheint wieder kein Periodensystem, sondern die Textoptionen: Schriftgröße für
+  das Textfeld, das gerade bearbeitet wird, für ausgewählte Textfelder oder für das nächste (mit − und +); Kursiv,
+  Hochgestellt, Tiefgestellt und „Normal“ für die markierten Zeichen; griechische Buchstaben und Sonderzeichen
+  (°, ±, ⇌, ‡, δ⁺ und weitere). Die Optionen bleiben offen, solange mit dem Text-Werkzeug geschrieben wird.
+
 ## 5.8.0 – 29.11.2026
 
 ### Polymer-Editor (neu)

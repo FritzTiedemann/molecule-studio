@@ -4552,6 +4552,13 @@ export default function Editor({studio}: {studio: import("../../src/octet-editor
     const restyled = (c: Caption): Caption => { const runs = c.runs && without(c.runs, keys); return { ...c, ...delta, ...(c.runs ? { runs: runs && styled(runs) ? runs : undefined } : {}) }; };
     set({ ...doc, captions: doc.captions?.map((c) => (picked.has(c.id) ? restyled(c) : c)) }, true);
   }
+  // What the Text tool's palette (TextPalette.tsx) works on: the text box being typed, the picked ones, or the next
+  // one; and the font size it shows for that.
+  const pickedCaptions = writing ? [] : (doc.captions ?? []).filter((c) => picked.has(c.id));
+  const textTarget = writing ? "writing" : pickedCaptions.length ? "picked" : "new";
+  const textSize = writing
+    ? ("size" in writing.style ? writing.style.size : doc.captions?.find((c) => c.id === writing.id)?.size) ?? style.captionSize
+    : (pickedCaptions.length ? pickedCaptions[0].size : textStyle.size) ?? style.captionSize;
   // Moves the selected atoms and the moving captions. A caption under a structure that is not moving comes
   // away from it and stays where it is dragged.
   function moveAll(base: Mol, d: P, captions: Map<number, P>, arrowIds = new Set<number>(), cycleIds = new Set<number>(), atoms = selection): Mol {
@@ -11079,8 +11086,13 @@ export default function Editor({studio}: {studio: import("../../src/octet-editor
           {angleFirst!==undefined&&<button type="button" onClick={clearAngle}>{loc("Neu auswählen","Choose again")}</button>}
         </form>;
       })()}
-      <Palette editingText={!!writing} textSize={textStyle.size??style.captionSize} onTextSize={size=>setTextStyle(t=>({...t,size}))} onTextSymbol={symbol=>{
-        if(!writing){setTool("text");nextTextSymbol.current=symbol;return;}
+      <Palette editingText={!!writing} textTarget={textTarget} textSize={textSize} onTextSize={size=>{
+        // On the text box being typed or the picked ones; with neither, on the next text box.
+        const own=size===style.captionSize?undefined:size;
+        if(writing||pickedCaptions.length)restyle(()=>({size:own}));
+        else setTextStyle(t=>({...t,size}));
+      }} onTextFormat={what=>runAction(`caption.${what}`)} onTextSymbol={symbol=>{
+        if(!writing){setTool("text");nextTextSymbol.current+=symbol;return;}
         const [start,end]=richApi.current?.range()??[writing.value.length,writing.value.length];
         const value=writing.value.slice(0,start)+symbol+writing.value.slice(end);
         const runs=writing.runs??[{text:writing.value}];
