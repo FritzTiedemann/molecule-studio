@@ -20,7 +20,7 @@
 </head>
 <body><main>
 <h1>Molecule Studio</h1>
-<p class="lead">Handbuch für Version 5.6 · Moleküle und Reaktionsschemata zeichnen, prüfen, berechnen und veröffentlichen</p>
+<p class="lead">Handbuch für Version 5.8 · Moleküle, Reaktionsschemata und Polymere zeichnen, prüfen, berechnen und veröffentlichen</p>
 
 <nav><ol>
   <li><a href="#start">Erste Schritte</a></li>
@@ -28,6 +28,7 @@
   <li><a href="#speichern">Speichern, Verlauf und Wiederherstellung</a></li>
   <li><a href="#analyse">Strukturen untersuchen</a></li>
   <li><a href="#reaktionen">Reaktionsschemata</a></li>
+  <li><a href="#polymere">Polymere, Peptide, DNA und RNA</a></li>
   <li><a href="#export">Exportieren, Kopieren und Drucken</a></li>
   <li><a href="#ki">KI-Funktionen</a></li>
   <li><a href="#tasten">Tastenkürzel</a></li>
@@ -35,7 +36,7 @@
 </ol></nav>
 
 <h2 id="start">1. Erste Schritte</h2>
-<p>Nach dem Start ist ein neues Projekt mit einem leeren Molekül geöffnet. Links steht die <b>Projektleiste</b> mit Molekülen, Schemata und Ordnern. In der Mitte liegt die <b>Zeichenfläche</b> mit der Werkzeugpalette. Oben findest du Suche, Elemente, Strukturfunktionen, 3D und Spektren. Die <b>Statusleiste</b> unten zeigt Speicherstand, Summenformel, Molmasse und das Ergebnis der Strukturprüfung.</p>
+<p>Nach dem Start ist ein neues Projekt mit einem leeren Molekül geöffnet. Links steht die <b>Projektleiste</b> mit Molekülen, Schemata, Polymeren und Ordnern; ein Klick auf eine der Überschriften klappt ihre Zeichnungen ein (die Zahl daneben nennt, wie viele es sind) und wieder aus. Eingeklappte Abschnitte und Ordner bleiben es auch nach einem Neustart. In der Mitte liegt die <b>Zeichenfläche</b> mit der Werkzeugpalette. Oben findest du Suche, Elemente, Strukturfunktionen, 3D und Spektren. Die <b>Statusleiste</b> unten zeigt Speicherstand, Summenformel, Molmasse und das Ergebnis der Strukturprüfung.</p>
 <ul>
   <li><b>Projekt öffnen:</b> <kbd>Strg</kbd>+<kbd>O</kbd> oder <i>Speichern ▾ → Zuletzt geöffnet</i>. Ein Doppelklick auf eine <code>.molstudio</code>-Datei öffnet sie ebenfalls.</li>
   <li><b>Neues Projekt:</b> <kbd>Strg</kbd>+<kbd>N</kbd>. Bei ungespeicherten Änderungen fragt das Programm, ob gespeichert oder verworfen werden soll.</li>
@@ -74,7 +75,110 @@
 <h2 id="reaktionen">5. Reaktionsschemata</h2>
 <p>Ein Schema enthält Strukturkopien, Pfeile, Plus-Zeichen, Texte und Bedingungen. Der Knopf <i>Reaktion</i> öffnet die Reiter Reaktion und Mechanismus (Rollen wie Edukt, Produkt, Reagenz, Katalysator; mit KI auch Mechanismus und Vorhersage), Bilanz, Mengen und Ausbeute sowie Atomzuordnung. <i>Analyse</i> untersucht im Schema die markierte Struktur; ist keine markiert, wählst du sie aus einer Liste. Anordnen und Schema-Layouts stehen unter <i>Zeichnung</i>. Elektronenpfeile docken an Atome und Bindungen an. <kbd>Umschalt</kbd> pausiert das Andocken.</p>
 
-<h2 id="export">6. Exportieren, Kopieren und Drucken</h2>
+<h2 id="polymere">6. Polymere, Peptide, DNA und RNA</h2>
+<p>Neben Molekülen und Schemata gibt es Polymere als dritte Art. In der Projektleiste unter <i>Polymere</i> auf „+“
+klicken und die Art wählen: Kunststoff (synthetisches Polymer), Peptid/Protein, DNA oder RNA. Anfangen lässt sich mit
+einem Beispiel, leer, aus Text (FASTA, HELM oder Buchstaben), aus einer Datei (Struktur oder Sequenz) oder mit einer
+Online-Suche. Ein Dokument beschreibt <b>ein</b> Molekül: Mehrere Einträge eines FASTA-Texts werden mehrere Dokumente.
+Ein Komplex aus einer Strukturdatei (z. B. Hämoglobin mit vier Untereinheiten) bleibt ein Molekül; jede Untereinheit
+lässt sich als eigenes Dokument anlegen.</p>
+<ul>
+  <li><b>Sequenz:</b> In der Sequenz tippen, mit <kbd>Rücktaste</kbd>/<kbd>Entf</kbd> löschen, mit
+  <kbd>Umschalt</kbd>+Pfeil oder durch Ziehen auswählen, mit <kbd>Strg</kbd>+<kbd>V</kbd> FASTA oder HELM einfügen.
+  Die Zeilen brechen nach der Breite des Fensters um, immer in Zehnerblöcken. Über jedem Block steht seine letzte
+  Position, links der Anfang und rechts das Ende der Zeile. <i>Farbig</i> färbt Basen bzw. Aminosäuren nach ihrer Art.
+  Mit −/+ in der Werkzeugleiste oder <kbd>Strg</kbd>+Mausrad wird jede Ansicht größer oder kleiner. Es gibt keine
+  Längengrenze.</li>
+  <li><b>Ansichten:</b> <i>Perlenkette</i>; bei DNA <i>Basensymbole</i> (eine Leiter mit farbigen, ineinander
+  greifenden Bausteinen: A–T mit Spitze, G–C rund) und <i>Doppelstrang</i>; bei RNA <i>Sekundärstruktur</i> und
+  <i>Basensymbole</i>. Alle Bilder passen sich der Breite an und lassen sich zoomen; ein Klick wählt den Baustein aus.
+  Bei den Basensymbolen lässt sich wählen, wie viele Basenpaare ein Abschnitt bis zum Umbruch hat.</li>
+  <li><b>Form und Enden (links):</b> Umschalter, die sich gegenseitig ausschließen: <i>Linear</i> oder
+  <i>Zyklisch</i>/<i>Ringförmig</i>; nur eine lineare Kette hat Enden (Protein: N-Ende frei oder acetyliert, C-Ende frei
+  oder Amid; DNA/RNA: 5′- und 3′-Ende als OH oder Phosphat). Ein Ring hat keine Enden: keine Endladungen, Formel ohne
+  das Wasser der Enden; eine ringförmige DNA wird in 3D zum Ring gebogen (ab 40 Basenpaaren). Die Enden zeigen sich auch in 3D: ein 5′- bzw. 3′-Phosphat als zusätzliches Phosphat, beschriftet mit „5′-P“/„5′-OH“ und „3′-P“/„3′-OH“. Bei DNA gelten die
+  Kennzahlen für den Einzel- oder den Doppelstrang.</li>
+  <li><b>Laden:</b> „Laden ▾“ in der Werkzeugleiste holt eine Datei (PDB, mmCIF, FASTA, HELM) oder ein Online-Ergebnis
+  in das offene Dokument, auch in ein leeres. Hat es schon Inhalt, fragt das Programm vorher.</li>
+  <li><b>Eigenschaften (rechts):</b> Summenformel, mittlere und monoisotopische Masse; bei Peptiden Ladung bei pH 7,
+  pI und ε₂₈₀; bei DNA und RNA GC-Gehalt und eine Näherung der Schmelztemperatur. Jeder Wert nennt, wie er berechnet
+  wurde.</li>
+  <li><b>Analyse:</b> Bei Proteinen der Hydropathie-Verlauf nach Kyte–Doolittle (Fenster wählbar; mit Fenster 19
+  werden mögliche Membranhelices markiert), die Nettoladung gegen den pH mit pI, die Zusammensetzung als Balken, GRAVY,
+  aliphatischer Index und Aromatenanteil. Bei DNA und RNA der GC-Verlauf, offene Leseraster in allen Rahmen (als
+  Protein anlegbar) und bei DNA die Schnittstellen von 20 gängigen Restriktionsenzymen. Ein Klick in ein Diagramm oder
+  eine Zeile wählt die Stelle aus.</li>
+  <li><b>3D:</b> Jede Art hat eine 3D-Ansicht. DNA und RNA: ein idealisiertes <i>Modell</i> und <i>Alle Atome</i> der
+  idealisierten Helix (B-DNA bzw. A-RNA aus Standardgeometrie, ein Lehrmodell). Proteine: eine gemessene oder
+  vorhergesagte Struktur. Kunststoffe: ein berechnetes Kettenstück mit 5 bis 30 Einheiten, die Einheiten abwechselnd
+  gefärbt. Darstellungen sind u. a. Band, Band mit Seitenketten, Rückgrat-Spur, Stäbchen, Kugel-Stab, Kalotten und
+  Oberfläche; gefärbt wird nach Sekundärstruktur (Legende: Helix magenta, Faltblatt gelb, Schleife weiß), Kette, Regenbogen, Hydrophobie, Element oder Vertrauen (pLDDT). Die RNA-Helix ist eine Vereinfachung und entspricht nicht der Sekundärstruktur; das steht auch in der Ansicht.
+  <i>Bild</i> und das Kopiersymbol geben ein PNG; unten rechts steht klein die Herkunft der Struktur und
+  „Molecule Studio“. Kopiert und in ein Schema oder Molekül eingefügt, ist das Bild etwa fünf Sechsringe hoch, in
+  voller Auflösung. Ein Klick auf einen Baustein wählt ihn aus, ein weiterer Klick auf ihn wieder ab, Klicks auf andere
+  wählen mit aus; <i>Auswahl aufheben</i> leert die Auswahl.</li>
+  <li><b>Mehrere Strukturen (Tabs):</b> Ein Protein (auch DNA/RNA unter <i>Strukturen</i>) kann mehrere Strukturen
+  haben, je eine auf einem Tab: „+“ legt eine neue an, ein Doppelklick benennt um, „×“ schließt den Tab und löscht die
+  Struktur aus dem Projekt (wurde sie nicht exportiert, fragt das Programm vorher; Rückgängig bleibt möglich).
+  <i>Exportieren</i> speichert die Struktur als PDB- bzw. mmCIF-Datei, auch über <i>Exportieren</i> oben.
+  <i>Vergleichen</i> zeigt zwei Tabs übereinander (überlagert) oder nebeneinander (gemeinsam drehend); Reste, die
+  weiter als die gewählte Grenze (1–4 Å) auseinanderliegen oder keinen Partner haben, sind markiert – in der einen
+  Struktur karminrot, in der anderen violett, auch als Stäbchen (<i>Stäbchen der Abweichungen</i> schaltet sie ab) –,
+  dazu RMSD, Identität und die abweichenden Bereiche. Strukturen mit anderer Sequenz sind erlaubt, etwa um verschiedene Proteine zu
+  vergleichen; rechts steht dann „Andere Sequenz“. <i>Struktursuche</i> findet in der PDB Ketten gleicher Form
+  (TM-Score); die Struktur des Tabs selbst steht dabei als erster Treffer da („diese Struktur“). Für eine Struktur,
+  die nicht aus der PDB stammt, werden ihre Koordinaten an RCSB hochgeladen – das steht vorher da. Ein Treffer mit
+  mehreren Modellen (NMR) lässt sich aufklappen: jedes Modell mit seiner Abweichung (RMSD) von der Struktur im Tab;
+  ausgewählte Modelle öffnen sich als neue Tabs.</li>
+  <li><b>Modelle und Ketten:</b> Eine NMR-Messung ergibt mehrere gleich gute Strukturen (ein Ensemble). Jeder Tab zeigt
+  genau ein Modell, oben steht etwa „Modell 1 von 30“. <i>Modelle</i> bzw. <i>Ketten und Modelle</i> listet die Modelle
+  der Datei mit ihrer Abweichung vom Modell im Tab und die Ketten der Datei; ausgewählte Modelle, eine andere Kette (sie
+  wird der Kette gleicher Sequenz zugeordnet) oder die ganze Datei mit allen Ketten öffnen sich als eigene Tabs, ohne
+  dass die Datei doppelt im Projekt liegt. <i>Übrige Ketten mitzeigen</i> blendet die anderen Ketten der Datei
+  (Untereinheiten, Partner, DNA) im Tab dazu; sonst zeigt er nur die Kette dieser Sequenz.</li>
+  <li><b>Struktur aktualisieren:</b> Wird die Sequenz geändert, passt eine Struktur nicht mehr zu ihr; darüber steht
+  dann eine Meldung. <i>Neu berechnen</i> (Vorhersage mit ESMFold), <i>Neu laden</i> (PDB, AlphaFold DB) bzw.
+  <i>Neu zuordnen</i> (Datei) bringt den Tab auf den Stand der Sequenz; Name und Modell des Tabs bleiben. Eine
+  Datenbankstruktur bleibt dabei die des ursprünglichen Proteins – eine Struktur der geänderten Sequenz gibt eine
+  Vorhersage (+). Online-Vorhersagen fragen vorher, weil die Sequenz an Meta gesendet wird.</li>
+  <li><b>Aus Datenbanken geöffnet:</b> Ein Eintrag aus UniProt, der PDB, AlphaFold DB, ENA oder RNAcentral ist zunächst
+  schreibgeschützt (Sequenz, Form und Enden), damit er nicht versehentlich verändert wird; <i>Bearbeitung erlauben</i>
+  hebt das auf.</li>
+  <li><b>3D für eigene Proteine:</b> Hat ein Protein noch keine Struktur, steht an der Stelle des 3D-Fensters
+  <i>Neue Struktur erstellen</i>: <i>Struktur importieren</i> (Datei, PDB-Kennung oder UniProt-Nummer für AlphaFold;
+  ein leeres Protein übernimmt dabei die Sequenz) und drei weitere Wege:
+  (1) <i>Datenbanken durchsuchen</i> findet über die Sequenzsuche der PDB gemessene Strukturen und AlphaFold-Modelle
+  derselben oder einer ähnlichen Sequenz, gemessene zuerst, mit Identität und Abdeckung (ab 20 Aminosäuren);
+  (2) <i>Online vorhersagen</i> rechnet mit ESMFold bei Meta (bis 400 Aminosäuren); (3) <i>Lokal vorhersagen</i> rechnet
+  mit ESMFold auf diesem Rechner, wenn das Modell unter Einstellungen → KI installiert ist. Bei (1) und (2) wird die
+  Sequenz gesendet; das steht vorher da. Geht kein Weg, sagt die Ansicht, warum. Der AlphaFold Server von Google
+  DeepMind hat keine Schnittstelle für Programme; die AlphaFold-Modelle bekannter Proteine findet Weg (1).</li>
+  <li><b>Strukturdateien:</b> Eine PDB- oder mmCIF-Datei (bis 20 MB) bringt ihre Ketten aus den Resten mit, die in der
+  Struktur zu sehen sind. Fehlende Reste stehen unter <i>Herkunft</i> als Lücken, zusammen mit Methode und Auflösung.
+  Ein Klick auf das Modell wählt den Rest in der Sequenz, und eine Auswahl in der Sequenz wird im Modell
+  hervorgehoben.</li>
+  <li><b>Online suchen:</b> Ein Name (z. B. „Insulin“) oder eine Kennung: PDB (4HHB), UniProt (P69905), ENA (J01636)
+  oder RNAcentral (URS…). Die Treffer erscheinen als Karten, gemessene Strukturen zuerst; der Filter zeigt nur
+  gemessene Strukturen, Sequenzen oder Vorhersagen. Gesendet wird nur der Suchtext. Quelle, Version, Lizenz und
+  Abrufdatum stehen unter <i>Herkunft</i>.</li>
+  <li><b>Auswahl:</b> Formel und Masse eines Abschnitts, Bereich benennen, Disulfidbrücken anlegen, Gegenstrang oder
+  Übersetzung als neues Dokument. <i>Auswahl als Molekül öffnen (Kopie)</i> zeichnet die Auswahl (bis 60 Aminosäuren
+  bzw. 30 Nukleotide) mit allen Atomen als normales Molekül; das ganze Polymer wird nicht als Molekül geöffnet (bei
+  Kunststoffen ein Ausschnitt von 2 bis 12 Einheiten).</li>
+  <li><b>Kunststoffe:</b> 14 geprüfte Wiederholungseinheiten (PE, PP, PS, PVC, PTFE, PAN, PMMA, PEG, PET, PLA, PLLA,
+  PA 6, PA 6.6, PDMS) und eigene: <i>Eigene Einheit …</i> nimmt die Strukturformel als SMILES mit zwei
+  Anknüpfungspunkten <code>*</code> (Kopf und Schwanz) oder ein Monomer aus dem Projekt, dessen C=C-Doppelbindung sich
+  öffnet. Das Programm prüft die Einheit, zeigt sie und rechnet Formel und Masse. Homopolymer sowie alternierendes,
+  Block- und statistisches Copolymer; Endgruppen, n (auch aus Mn) und Taktizität; Mn, Mw und Đ aus einer Verteilung.
+  Messwerte wie Tg werden mit Verfahren und Quelle gespeichert, aber nicht berechnet.</li>
+  <li><b>Export:</b> <i>Exportieren</i> bietet die Abbildung der Ansicht (SVG, PNG, PDF, für Word/PowerPoint), die
+  Sequenz als FASTA oder HELM (vorher steht da, was das Format nicht behält) und einen Bericht der Kennzahlen.</li>
+</ul>
+<p class="note">HELM wird für Peptid-, RNA- und DNA-Ketten aus natürlichen Bausteinen gelesen, mit [ac]/[am]-Enden,
+Phosphatenden und Disulfidbrücken zwischen Cysteinen. Alles andere lehnt das Programm mit Grund ab, statt zu raten.
+Projekte mit Polymeren werden im Format 5 gespeichert; ältere Versionen öffnen sie nicht und sagen das.</p>
+
+<h2 id="export">7. Exportieren, Kopieren und Drucken</h2>
 <ul>
   <li><b>In Word oder PowerPoint einfügen:</b> Struktur auswählen, <kbd>Strg</kbd>+<kbd>C</kbd>, in Word oder PowerPoint <kbd>Strg</kbd>+<kbd>V</kbd>. Die Zeichnung erscheint als scharfe Vektorgrafik in ihrer echten Größe (wie in einer Fachzeitschrift) und lässt sich dort beliebig vergrößern. Die ganze Zeichnung kopiert im Exportbereich <i>Für Word und PowerPoint kopieren</i>. ChemDraw fügt dieselbe Auswahl als bearbeitbare Struktur ein.</li>
   <li><b>Später bearbeiten:</b> Die Abbildung trägt die Struktur in sich. Abbildung in Word anklicken, <kbd>Strg</kbd>+<kbd>C</kbd>, in Molecule Studio <kbd>Strg</kbd>+<kbd>V</kbd>: Die Struktur ist wieder bearbeitbar. Danach erneut kopieren und in Word über die alte Abbildung einfügen. Exportierte SVG-, PNG- und EMF-Dateien öffnest du über <i>Öffnen</i> ebenfalls wieder als Zeichnung.</li>
@@ -84,16 +188,17 @@
   <li><b>Drucken</b> (<kbd>Strg</kbd>+<kbd>P</kbd>): druckt die geöffnete Zeichnung über den Windows-Druckdialog.</li>
 </ul>
 
-<h2 id="ki">7. KI-Funktionen (optional)</h2>
-<p>Die KI-Funktionen bestehen aus zwei unabhängigen Teilen. Beide sind freiwillig, und ohne sie funktioniert alles andere.</p>
+<h2 id="ki">8. KI-Funktionen (optional)</h2>
+<p>Die KI-Funktionen bestehen aus drei unabhängigen Teilen. Alle sind freiwillig, und ohne sie funktioniert alles andere.</p>
 <ol>
   <li><b>KI-Reaktionsmodelle:</b> lokale Reaktionsvorhersage (FlowER, sagt Elektronenflüsse und Mechanismusschritte voraus) und Vorläufersuche (Retrosynthese). Installieren, aktualisieren und entfernen unter <i>Einstellungen → KI</i>; alternativ mit <code>MoleculeStudio-KI-Reaktionsmodelle-Setup.exe</code>.</li>
   <li><b>KI-Sprachassistent:</b> bewertet Reaktionsmechanismen im Reaktionsplaner und prüft Strukturen, Namen und Polarität. Einrichten unter <i>Einstellungen → KI</i>, entweder als lokales Modell (Download im Programm, etwa 5 GB) oder mit einem Online-Anbieter über einen eigenen API-Schlüssel.</li>
+  <li><b>Proteinstruktur-Modell (ESMFold):</b> sagt im Polymer-Editor die 3D-Struktur eines Proteins aus seiner Sequenz voraus, auf diesem Rechner und ohne Internet. Download unter <i>Einstellungen → KI</i> (etwa 8 GB, direkt aus den Originalquellen Hugging Face, PyPI und PyTorch mit festen Prüfsummen); beim Rechnen braucht es 12–16 GB Arbeitsspeicher.</li>
 </ol>
 <p>Die KI-Funktionen stehen dort, wo sie gebraucht werden: <i>Analyse → Prüfung</i>, <i>Analyse → Namen</i>, <i>Analyse → Mehr → Partialladungen</i> und <i>Reaktion → Reaktion und Mechanismus</i>. Fehlt der nötige Teil, bietet der Reiter die Einrichtung an. Downloads laufen im Hintergrund (Anzeige in der Statusleiste), abgebrochene Downloads werden fortgesetzt, und Aktualisierungen laden nur, was sich geändert hat.</p>
 <p class="note">Ein Sprachmodell ist kein Beweis chemischer Plausibilität. Vorschläge immer fachlich prüfen.</p>
 
-<h2 id="tasten">8. Tastenkürzel</h2>
+<h2 id="tasten">9. Tastenkürzel</h2>
 <table>
   <tr><td><kbd>Strg</kbd>+<kbd>N</kbd> / <kbd>O</kbd> / <kbd>S</kbd></td><td>Neues Projekt / Öffnen / Speichern</td></tr>
   <tr><td><kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>S</kbd></td><td>Speichern unter</td></tr>
@@ -119,7 +224,7 @@ Summenformel, Masse und – je nach Art – Ladung bei pH 7, pI, ε₂₈₀, GC
 Für DNA/RNA gibt es „Gegenstrang“ und „In Peptid übersetzen“. <kbd>Enter</kbd> zeichnet die Kette (bis 60 Aminosäuren
 bzw. 30 Nukleotide). Die Kennzahlen sind übliche Näherungen.</p>
 
-<h2 id="probleme">9. Wenn etwas nicht klappt</h2>
+<h2 id="probleme">10. Wenn etwas nicht klappt</h2>
 <ul>
   <li><b>„Die Datei wurde außerhalb des Programms geändert“:</b> mit <i>Speichern unter</i> als Kopie speichern und dann vergleichen.</li>
   <li><b>„Speichern fehlgeschlagen“:</b> Ist die Datei schreibgeschützt oder das Laufwerk getrennt? Deine Änderungen sind als Wiederherstellungsdaten gesichert. Speichere mit <i>Speichern unter</i> an einem anderen Ort.</li>

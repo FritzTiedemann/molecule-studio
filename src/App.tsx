@@ -17,7 +17,10 @@ import { UndoMenu } from './UndoMenu';
 import { CompactDialog } from './CompactDialog';
 import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Save, ArrowLeft, Check, AlertTriangle, Folder } from 'lucide-react';
-import { store, migrate } from './store';
+import { store, migrate, formatFor, rowsOf } from './store';
+import { PolymerEditor, type PolymerActions } from './polymer/PolymerEditor';
+import { PolymerExport } from './polymer/PolymerExport';
+import { NewPolymerDialog } from './polymer/NewPolymerDialog';
 import { chem, clone, ChemDraw, StudioPresentation, StudioJoints, uid, opts } from './core';
 import type { Graph } from './types';
 import { ToolPanel } from './ToolPanels';
@@ -94,7 +97,10 @@ export function App() {
     [drawingIssue, setDrawingIssue] = useState<string>(),
     [loadKey, setLoadKey] = useState(0),
     [editorPane, setEditorPane] = useState<EditorPaneTarget | null>(null),
-    [drawingProblems, setDrawingProblems] = useState<DrawingProblem[]>([]);
+    [drawingProblems, setDrawingProblems] = useState<DrawingProblem[]>([]),
+    [newPolymer, setNewPolymer] = useState(false);
+  // The polymer editor's commands for the shared shortcuts (copy, paste, print …), set while a polymer is open.
+  const polymerActions = useRef<PolymerActions | null>(null);
   // Widths of the side areas, set by dragging the dividers (src/Splitter.tsx), kept per computer.
   const [navWidth, setNavWidth] = useStoredWidth('studio.layout.navWidth'),
     [panelWidth, setPanelWidth] = useStoredWidth('studio.layout.panelWidth');
@@ -178,7 +184,12 @@ export function App() {
       'schema-coefficient',
     ].includes(panel),
     workbenchOpen = !!panel && !compact;
-  const sidePanel = workbenchOpen && drawingBesidePanels.has(panel) && s.document.settings.analysisSplit !== false,
+  // A polymer's export takes the whole width: its editor has three columns of its own that do not fit beside it.
+  const sidePanel =
+      workbenchOpen &&
+      drawingBesidePanels.has(panel) &&
+      s.document.settings.analysisSplit !== false &&
+      !(s.kind === 'polymer' && panel === 'export'),
     picker = panel === 'elements',
     editorVisible = !workbenchOpen || sidePanel || picker;
   useEffect(() => {
@@ -193,13 +204,11 @@ export function App() {
     };
   }, [sidePanel]);
   const graph = store.graph,
-    reaction = store.reaction,
-    current = graph
-      ? s.editObjectId
-        ? reaction?.objects.find(o => o.id === s.editObjectId)
-        : store.molecule
-      : reaction;
-  const drawing = s.kind === 'schema' ? reaction : store.molecule;
+    reaction = s.kind === 'polymer' ? undefined : store.reaction,
+    polymer = store.polymer,
+    drawn = graph ? (s.editObjectId ? reaction?.objects.find(o => o.id === s.editObjectId) : store.molecule) : reaction,
+    current = drawn || polymer;
+  const drawing = s.kind === 'schema' ? reaction : s.kind === 'molecule' ? store.molecule : undefined;
   const drawingKey = loadKey + '/' + s.projectId + '/' + s.documentId;
   const fail = useCallback((e: any) => {
     setError((e?.message || String(e)).replace(/^Error invoking remote method '[^']+': Error: /, ''));
@@ -243,6 +252,16 @@ export function App() {
       const revision = store.state.revision,
         document = clone(store.state.document),
         token = store.state.token;
+      document.formatVersion = formatFor(document);
+      if (document.attachments) {
+        const used = new Set(
+          document.projects.flatMap(p =>
+            (p.polymers || []).flatMap(x => (x.structures || []).map(c => c.attachment)).filter(Boolean),
+          ),
+        );
+        for (const key of Object.keys(document.attachments)) if (!used.has(key)) delete document.attachments[key];
+        if (!Object.keys(document.attachments).length) delete document.attachments;
+      }
       const selection = () => ({ kind: store.state.kind, id: store.state.documentId, project: store.state.projectId });
       const task = async () => {
         try {
@@ -389,12 +408,24 @@ export function App() {
     if (!at) requestAnimationFrame(() => window.dispatchEvent(new Event('studio-fit')));
   };
   const printDrawing = async () => {
-    const svg = octet.current?.picture(false);
+    const svg = polymer ? polymerActions.current?.picture() : octet.current?.picture(false);
     if (!svg) throw Error(t('Es gibt noch keine Zeichnung zum Drucken.', 'There is no drawing to print yet.'));
-    await window.studio.print({ svg, name: drawing?.name });
+    await window.studio.print({ svg, name: (drawing || polymer)?.name });
   };
   /** Edit → Copy as → Picture for Word/PowerPoint: the whole drawing, vector, at its true size. */
   const copyPicture = async () => {
+    if (polymer) {
+      const picture = polymerActions.current?.picture();
+      if (!picture) return;
+      await window.studio.clipboardWrite(figureTransfer(picture, COPY_MARGIN_PT));
+      notify(
+        t(
+          'Abbildung kopiert. In Word oder PowerPoint mit Strg+V einfügen.',
+          'Figure copied. Paste it into Word or PowerPoint with Ctrl+V.',
+        ),
+      );
+      return;
+    }
     const svg = octet.current?.picture(false);
     if (!svg || !drawing)
       throw Error(t('Es gibt noch keine Zeichnung zum Kopieren.', 'There is no drawing to copy yet.'));
@@ -443,6 +474,22 @@ export function App() {
           return;
         }
       }
+      // While a polymer is open, the shared shortcuts act on its sequence; drawing tools do not apply.
+      if (polymer && ['copy', 'paste', 'cut', 'selectAll'].includes(action)) {
+        const a = polymerActions.current;
+        if (action === 'copy') await a?.copy();
+        else if (action === 'paste') await a?.paste();
+        else if (action === 'cut') await a?.cut();
+        else a?.selectAll();
+        return;
+      }
+      if (polymer && (editorCommands.includes(action) || action === 'copyComponent'))
+        throw Error(
+          t(
+            'Diese Funktion gehört zu Zeichnungen, nicht zum Polymer-Editor.',
+            'This feature belongs to drawings, not to the polymer editor.',
+          ),
+        );
       if (action === 'closePanel') closePanel();
       else if (action === 'copyComponent') {
         const rows = store.reaction?.objects.filter(o => o.graph && store.state.selection.objects.includes(o.id)) || [];
@@ -474,8 +521,15 @@ export function App() {
       else if (action === 'aiSettings') openPanel('settings', { tab: 'assistant' });
       else if (action.startsWith('panel:')) {
         if (!current) throw Error(t('Zuerst eine Zeichnung öffnen.', 'Open a drawing first.'));
-        const name = action.slice(6),
-          reactionPanel = ['analysis', 'balance', 'amounts', 'mapping', 'cycle', 'layout'].includes(name);
+        const name = action.slice(6);
+        if (polymer && !['history', 'help', 'settings', 'export'].includes(name))
+          throw Error(
+            t(
+              'Diese Analyse gehört zu Molekülen. Für Polymere stehen die Kennzahlen rechts im Polymer-Editor.',
+              'This analysis belongs to molecules. For polymers the key figures are on the right of the polymer editor.',
+            ),
+          );
+        const reactionPanel = ['analysis', 'balance', 'amounts', 'mapping', 'cycle', 'layout'].includes(name);
         if (reactionPanel && store.graph)
           throw Error(
             t(
@@ -539,12 +593,7 @@ export function App() {
         const selected = session.selection;
         if (selected) {
           const project = store.state.document.projects.find(p => p.id === selected.project);
-          if (
-            project &&
-            (selected.kind === 'molecule' ? project.molecules : project.reactions).some(
-              (item: any) => item.id === selected.id,
-            )
-          )
+          if (project && rowsOf(project, selected.kind).some((item: any) => item.id === selected.id))
             store.select(selected.kind, selected.id, selected.project);
         }
         setBooted(true);
@@ -809,7 +858,10 @@ export function App() {
         )
           store.beginHistoryGroup();
       }}
-      onKeyUpCapture={() => store.endHistoryGroup()}
+      // Only a slider's key ends its group: the polymer editor groups typing in a row into one undo step itself.
+      onKeyUpCapture={e => {
+        if ((e.target as HTMLInputElement).type === 'range') store.endHistoryGroup();
+      }}
     >
       <AppHeader
         projectName={shownName(store.project?.name)}
@@ -871,7 +923,9 @@ export function App() {
                     ? t('Molekül im Schema', 'Structure in scheme')
                     : graph
                       ? t('Molekül', 'Molecule')
-                      : t('Reaktionsschema', 'Reaction scheme')}
+                      : polymer
+                        ? t('Polymer', 'Polymer')
+                        : t('Reaktionsschema', 'Reaction scheme')}
               </span>
             </div>
             {s.editObjectId && (
@@ -889,8 +943,8 @@ export function App() {
               <UndoMenu onError={fail} />
             </div>
           </div>
-          {current && <ChemistryBar panel={panel} drawingView={drawingView} onPanel={openPanel} runOctet={runOctet} />}
-          <DrawingModeBar mode={drawingView.mode} onDone={() => runOctet('studio_tool_select')} />
+          {drawn && <ChemistryBar panel={panel} drawingView={drawingView} onPanel={openPanel} runOctet={runOctet} />}
+          {drawn && <DrawingModeBar mode={drawingView.mode} onDone={() => runOctet('studio_tool_select')} />}
           {drawingIssue && (
             <div className="drawing-notice">
               {drawingIssue
@@ -930,8 +984,34 @@ export function App() {
                     >
                       {t('Neues Schema', 'New scheme')}
                     </button>
+                    <button onClick={() => setNewPolymer(true)}>{t('Neues Polymer', 'New polymer')}</button>
                   </div>
                 </div>
+              )}
+              {polymer && (
+                <PanelBoundary key={drawingKey} onClose={() => setLoadKey(k => k + 1)}>
+                  <PolymerEditor
+                    key={polymer.id}
+                    polymer={polymer}
+                    readonly={s.readonly}
+                    actions={polymerActions}
+                    onError={fail}
+                    onNotice={notify}
+                    onOpenMolecule={async (name, smiles) => {
+                      const r = await chem('import', { text: smiles });
+                      closePanel();
+                      store.addMolecule(name, r.graph);
+                      notify(
+                        t(
+                          'Als Molekül angelegt (eine Kopie: Änderungen daran ändern das Polymer nicht).',
+                          'Created as a molecule (a copy: editing it does not change the polymer).',
+                        ),
+                      );
+                      requestAnimationFrame(() => window.dispatchEvent(new Event('studio-fit')));
+                    }}
+                    onSettings={() => openPanel('settings', { tab: 'assistant' })}
+                  />
+                </PanelBoundary>
               )}
               {drawing && (
                 <PanelBoundary drawing key={drawingKey} onClose={() => setLoadKey(k => k + 1)}>
@@ -971,6 +1051,10 @@ export function App() {
               <CompactDialog label={panel} onClose={closePanel}>
                 <ToolPanel {...panelProps} key={panel + s.documentId} kind={panel} />
               </CompactDialog>
+            ) : panel === 'export' && polymer ? (
+              <div className="panel-surface">
+                <PolymerExport polymer={polymer} onClose={closePanel} onError={fail} onNotice={notify} />
+              </div>
             ) : panel ? (
               <div
                 className="panel-surface"
@@ -1018,6 +1102,7 @@ export function App() {
         </span>
       </footer>
       <div id="studio-octet-overlays" className="studio-octet-overlay" />
+      {newPolymer && <NewPolymerDialog onClose={() => setNewPolymer(false)} onError={fail} />}
       <UpdatePrompt booted={booted} onError={fail} onNotice={notify} beforeInstall={() => confirmUnsaved('close')} />
       <CommandPalette onPanel={name => openPanel(name)} onAction={action => menuRef.current(action)} />
     </div>

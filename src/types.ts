@@ -1,4 +1,5 @@
 import type { StudioApi, StudioEvents } from './studio-api';
+import type { Polymer } from './polymer/model';
 export type Atom = {
   id: string;
   element: string;
@@ -67,11 +68,17 @@ export type Project = {
   name: string;
   molecules: Molecule[];
   reactions: Reaction[];
+  /** Polymers, peptides, DNA and RNA (the polymer editor, since 5.8.0; format version 5 when there are any). */
+  polymers?: Polymer[];
   folders?: DrawingFolder[];
   [key: string]: any;
 };
+/** A file kept inside the project (since 5.8.0: a polymer's coordinates), stored once under its SHA-256. */
+export type Attachment = { name: string; format: string; size: number; text: string };
 export type Document = {
   formatVersion: number;
+  /** Files the project keeps, by SHA-256 (hex). Polymers refer to them; edits never copy them. */
+  attachments?: Record<string, Attachment>;
   appVersion: string;
   projects: Project[];
   templates: any[];
@@ -79,11 +86,13 @@ export type Document = {
   settings: any;
   [key: string]: any;
 };
+/** The three kinds of drawing in a project. */
+export type DrawingKind = 'molecule' | 'schema' | 'polymer';
 export type Selection = { atoms: string[]; bonds: string[]; objects: string[] };
 export type EditorState = {
   document: Document;
   projectId: string;
-  kind: 'molecule' | 'schema';
+  kind: DrawingKind;
   documentId: string;
   editObjectId?: string;
   selection: Selection;

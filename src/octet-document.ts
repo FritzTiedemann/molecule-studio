@@ -221,8 +221,14 @@ export function projectDrawing(
   source: Source,
   name: string,
 ): { value: Source; issue?: string } {
+  // A picture stays in the Octet drawing only (the program's own model has none): a drawing with nothing but pictures
+  // (a pasted 3D picture) is no error ("no editable elements") but simply nothing to take over.
   const hasInk =
-    mol.atoms.length || mol.shapes?.length || mol.arrows?.length || mol.captions?.length || mol.spectra?.length;
+    mol.atoms.length ||
+    mol.shapes?.some((s: any) => s.kind !== 'picture') ||
+    mol.arrows?.length ||
+    mol.captions?.length ||
+    mol.spectra?.length;
   if (isScene(source)) {
     try {
       const next = hasInk ? projectOctet(mol, name, identity, undefined, true) : null;

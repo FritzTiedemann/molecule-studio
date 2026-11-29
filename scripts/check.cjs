@@ -131,6 +131,8 @@ const PYTHON_QUICK = [
   'reaction_analysis_test',
   'reactions44',
   'audit570_science',
+  'polymer580_science',
+  'polymer_rework_science',
 ];
 const PYTHON_SLOW = [
   'charges415_science',

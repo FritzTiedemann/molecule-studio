@@ -88,6 +88,11 @@
   box-shadow: 0 15px 60px #15263333;
   overflow: auto;
 }
+.compact-dialog.wide {
+  width: 980px;
+  max-width: min(980px, calc(100vw - 48px));
+  height: calc(100vh - 96px);
+}
 .compact-dialog::backdrop {
   background: #15263355;
 }

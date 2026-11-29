@@ -1,0 +1,1300 @@
+/* The polymer editor (src/polymer/): palette left, views in the middle, properties right. */
+.poly-editor {
+  display: grid;
+  grid-template-columns: minmax(190px, 230px) minmax(0, 1fr) minmax(250px, 320px);
+  height: 100%;
+  min-height: 0;
+  background: var(--surface-soft);
+}
+.poly-palette,
+.poly-properties {
+  overflow: auto;
+  background: var(--surface);
+  padding: 10px 12px;
+  min-height: 0;
+}
+.poly-palette {
+  border-right: 1px solid var(--border);
+}
+.poly-properties {
+  border-left: 1px solid var(--border);
+}
+.poly-center {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.poly-block + .poly-block,
+.poly-props section + section {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.poly-block h3,
+.poly-props h3 {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.poly-props h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+.poly-codes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.poly-codes.dna,
+.poly-codes.rna {
+  grid-template-columns: repeat(5, 1fr);
+}
+.poly-codes button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 2px;
+  min-height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.poly-codes button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.poly-codes button b {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 15px;
+}
+.poly-codes button small {
+  font-size: 9.5px;
+  color: var(--muted);
+}
+.poly-strands,
+.poly-units {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 6px;
+}
+.poly-strands button,
+.poly-units button {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  text-align: left;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.poly-strands button span,
+.poly-units button span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.poly-strands button.active,
+.poly-units button.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.poly-units button b {
+  min-width: 46px;
+}
+.poly-strands small,
+.poly-units small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.poly-strand-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+.poly-editor .check {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+}
+.poly-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-wrap: wrap;
+}
+.poly-kind {
+  font-weight: 600;
+  color: var(--accent);
+}
+.poly-tabs {
+  display: flex;
+  gap: 2px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 2px;
+  background: var(--surface-soft);
+}
+.poly-tabs button {
+  border: 0;
+  background: transparent;
+  padding: 4px 10px;
+  border-radius: 5px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.poly-tabs button.active {
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border);
+  font-weight: 600;
+}
+.poly-search {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+}
+.poly-search input {
+  width: 170px;
+}
+.poly-hint,
+.poly-confirm {
+  padding: 6px 12px;
+  font-size: 13px;
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--border);
+}
+.poly-confirm {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: #fff4e0;
+}
+.poly-confirm span {
+  flex: 1;
+}
+.poly-sequence {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  background: var(--surface);
+  margin: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  position: relative;
+}
+.poly-sequence:focus-visible,
+.poly-sequence:focus {
+  border-color: var(--accent);
+}
+.poly-strand-head {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 0 14px 4px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.poly-strand-head b {
+  color: var(--ink);
+}
+.poly-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  font-family: Consolas, 'Courier New', monospace;
+  white-space: nowrap;
+  cursor: text;
+}
+.poly-row > span {
+  position: absolute;
+}
+.poly-pos {
+  left: 0;
+  text-align: right;
+  color: var(--muted);
+}
+.poly-pos.end {
+  text-align: left;
+  width: auto;
+}
+.poly-letter {
+  text-align: center;
+  color: var(--ink);
+  font-weight: 500;
+}
+.poly-ruler {
+  width: 60px;
+  text-align: right;
+  color: var(--muted);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  line-height: 1;
+  padding-top: 2px;
+}
+.poly-sel {
+  background: #cfe3ff;
+  border-radius: 2px;
+}
+[data-theme='dark'] .poly-sel {
+  background: #29466e;
+}
+.poly-caret {
+  width: 2px;
+  background: var(--accent);
+  animation: poly-blink 1s steps(1) infinite;
+}
+.poly-sequence:not(:focus) .poly-caret {
+  animation: none;
+  opacity: 0.45;
+}
+.poly-region-bar {
+  height: 3px;
+  border-radius: 1px;
+}
+.poly-empty-row {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+}
+@keyframes poly-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.poly-picture {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  margin: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+}
+.poly-picture svg {
+  display: block;
+}
+.poly-picture [data-index] {
+  cursor: pointer;
+}
+.poly-empty {
+  margin: 40px auto;
+  max-width: 360px;
+  text-align: center;
+}
+.poly-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+.poly-facts dt {
+  color: var(--muted);
+}
+.poly-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.poly-facts dd small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 11px;
+}
+.poly-note {
+  font-size: 12.5px;
+  margin: 4px 0;
+}
+.poly-note .link-button {
+  margin-left: 6px;
+}
+.poly-composition div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.poly-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0;
+}
+.poly-actions button,
+.poly-props > section > button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+}
+.poly-inline {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+.poly-inline input,
+.poly-inline select {
+  flex: 1;
+  min-width: 0;
+}
+.poly-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 4px;
+  font-size: 13px;
+}
+.poly-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 0;
+}
+.poly-list-pick {
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+.poly-list-pick:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.poly-mono {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12.5px;
+  word-break: break-all;
+}
+.poly-range {
+  font-size: 13px;
+  margin: 0 0 4px;
+}
+.poly-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.poly-unit-row {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.poly-unit-row select {
+  flex: 1;
+  min-width: 0;
+}
+.poly-unit-row input {
+  width: 72px;
+}
+.poly-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin: 6px 0;
+}
+.poly-table th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 500;
+}
+.poly-table input {
+  width: 100%;
+}
+.poly-measure {
+  display: grid;
+  grid-template-columns: 1fr 0.7fr 0.6fr auto;
+  gap: 3px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border);
+}
+.poly-measure input:nth-child(n + 4) {
+  grid-column: span 1;
+}
+.poly-new .poly-kinds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.poly-new .poly-kinds label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.poly-new .poly-kinds label.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.poly-new .poly-kinds input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+/* A ring only for keyboard focus: a clicked card is marked by its colour alone. */
+.poly-new .poly-kinds label:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.poly-new .poly-kinds.compact {
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+}
+.poly-new .poly-kinds.compact label {
+  padding: 3px 10px;
+}
+.poly-new .poly-kinds.compact small {
+  display: none;
+}
+.poly-new .poly-kinds small {
+  color: var(--muted);
+}
+.poly-new .poly-start {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+.poly-new .poly-start label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  cursor: pointer;
+}
+.poly-new .poly-start input {
+  margin: 0;
+}
+.poly-new textarea {
+  width: 100%;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12px;
+}
+.poly-export {
+  padding: 12px 16px;
+  overflow: auto;
+  height: 100%;
+}
+.poly-export .panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.poly-export section {
+  margin-top: 14px;
+}
+.poly-export-preview {
+  max-height: 340px;
+  margin: 8px 0;
+}
+/* The preview shows the whole figure, scaled down; the file keeps its full size. */
+.poly-export-preview svg {
+  max-width: 100%;
+  height: auto;
+}
+.poly-format {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 6px 0;
+}
+.poly-format button {
+  min-width: 70px;
+}
+.poly-helix {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+.poly-helix-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e4e9ee;
+  color: #1f2933;
+  font-size: 13px;
+}
+.poly-helix-info small {
+  flex-basis: 100%;
+  color: #66788a;
+}
+.poly-helix-view {
+  position: relative;
+  flex: 1;
+  min-height: 240px;
+}
+.poly-structure-input {
+  width: 100%;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12.5px;
+}
+[data-theme='dark'] .poly-confirm {
+  background: #4a3b23;
+}
+.poly-online {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.poly-examples {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  align-items: baseline;
+}
+.poly-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 240px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.poly-result-actions button {
+  padding: 2px 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.poly-results li {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.poly-results li:last-child {
+  border-bottom: 0;
+}
+.poly-results small {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.poly-result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: none;
+}
+.poly-badge {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.poly-badge.pdb {
+  background: #e8eefc;
+  color: #1d4ed8;
+}
+.poly-badge.alphafold {
+  background: #fff1d6;
+  color: #8a5a00;
+}
+.poly-legend {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+}
+.poly-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+@media (max-width: 1100px) {
+  .poly-editor {
+    grid-template-columns: 180px minmax(0, 1fr) 250px;
+  }
+}
+/* Marked regions under the sequence and cysteines in a disulfide bridge. */
+.poly-region-label {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+  padding-top: 2px;
+}
+.poly-letter.bridged {
+  color: #c2410c;
+  font-weight: 700;
+}
+[data-theme='dark'] .poly-letter.bridged {
+  color: #fb923c;
+}
+/* ——— Since the user's test of 28.11.2026 ——— */
+.poly-toolbar-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.poly-toolbar-end .poly-search {
+  margin-left: 0;
+}
+.poly-zoom {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.poly-zoom button {
+  border: 0;
+  border-radius: 0;
+  background: var(--surface);
+  padding: 4px 7px;
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  cursor: pointer;
+}
+.poly-zoom button:hover {
+  background: var(--accent-soft);
+}
+.poly-zoom-value {
+  min-width: 52px;
+  justify-content: center;
+  font-size: 12px;
+  border-left: 1px solid var(--border) !important;
+  border-right: 1px solid var(--border) !important;
+}
+.poly-colour-toggle {
+  font-size: 12.5px;
+}
+.poly-menu {
+  position: relative;
+}
+.poly-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.poly-menu-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 250px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 28px #15263322;
+}
+.poly-menu-list button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 6px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.poly-menu-list button:hover {
+  background: var(--accent-soft);
+}
+.poly-strand-row {
+  display: flex;
+  gap: 3px;
+}
+.poly-strand-row > button:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.poly-icon-button {
+  padding: 3px 6px !important;
+  flex: none;
+}
+.poly-subhead {
+  margin-top: 12px !important;
+}
+/* 3D */
+.poly-3d-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 7px 10px;
+  border-bottom: 1px solid #e4e9ee;
+  color: #1f2933;
+  font-size: 13px;
+}
+.poly-3d-kind {
+  font-weight: 600;
+}
+.poly-3d-field {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.poly-3d-field span {
+  color: #66788a;
+  font-size: 12px;
+}
+.poly-3d-actions {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.poly-3d-actions button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.poly-3d-actions button.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.poly-3d .poly-legend {
+  /* In the column of the 3D frame: as high as its line (flex-basis 100 % would take the whole height). */
+  flex: none;
+  padding: 5px 12px 0;
+  color: #1f2933;
+}
+.poly-3d-note {
+  display: block;
+  padding: 6px 12px 8px;
+  border-top: 1px solid #e4e9ee;
+  color: #66788a;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.poly-3d-message {
+  margin: 24px;
+}
+/* Finding a structure for a protein */
+.poly-finder {
+  flex: 1;
+  overflow: auto;
+  margin: 10px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.poly-finder-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.poly-finder h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+.poly-finder-card {
+  margin-top: 12px;
+  padding: 10px 14px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.poly-finder-card h4 {
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+}
+.poly-finder-card p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.poly-finder-card small.hint {
+  margin-left: 8px;
+}
+.poly-finder-hits {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.poly-finder-hits li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.poly-finder-hits li:last-child {
+  border-bottom: 0;
+}
+.poly-finder-hits li > div {
+  flex: 1;
+  min-width: 0;
+}
+.poly-finder-hits small {
+  display: block;
+  color: var(--muted);
+}
+.poly-badge.measured {
+  background: #dcfce7;
+  color: #166534;
+}
+.poly-badge.predicted {
+  background: #fff1d6;
+  color: #8a5a00;
+}
+.poly-badge.sequence {
+  background: #e8eefc;
+  color: #1d4ed8;
+}
+/* Online search in the style of the substance search */
+.poly-online .search-form input {
+  font-size: 15px;
+  padding: 8px 10px;
+}
+.poly-result-grid {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  margin-top: 10px;
+}
+.poly-result-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: center;
+}
+.poly-result-source {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.poly-result .poly-result-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.poly-result .poly-result-actions button {
+  width: 100%;
+  font-size: 12.5px;
+  padding: 4px 8px;
+}
+.poly-result.other-kind {
+  opacity: 0.65;
+}
+/* Analysis */
+.poly-analysis {
+  flex: 1;
+  overflow: auto;
+  margin: 10px;
+  padding: 10px 18px 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.poly-analysis section + section {
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.poly-analysis h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 8px;
+  font-size: 14px;
+}
+.poly-inline-field {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.poly-plot {
+  display: block;
+  background: #fff;
+  border: 1px solid #e4e9ee;
+  border-radius: 6px;
+  cursor: crosshair;
+}
+.poly-facts-wide {
+  grid-template-columns: max-content 1fr;
+  max-width: 760px;
+}
+.poly-bars {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.poly-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 34px;
+  font-size: 11px;
+}
+.poly-bar-fill {
+  display: block;
+  width: 22px;
+  border-radius: 3px 3px 0 0;
+  min-height: 1px;
+}
+.poly-bar b {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 13px;
+}
+.poly-bar small,
+.poly-bar-value {
+  color: var(--muted);
+  font-size: 10px;
+}
+/* Own repeat units */
+.poly-unit-preview {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 120px;
+  margin: 8px 0;
+  padding: 6px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+.poly-unit-picture {
+  background: #fff;
+  border-radius: 6px;
+}
+.poly-unit-picture svg {
+  display: block;
+  width: 220px;
+  height: auto;
+}
+/* The large search dialog uses its whole width (the compact dialogs stay at 520 px). */
+.compact-dialog.wide .library-dialog {
+  max-width: none;
+}
+.poly-3d-field select {
+  width: auto;
+  max-width: 220px;
+}
+/* Choices that exclude each other (form, ends, strands). */
+.poly-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 6px;
+}
+.poly-choice > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.poly-choice > div {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.poly-choice button {
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+  padding: 4px 6px;
+  font-size: 12.5px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.poly-choice button + button {
+  border-left: 1px solid var(--border);
+}
+.poly-choice button.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.poly-choice button:disabled {
+  cursor: default;
+}
+/* Structure tabs (like a browser's) */
+.poly-3d-frame {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.poly-3d-frame > .poly-3d-bar {
+  margin: 10px 10px 0;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: var(--surface);
+}
+.poly-tabbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 6px 10px 0;
+  margin: 0 10px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* Many tabs (models of an ensemble) scroll; a thin bar instead of the full one. */
+  scrollbar-width: thin;
+  flex: none;
+}
+.poly-3d .poly-tabbar {
+  margin: 0;
+  padding-top: 6px;
+  background: #f4f7fa;
+}
+.poly-tab {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 220px;
+  padding: 5px 6px 5px 12px;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  background: #e9eef3;
+  color: #1f2933;
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.poly-tab span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.poly-tab.active {
+  background: #fff;
+  font-weight: 600;
+  position: relative;
+  top: 1px;
+}
+.poly-tab input {
+  width: 140px;
+  font-size: 12.5px;
+  padding: 1px 4px;
+}
+.poly-tab-close {
+  display: flex;
+  border: 0;
+  background: none;
+  padding: 2px;
+  border-radius: 4px;
+  color: #66788a;
+  cursor: pointer;
+}
+.poly-tab-close:hover {
+  background: #d9e0e7;
+  color: #c92a2a;
+}
+.poly-tab-add {
+  display: flex;
+  align-items: center;
+  border: 0;
+  background: none;
+  padding: 5px 7px;
+  margin-bottom: 2px;
+  border-radius: 6px;
+  color: #3b4a59;
+  cursor: pointer;
+}
+.poly-tab-add:hover {
+  background: #e2e8ee;
+}
+.poly-3d-frame .poly-finder {
+  margin-top: 0;
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+}
+.poly-3d-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e4e9ee;
+  background: #f8fafc;
+  color: #1f2933;
+  font-size: 13px;
+}
+.poly-3d-search {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border-bottom: 0;
+}
+.poly-3d-search .hint {
+  margin: 0 0 6px;
+}
+/* Comparing two structures */
+.poly-compare-pair {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 0;
+}
+.poly-compare-pair > div {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+}
+.poly-compare-pair > div + div {
+  border-left: 1px solid #e4e9ee;
+}
+.poly-compare-pair small {
+  padding: 4px 10px;
+  font-weight: 600;
+}
+.poly-compare .poly-3d-frame {
+  margin: 0;
+}
+.poly-3d-frame > .poly-compare {
+  margin-top: 0;
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+}
+/* Third test (29.11.2026): protected sequence, structures out of date, models of an ensemble */
+.poly-lock {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+  background: var(--panel, #f6f8fa);
+  border-bottom: 1px solid var(--border);
+}
+.poly-lock span {
+  flex: 1;
+}
+.poly-confirm.poly-stale {
+  background: #fde8e8;
+}
+[data-theme='dark'] .poly-confirm.poly-stale {
+  background: #4a2626;
+}
+.poly-3d .poly-confirm {
+  flex: none;
+}
+.poly-finder-hits li {
+  flex-wrap: wrap;
+}
+.poly-finder-hits li.self {
+  background: var(--accent-soft);
+}
+.poly-finder-hits li > .poly-hit-models {
+  flex: 1 0 100%;
+  padding-left: 12px;
+}
+.poly-3d-search > .primary {
+  margin-bottom: 4px;
+}
+.poly-3d-search section + section {
+  margin-top: 14px;
+}
+.poly-3d-search h4 {
+  margin: 8px 0 2px;
+  font-size: 13px;
+}
+.poly-models {
+  margin-top: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.poly-models-head {
+  display: flex;
+  gap: 6px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.poly-models-head .primary {
+  margin-left: auto;
+}
+.poly-models ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 260px;
+  overflow: auto;
+}
+.poly-models li {
+  display: grid;
+  grid-template-columns: 110px 120px 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 3px 10px;
+  font-size: 12.5px;
+}
+.poly-models li .check {
+  margin: 0;
+  min-height: 0;
+  padding: 2px 0;
+}
+.poly-models li .poly-badge {
+  justify-self: start;
+}
+.poly-models li.current {
+  background: var(--accent-soft);
+}
+.poly-models li small {
+  display: inline;
+}
+.poly-3d .poly-3d-disclaimer {
+  flex: none;
+  margin: 6px 10px 0;
+}

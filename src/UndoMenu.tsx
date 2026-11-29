@@ -82,7 +82,9 @@ export function UndoMenu({ onError }: { onError: (e: any) => void }) {
           <b>
             {store.state.kind === 'schema'
               ? label('Schritte dieses Schemas', 'Scheme history')
-              : label('Schritte dieses Moleküls', 'Molecule history')}
+              : store.state.kind === 'polymer'
+                ? label('Schritte dieses Polymers', 'Polymer history')
+                : label('Schritte dieses Moleküls', 'Molecule history')}
           </b>
           <small>
             {label(

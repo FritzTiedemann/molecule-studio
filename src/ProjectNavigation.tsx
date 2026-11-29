@@ -12,11 +12,13 @@ import {
   MoreHorizontal,
   ChevronDown,
   ChevronRight,
+  Dna,
 } from 'lucide-react';
-import { store } from './store';
+import { store, drawingsOf } from './store';
+import { NewPolymerDialog } from './polymer/NewPolymerDialog';
 import { CompactDialog } from './CompactDialog';
 import { flushAnalyses } from './analysis-results';
-import type { Project } from './types';
+import type { DrawingKind, Project } from './types';
 import './library.css';
 import { shownName } from './change-labels';
 type Props = {
@@ -25,24 +27,51 @@ type Props = {
   onError: (e: any) => void;
   onNotice: (s: string) => void;
 };
+// What is folded in the project bar, kept for this computer (user's test of 29.11.2026: after a restart the bar should
+// look as it was left): folders by their id ("project/folder"), the sections Molecules, Schemes and Polymers as one
+// choice for every project ("§kind").
+const FOLDED = 'molstudio.navFolded';
+function readFolded(): Set<string> {
+  try {
+    const v = JSON.parse(localStorage.getItem(FOLDED) || '[]');
+    return new Set(Array.isArray(v) ? v.filter(x => typeof x === 'string').slice(0, 1000) : []);
+  } catch {
+    return new Set();
+  }
+}
 export function ProjectNavigation(p: Props) {
   const s = store.state,
     [query, setQuery] = useState(''),
-    [closed, setClosed] = useState<Set<string>>(new Set()),
+    [closed, setClosed] = useState<Set<string>>(readFolded),
     [menu, setMenu] = useState<any>(null),
     [edit, setEdit] = useState<any>(null),
     [value, setValue] = useState(''),
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false),
     menuRef = useRef<HTMLDivElement>(null),
-    trigger = useRef<HTMLElement | null>(null);
+    trigger = useRef<HTMLElement | null>(null),
+    [newPolymer, setNewPolymer] = useState<{ folderId?: string } | null>(null);
   useEffect(() => {
-    const item = store.graph ? store.molecule : store.reaction,
+    try {
+      localStorage.setItem(FOLDED, JSON.stringify([...closed].slice(-1000)));
+    } catch {
+      // the bar works without it
+    }
+  }, [closed]);
+  // A document opened later shows where it lies: its folder and section open (at the start the bar stays as it was).
+  const started = useRef(false);
+  useEffect(() => {
+    if (!started.current) {
+      started.current = true;
+      return;
+    }
+    const item = store.polymer || (store.graph ? store.molecule : store.reaction),
       folder = item?.folderId;
-    if (folder)
+    if (item)
       setClosed(old => {
         const n = new Set(old);
-        n.delete(s.projectId + '/' + folder);
+        if (folder) n.delete(s.projectId + '/' + folder);
+        else n.delete('§' + (store.polymer ? 'polymer' : store.graph ? 'molecule' : 'schema'));
         return n;
       });
   }, [s.documentId, s.projectId]);
@@ -70,7 +99,7 @@ export function ProjectNavigation(p: Props) {
       if (s.readonly) return;
       if (action === 'new-folder') open({ projectId: s.projectId, action: 'new-folder' });
       else if (action === 'delete') {
-        const item = s.kind === 'molecule' ? store.molecule : store.reaction;
+        const item = s.kind === 'molecule' ? store.molecule : s.kind === 'polymer' ? store.polymer : store.reaction;
         if (item) open({ projectId: s.projectId, action: 'delete', item, kind: s.kind });
       }
     };
@@ -96,16 +125,17 @@ export function ProjectNavigation(p: Props) {
       y: Math.max(8, Math.min(b.bottom + 4, innerHeight - 330)),
     });
   };
-  const add = (projectId: string, kind: 'molecule' | 'schema', folderId?: string) =>
+  const add = (projectId: string, kind: DrawingKind, folderId?: string) =>
     safe(() => {
       const target = store.libraryProject(projectId);
       if (projectId !== store.state.projectId) {
-        const current = target.molecules[0] || target.reactions[0];
-        store.select(
-          target.molecules.length || !target.reactions.length ? 'molecule' : 'schema',
-          current?.id || 'library',
-          projectId,
-        );
+        const first = drawingsOf(target)[0];
+        store.select(first?.kind || 'molecule', first?.id || 'library', projectId);
+      }
+      // A polymer starts with a choice of kind and content (src/polymer/NewPolymerDialog.tsx).
+      if (kind === 'polymer') {
+        setNewPolymer({ folderId });
+        return;
       }
       if (kind === 'molecule') store.addMolecule(undefined, undefined, folderId);
       else store.addReaction(undefined, folderId);
@@ -141,7 +171,7 @@ export function ProjectNavigation(p: Props) {
       e.dataTransfer.dropEffect = 'move';
     }
   };
-  const row = (project: Project, item: any, kind: 'molecule' | 'schema') => (
+  const row = (project: Project, item: any, kind: DrawingKind) => (
     <div
       key={item.id}
       className={'library-row ' + (s.projectId === project.id && s.documentId === item.id ? 'is-selected' : '')}
@@ -171,7 +201,7 @@ export function ProjectNavigation(p: Props) {
         }}
         title={shownName(item.name)}
       >
-        {kind === 'molecule' ? <Hexagon size={15} /> : <MoveRight size={16} />}
+        {kind === 'molecule' ? <Hexagon size={15} /> : kind === 'polymer' ? <Dna size={15} /> : <MoveRight size={16} />}
         <span>{shownName(item.name)}</span>
       </button>
       <button
@@ -184,6 +214,50 @@ export function ProjectNavigation(p: Props) {
       </button>
     </div>
   );
+  /** A section of a project (molecules, schemes, polymers): its heading folds the drawings outside folders away
+   * (user's test of 29.11.2026), the + makes a new one, a drawing dropped on it leaves its folder. */
+  const section = (project: Project, kind: DrawingKind, title: string, create: string, items: any[]) => {
+    const key = '§' + kind,
+      loose = items.filter(x => !x.folderId && matches(x.name)),
+      expanded = !!text || !closed.has(key);
+    return (
+      <React.Fragment key={kind}>
+        <div
+          className="nav-section"
+          onDragOver={dragOver}
+          onDrop={e => drop(e, project.id)}
+          title={ui('Hier ablegen: ohne Ordner', 'Drop here to remove from folder')}
+        >
+          <button
+            className="nav-section-toggle"
+            aria-expanded={expanded}
+            title={expanded ? ui('Einklappen', 'Collapse') : ui('Ausklappen', 'Expand')}
+            onClick={() => toggleClosed(key)}
+          >
+            {expanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+            <span>{title}</span>
+            {!expanded && loose.length > 0 && <small>{loose.length}</small>}
+          </button>
+          <button disabled={s.readonly} onClick={() => add(project.id, kind)} aria-label={create} title={create}>
+            <Plus size={15} />
+          </button>
+        </div>
+        {expanded && loose.map(x => row(project, x, kind))}
+        {expanded && kind === 'polymer' && !items.length && !text && !s.readonly && (
+          // An empty section says what it is for (manual test: the new section went unnoticed).
+          <button className="folder-empty nav-hint" onClick={() => add(project.id, 'polymer')}>
+            {ui('Peptid, Protein, DNA, RNA oder Kunststoff anlegen', 'Create a peptide, protein, DNA, RNA or plastic')}
+          </button>
+        )}
+      </React.Fragment>
+    );
+  };
+  const toggleClosed = (key: string) =>
+    setClosed(old => {
+      const next = new Set(old);
+      next.has(key) ? next.delete(key) : next.add(key);
+      return next;
+    });
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (busy) return;
@@ -273,53 +347,35 @@ export function ProjectNavigation(p: Props) {
               <FolderPlus size={16} />
             </button>
           </div>
-          <div
-            className="nav-section"
-            onDragOver={dragOver}
-            onDrop={e => drop(e, project.id)}
-            title={ui('Hier ablegen: ohne Ordner', 'Drop here to remove from folder')}
-          >
-            <span>{label('Moleküle', 'Molecules')}</span>
-            <button
-              disabled={s.readonly}
-              onClick={() => add(project.id, 'molecule')}
-              aria-label={label('Molekül anlegen', 'Create molecule')}
-            >
-              <Plus size={15} />
-            </button>
-          </div>
-          {project.molecules.filter(m => !m.folderId && matches(m.name)).map(m => row(project, m, 'molecule'))}
-          <div
-            className="nav-section"
-            onDragOver={dragOver}
-            onDrop={e => drop(e, project.id)}
-            title={ui('Hier ablegen: ohne Ordner', 'Drop here to remove from folder')}
-          >
-            <span>{label('Schemata', 'Schemes')}</span>
-            <button
-              disabled={s.readonly}
-              onClick={() => add(project.id, 'schema')}
-              aria-label={label('Schema anlegen', 'Create scheme')}
-            >
-              <Plus size={15} />
-            </button>
-          </div>
-          {project.reactions.filter(r => !r.folderId && matches(r.name)).map(r => row(project, r, 'schema'))}
+          {section(
+            project,
+            'molecule',
+            label('Moleküle', 'Molecules'),
+            label('Molekül anlegen', 'Create molecule'),
+            project.molecules,
+          )}
+          {section(
+            project,
+            'schema',
+            label('Schemata', 'Schemes'),
+            label('Schema anlegen', 'Create scheme'),
+            project.reactions,
+          )}
+          {section(
+            project,
+            'polymer',
+            label('Polymere', 'Polymers'),
+            label('Polymer anlegen', 'Create polymer'),
+            project.polymers || [],
+          )}
           {(project.folders || [])
             .filter(
-              f =>
-                matches(f.name) ||
-                [...project.molecules, ...project.reactions].some(x => x.folderId === f.id && matches(x.name)),
+              f => matches(f.name) || drawingsOf(project).some(x => x.item.folderId === f.id && matches(x.item.name)),
             )
             .map(f => {
-              const contents = [
-                  ...project.molecules
-                    .filter(m => m.folderId === f.id)
-                    .map(item => ({ item, kind: 'molecule' as const })),
-                  ...project.reactions
-                    .filter(r => r.folderId === f.id)
-                    .map(item => ({ item, kind: 'schema' as const })),
-                ],
+              const contents = drawingsOf(project)
+                  .filter(x => x.item.folderId === f.id)
+                  .map(({ item, kind }) => ({ item, kind })),
                 expanded = !!text || !closed.has(project.id + '/' + f.id);
               return (
                 <div
@@ -417,6 +473,15 @@ export function ProjectNavigation(p: Props) {
                 </button>
                 <button
                   disabled={s.readonly}
+                  onClick={() => {
+                    add(menu.projectId, 'polymer', menu.folder.id);
+                    setMenu(null);
+                  }}
+                >
+                  {ui('Neues Polymer im Ordner', 'New polymer in folder')}
+                </button>
+                <button
+                  disabled={s.readonly}
                   onClick={() =>
                     safe(() => {
                       store.dissolveFolder(menu.projectId, menu.folder.id);
@@ -462,6 +527,16 @@ export function ProjectNavigation(p: Props) {
           </div>,
           document.body,
         )}
+      {newPolymer && (
+        <NewPolymerDialog
+          folderId={newPolymer.folderId}
+          onClose={() => {
+            setNewPolymer(null);
+            p.onSelected();
+          }}
+          onError={p.onError}
+        />
+      )}
       {edit && (
         <CompactDialog label={titles[edit.action]} onClose={() => !busy && setEdit(null)}>
           <form className="library-dialog" onSubmit={submit}>
@@ -474,8 +549,8 @@ export function ProjectNavigation(p: Props) {
                 <p>
                   {edit.action === 'delete-folder'
                     ? ui(
-                        'Der Ordner und alle darin enthaltenen Moleküle und Schemata werden aus diesem Projekt entfernt.',
-                        'The folder and all its molecules and schemes will be removed from this project.',
+                        'Der Ordner und alle darin enthaltenen Moleküle, Schemata und Polymere werden aus diesem Projekt entfernt.',
+                        'The folder and all its molecules, schemes and polymers will be removed from this project.',
                       )
                     : ui(
                         'Die Zeichnung und ihre gespeicherten Ergebnisse werden aus diesem Projekt entfernt. Unabhängige Kopien in Schemata bleiben erhalten.',

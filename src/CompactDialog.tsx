@@ -3,10 +3,13 @@ export function CompactDialog({
   children,
   label,
   onClose,
+  wide = false,
 }: {
   children: React.ReactNode;
   label: string;
   onClose: () => void;
+  /** A large dialog (search results in a grid), not a compact one. */
+  wide?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null),
     restore = useRef<HTMLElement | null>(document.activeElement as HTMLElement);
@@ -20,7 +23,7 @@ export function CompactDialog({
   return (
     <dialog
       ref={ref}
-      className="compact-dialog"
+      className={'compact-dialog' + (wide ? ' wide' : '')}
       aria-label={label}
       onCancel={e => {
         e.preventDefault();

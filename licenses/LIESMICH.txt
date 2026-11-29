@@ -20,3 +20,14 @@ Es wird keine Lizenz an fremden Marken oder kommerziellen Zeichenprogrammen bean
 FlowER: chemistry/flower/LICENSE und FlowER-MIT.txt; veröffentlichte Modellgewichte https://doi.org/10.6084/m9.figshare.32513667 (MIT).
 PyTorch und Modellabhängigkeiten: runtime/prediction/*dist-info/licenses bzw. LICENSE-Dateien.
 Die Adapter für kleine CPU-Batches, Zielprüfung und Zeichnungen sind eigene Ergänzungen. Keine Gewähr für Modellvorhersagen.
+
+Polymer-Editor (ab 5.8.0):
+3Dmol.js (BSD-3-Clause) zeichnet die 3D-Strukturen. Kennzahlen nach veröffentlichten Werten: Atommassen IUPAC 2021,
+pKa-Werte nach EMBOSS, ε280 nach Pace et al. (1995) Protein Sci. 4, 2411, Hydropathie nach Kyte und Doolittle (1982)
+J. Mol. Biol. 157, 105, Basen-Bezugssysteme nach Olson et al. (2001) J. Mol. Biol. 313, 229.
+Online-Daten nur auf ausdrückliche Suche: UniProt (CC BY 4.0), RCSB PDB / wwPDB (CC0 1.0), AlphaFold DB (CC BY 4.0,
+Google DeepMind und EMBL-EBI), ENA (INSDC, frei nutzbar mit Quellenangabe), RNAcentral (CC0); Vorhersagen über die
+ESM-Atlas-API (ESMFold, Meta, MIT). Jede geladene Struktur nennt Quelle, Lizenz und Abrufdatum.
+Proteinstruktur-Modell (optional, getrennt heruntergeladen, nicht im Setup): ESMFold v1 (facebook/esmfold_v1, MIT)
+mit PyTorch, Hugging Face Transformers und deren Abhängigkeiten unter ihren eigenen Lizenzen (Apache-2.0, BSD, MIT,
+PSF); Adressen, Größen und Prüfsummen in desktop/protein-manifest.json.

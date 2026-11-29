@@ -1,5 +1,84 @@
 # Änderungen
 
+## 5.8.0 – 29.11.2026
+
+### Polymer-Editor (neu)
+- **Polymere als dritte Zeichnungsart** neben Molekülen und Schemata: Kunststoffe (synthetische Polymere), Peptide und
+  Proteine, DNA und RNA. Sie stehen in der Projektleiste unter „Polymere“ und lassen sich wie Zeichnungen umbenennen,
+  in Ordner verschieben, löschen und rückgängig machen. Ein neues Polymer beginnt mit einem Beispiel, leer, aus Text
+  (FASTA, HELM), aus einer Datei oder mit einer Online-Suche. Ein Dokument beschreibt ein Molekül; mehrere Einträge
+  einer Datei oder eines Texts werden mehrere Dokumente, ein Komplex aus einer Strukturdatei bleibt eines.
+- **Sequenz ohne Längengrenze:** Die Zeilen brechen nach der Fensterbreite in Zehnerblöcken um, mit der Position über
+  jedem Block und Anfang und Ende jeder Zeile. Buchstaben lassen sich nach Art färben. Jede Ansicht ist zoombar (−/+
+  oder Strg+Mausrad). Weitere Ansichten: Perlenkette, bei DNA Basensymbole (eine Leiter mit farbigen, ineinander
+  greifenden Bausteinen) und Doppelstrang, bei RNA Sekundärstruktur und Basensymbole. Gesucht wird nach Position oder
+  Motiv. „Laden“ holt eine Datei oder ein Online-Ergebnis in das offene Dokument.
+- **Kennzahlen mit Herkunft:** Summenformel, mittlere und monoisotopische Masse, Ladung bei pH 7, pI und ε₂₈₀ (mit
+  Disulfidbrücken), GC-Gehalt und eine Tm-Näherung für Oligonukleotide. Jeder Wert nennt sein Verfahren.
+- **Analyse:** Hydropathie entlang der Kette (Kyte–Doolittle, mögliche Membranhelices), Nettoladung gegen pH,
+  Zusammensetzung, GRAVY, aliphatischer Index und Aromatenanteil; bei DNA und RNA GC-Verlauf, offene Leseraster in
+  allen Rahmen und Schnittstellen von 20 gängigen Restriktionsenzymen.
+- **3D für jede Art:** DNA und RNA als idealisiertes Modell und mit allen Atomen (B-DNA bzw. A-RNA aus
+  Standardgeometrie); Proteinstrukturen mit Band, Band mit Seitenketten, Rückgrat-Spur, Stäbchen, Kugel-Stab, Kalotten
+  oder Oberfläche, gefärbt nach Sekundärstruktur, Kette, Regenbogen, Hydrophobie, Element oder Vertrauen; Kunststoffe
+  als berechnetes Kettenstück (ETKDG und MMFF94) mit farbig abgesetzten Einheiten. Jede 3D-Ansicht lässt sich als
+  Bild speichern oder kopieren; unten steht klein die Herkunft der Struktur und „Molecule Studio“. Das gilt jetzt
+  auch für die 3D-Ansicht von Molekülen.
+- **Mehrere Strukturen je Molekül als Tabs:** neue Struktur mit „+“, Umbenennen per Doppelklick, Schließen mit „×“
+  (mit Rückfrage, wenn nicht exportiert); jede Struktur als PDB- oder mmCIF-Datei exportierbar. Zwei Tabs lassen sich
+  überlagert oder nebeneinander vergleichen: RMSD, Identität, abweichende Reste rot. Auch Strukturen anderer Sequenz
+  (rechts als „Andere Sequenz“ genannt). Die Struktursuche findet in der PDB Ketten gleicher Form (TM-Score).
+- **NMR-Ensembles:** Jeder Tab zeigt genau ein Modell („Modell 1 von 30“), nicht mehr alle übereinander. Die Modelle
+  und Ketten einer Datei lassen sich mit ihrer Abweichung (RMSD) auflisten und als eigene Tabs öffnen, auch die ganze
+  Datei mit allen Ketten; die Datei liegt dabei nur einmal im Projekt. In der Struktursuche steht die eigene Struktur
+  als erster Treffer, Treffer mit mehreren Modellen lassen sich aufklappen. Im Vergleich hat jede Struktur eine eigene
+  Farbe für ihre abweichenden Stellen; deren Stäbchen lassen sich abschalten.
+- **Struktur aktualisieren:** Passt eine Struktur nach einer Sequenzänderung nicht mehr, sagt das eine Meldung; „Neu
+  berechnen“ (Vorhersage), „Neu laden“ (Datenbank) bzw. „Neu zuordnen“ (Datei) bringt sie auf den Stand.
+- **Aus Datenbanken geöffnet:** Sequenz, Form und Enden sind zunächst schreibgeschützt („Bearbeitung erlauben“).
+- **Seitenleiste:** Die Überschriften Moleküle, Schemata und Polymere sind größer und klappen ihre Zeichnungen ein;
+  eingeklappte Abschnitte und Ordner bleiben es auch nach einem Neustart.
+- **Enden in 3D:** Ein 3′-Phosphat bei DNA und RNA erscheint jetzt im 3D-Modell (bisher änderte nur das 5′-Ende etwas);
+  das Modell beschriftet die Enden mit „5′-P/OH“ und „3′-P/OH“. Die RNA-Helix trägt den Hinweis, dass sie eine
+  Vereinfachung ist und nicht der Sekundärstruktur entspricht. Die Färbung nach Sekundärstruktur hat eine Legende.
+- **Externe Programme und Daten** (Einstellungen): um die Quellen des Polymer-Editors ergänzt (UniProt, RCSB PDB,
+  AlphaFold DB, ENA, RNAcentral, ESM Atlas, ESMFold mit PyTorch, Kennzahlen-Quellen); ebenso `licenses/LIESMICH.txt`.
+- **3D-Bilder im Schema:** Eingefügt etwa fünf Sechsringe hoch statt ein Punkt je Pixel, in voller Auflösung (auch die
+  3D-Ansicht von Molekülen). Ein Schema, das nur ein Bild enthält, meldet nicht mehr „Keine bearbeitbaren Elemente“.
+- **Auswahl im 3D:** Klick wählt einen Baustein aus oder wieder ab, weitere Klicks wählen mit aus, „Auswahl aufheben“.
+- **Tooltips:** Beim Überfahren eines Bausteins (Sequenz, Perlenkette, Palette) steht sein voller Name, etwa „Glutaminsäure
+  (Glutamat) (Glu) · Position 12“.
+- **Form und Enden** als Umschalter, die sich ausschließen; ein Ring hat keine Enden, ringförmige DNA ist in 3D ein
+  Ring. Bei zyklischen Peptiden zählen keine Endladungen mehr mit (Ladung und pI waren falsch).
+- **Basensymbole:** Abschnittslänge wählbar. „Als Molekül öffnen“ nur noch für die Auswahl.
+- **Struktur für eigene Proteine:** Die PDB-Sequenzsuche findet gemessene Strukturen und AlphaFold-Modelle derselben
+  oder einer ähnlichen Sequenz, gemessene zuerst, mit Identität und Abdeckung. Ohne Treffer sagt ESMFold eine Struktur
+  voraus: online bei Meta (bis 400 Aminosäuren) oder lokal mit dem Proteinstruktur-Modell, das sich unter Einstellungen
+  → KI getrennt herunterladen lässt (etwa 8 GB, nicht im Setup). Gesendet wird die Sequenz nur auf Klick, und das
+  steht vorher da. Geht kein Weg, nennt die 3D-Ansicht den Grund.
+- **Strukturdateien (PDB, mmCIF):** Die Ketten kommen aus den beobachteten Resten, Lücken werden genannt. Methode,
+  Auflösung und Liganden stehen unter „Herkunft“. Sequenz und Modell sind verknüpft. Die Datei wird einmal im Projekt
+  gespeichert (bis 20 MB).
+- **Online suchen** im Stil der Stoffsuche: Strukturen in der PDB, Proteine bei UniProt (mit Bereichen und
+  Disulfidbrücken), AlphaFold-Modelle, DNA bei ENA und RNA bei RNAcentral, als Karten mit Filter; gemessene Strukturen
+  stehen vor Vorhersagen. Gesendet wird nur der Suchtext. Quelle, Version, Lizenz und Abrufdatum stehen beim Polymer.
+- **Für Abschnitte:** Formel und Masse der Auswahl, benannte Bereiche, Gegenstrang und Übersetzung als neues
+  Dokument. „Als Molekül öffnen“ zeichnet einen kurzen Abschnitt mit allen Atomen als eigenes Molekül, als Kopie.
+- **Kunststoffe:** 14 geprüfte Wiederholungseinheiten (darunter PE, PS, PET, PLLA, PA 6.6, PDMS) und eigene: als
+  SMILES mit zwei Anknüpfungspunkten oder aus einem Monomer des Projekts, dessen C=C-Doppelbindung sich öffnet; das
+  Programm prüft sie und rechnet Formel und Masse. Homopolymere sowie alternierende, Block- und statistische
+  Copolymere, mit Endgruppen, n (auch aus Mn) und Taktizität; Mn, Mw und Đ aus einer Verteilung. Messwerte wie Tg
+  werden mit Verfahren und Quelle gespeichert, nicht berechnet.
+- **Austausch:** FASTA mit mehreren Einträgen lesen und schreiben. HELM lesen und schreiben für Peptid-, RNA- und
+  DNA-Ketten mit Enden und Disulfidbrücken; nicht unterstützte Teile werden mit Grund abgelehnt. Die Abbildung lässt
+  sich als SVG, PNG oder PDF speichern oder für Word kopieren, die Kennzahlen als Bericht.
+- Projekte mit Polymeren werden im Format 5 gespeichert. Projekte ohne Polymere bleiben im bisherigen Format und
+  öffnen sich weiter in älteren Versionen.
+
+### Fehlerbehebungen
+- In der Tabelle „Mengen und Ausbeute“ wird das Tippen in einem Feld wieder als ein Bearbeitungsschritt rückgängig
+  gemacht, nicht Taste für Taste.
+
 ## 5.7.0 – 28.11.2026
 
 ### Reaktionen und Mechanismen

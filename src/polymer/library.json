@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "about": "Repeat units and end groups of the polymer editor. A unit's SMILES starts at its head atom and ends at its tail atom (the last atom outside branches), so units joined head to tail are plain SMILES strings joined. A start group bonds with its last atom, an end group with its first. Formulas are of the repeat unit as it sits in the chain (condensed: the water or HCl a condensation gives off is counted once, by the end groups). tests/polymer580_science.py checks every formula and SMILES with RDKit.",
+  "units": [
+    { "id": "pe", "abbr": "PE", "de": "Polyethylen", "en": "Polyethylene", "smiles": "CC", "formula": "C2H4", "monomer": { "de": "Ethen", "en": "Ethene" }, "kind": "addition" },
+    { "id": "pp", "abbr": "PP", "de": "Polypropylen", "en": "Polypropylene", "smiles": "CC(C)", "formula": "C3H6", "monomer": { "de": "Propen", "en": "Propene" }, "kind": "addition", "stereo": true },
+    { "id": "ps", "abbr": "PS", "de": "Polystyrol", "en": "Polystyrene", "smiles": "CC(c1ccccc1)", "formula": "C8H8", "monomer": { "de": "Styrol", "en": "Styrene" }, "kind": "addition", "stereo": true },
+    { "id": "pvc", "abbr": "PVC", "de": "Polyvinylchlorid", "en": "Poly(vinyl chloride)", "smiles": "CC(Cl)", "formula": "C2H3Cl", "monomer": { "de": "Vinylchlorid", "en": "Vinyl chloride" }, "kind": "addition", "stereo": true },
+    { "id": "ptfe", "abbr": "PTFE", "de": "Polytetrafluorethylen", "en": "Polytetrafluoroethylene", "smiles": "C(F)(F)C(F)(F)", "formula": "C2F4", "monomer": { "de": "Tetrafluorethen", "en": "Tetrafluoroethene" }, "kind": "addition" },
+    { "id": "pan", "abbr": "PAN", "de": "Polyacrylnitril", "en": "Polyacrylonitrile", "smiles": "CC(C#N)", "formula": "C3H3N", "monomer": { "de": "Acrylnitril", "en": "Acrylonitrile" }, "kind": "addition", "stereo": true },
+    { "id": "pmma", "abbr": "PMMA", "de": "Polymethylmethacrylat", "en": "Poly(methyl methacrylate)", "smiles": "CC(C)(C(=O)OC)", "formula": "C5H8O2", "monomer": { "de": "Methylmethacrylat", "en": "Methyl methacrylate" }, "kind": "addition", "stereo": true },
+    { "id": "peg", "abbr": "PEG", "de": "Polyethylenglycol", "en": "Poly(ethylene glycol)", "smiles": "CCO", "formula": "C2H4O", "monomer": { "de": "Ethylenoxid", "en": "Ethylene oxide" }, "kind": "ring-opening", "ends": ["oh", "h"] },
+    { "id": "pet", "abbr": "PET", "de": "Polyethylenterephthalat", "en": "Poly(ethylene terephthalate)", "smiles": "OC(=O)c1ccc(cc1)C(=O)OCC", "formula": "C10H8O4", "monomer": { "de": "Terephthalsäure + Ethylenglycol", "en": "Terephthalic acid + ethylene glycol" }, "kind": "condensation", "ends": ["h", "oh"] },
+    { "id": "pla", "abbr": "PLA", "de": "Polylactid", "en": "Polylactide", "smiles": "OC(C)C(=O)", "formula": "C3H4O2", "monomer": { "de": "Milchsäure (Lactid)", "en": "Lactic acid (lactide)" }, "kind": "condensation", "ends": ["h", "oh"], "stereo": true },
+    { "id": "plla", "abbr": "PLLA", "de": "Poly-L-lactid", "en": "Poly(L-lactide)", "smiles": "O[C@@H](C)C(=O)", "formula": "C3H4O2", "monomer": { "de": "L-Milchsäure ((S)-Milchsäure)", "en": "L-lactic acid ((S)-lactic acid)" }, "kind": "condensation", "ends": ["h", "oh"], "cip": "S" },
+    { "id": "pa6", "abbr": "PA 6", "de": "Polyamid 6 (Nylon 6)", "en": "Polyamide 6 (nylon 6)", "smiles": "NCCCCCC(=O)", "formula": "C6H11NO", "monomer": { "de": "Caprolactam", "en": "Caprolactam" }, "kind": "ring-opening", "ends": ["h", "oh"] },
+    { "id": "pa66", "abbr": "PA 6.6", "de": "Polyamid 6.6 (Nylon 6.6)", "en": "Polyamide 6,6 (nylon 6,6)", "smiles": "NCCCCCCNC(=O)CCCCC(=O)", "formula": "C12H22N2O2", "monomer": { "de": "Hexamethylendiamin + Adipinsäure", "en": "Hexamethylenediamine + adipic acid" }, "kind": "condensation", "ends": ["h", "oh"] },
+    { "id": "pdms", "abbr": "PDMS", "de": "Polydimethylsiloxan", "en": "Polydimethylsiloxane", "smiles": "[Si](C)(C)O", "formula": "C2H6OSi", "monomer": { "de": "Dimethyldichlorsilan", "en": "Dichlorodimethylsilane" }, "kind": "condensation", "ends": ["ch3", "sime3"] }
+  ],
+  "ends": [
+    { "id": "h", "label": "H", "start": "", "end": "", "formula": "H" },
+    { "id": "ch3", "label": "CH₃", "start": "C", "end": "C", "formula": "CH3" },
+    { "id": "oh", "label": "OH", "start": "O", "end": "O", "formula": "HO" },
+    { "id": "och3", "label": "OCH₃", "start": "CO", "end": "OC", "formula": "CH3O" },
+    { "id": "nh2", "label": "NH₂", "start": "N", "end": "N", "formula": "H2N" },
+    { "id": "cooh", "label": "COOH", "start": "OC(=O)", "end": "C(=O)O", "formula": "CHO2" },
+    { "id": "nbu", "label": "n-C₄H₉", "start": "CCCC", "end": "CCCC", "formula": "C4H9" },
+    { "id": "sime3", "label": "Si(CH₃)₃", "start": "C[Si](C)(C)", "end": "[Si](C)(C)C", "formula": "C3H9Si" }
+  ]
+}

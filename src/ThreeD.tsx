@@ -16,6 +16,7 @@ import { Box, Camera, Copy, Play, RefreshCw, ArrowLeft } from 'lucide-react';
 import { eV } from './number-format';
 import { ModelOptions, OrbitalAdvanced, PotentialOptions, QualityOptions } from './ThreeDOptions';
 import { covalentLimit } from './structure-limits';
+import { copyPicture, markedPicture } from './polymer/snapshot';
 /** An energy as shown in the diagrams: "−11,98 eV". */
 const jobMessage = (e: any) => String(e?.message || e).replace(/^Error invoking remote method '[^']+': Error: /, '');
 export function ThreeDPanel(p: PanelProps) {
@@ -795,14 +796,16 @@ export function ThreeDPanel(p: PanelProps) {
     try {
       const v = viewer.current;
       if (!v) return;
-      v.render();
-      const image = v.pngURI();
+      // Every 3D picture names where its structure comes from (user's request 28.11.2026), here the computed model.
+      const image = await markedPicture(
+        v,
+        (store.molecule?.name ? store.molecule.name + ' · ' : '') +
+          ui('berechnete Struktur', 'computed structure') +
+          (model?.method ? ' (' + model.method + ')' : ''),
+      );
       if (copy) {
-        await window.studio.clipboardWrite({
-          image,
-          text: ui('3D-Ansicht ', '3D view ') + (store.molecule?.name || ui('Molekül', 'Molecule')),
-        });
-        p.onNotice('Aktuelle 3D-Ansicht kopiert.');
+        await copyPicture(image, ui('3D-Ansicht ', '3D view ') + (store.molecule?.name || ui('Molekül', 'Molecule')));
+        p.onNotice(ui('Aktuelle 3D-Ansicht kopiert.', 'Current 3D view copied.'));
       } else
         await window.studio.export({
           format: 'png',

@@ -1,6 +1,6 @@
 # Sicherheit und Datenschutz
 
-Kurzüberblick für Anwender und Rechenzentren. Stand: Version 5.7.0.
+Kurzüberblick für Anwender und Rechenzentren. Stand: Version 5.8.0.
 
 ## Installation
 - Installation pro Benutzer nach `%LOCALAPPDATA%\Programs\Molecule Studio`, ohne Administratorrechte (wahlweise für
@@ -20,8 +20,17 @@ Ohne eigenes Zutun nimmt das Programm nur Verbindung für die Update-Prüfung au
 erreichbar ist, der Ersatzserver unter `molecule-studio.com`. Alles andere geschieht nur, wenn man es einschaltet oder
 auswählt:
 - Online-Suche und Namensabgleich (PubChem, ChEMBL, NCI-Resolver, Suchseiten im Browser) – Einstellung, Standard aus;
+- im Polymer-Editor „Online suchen“: UniProt, RCSB PDB, AlphaFold-Datenbank, ENA und RNAcentral – nur auf
+  ausdrückliche Suche oder Auswahl; gesendet wird nur der Suchtext oder die Kennung, an feste HTTPS-Adressen; Umleitungen
+  auf andere Server, Webseiten statt Daten und zu große Antworten werden abgelehnt;
+- im Polymer-Editor eine 3D-Struktur für ein eigenes Protein: die Sequenzsuche der RCSB PDB oder eine
+  ESMFold-Vorhersage beim ESM Atlas von Meta (`api.esmatlas.com`) – nur auf Klick; gesendet wird die Aminosäuresequenz,
+  und das steht vorher da; die Struktursuche nach Form sendet bei PDB-Einträgen nur die Kennung, bei anderen
+  Strukturen lädt sie die Koordinaten der einen Kette zu RCSB hoch (`user-upload.rcsb.org`) – nur auf Klick, mit
+  Hinweis;
 - ein Online-KI-Anbieter – nur nach eigener Einrichtung; Adressen im lokalen Netz werden dabei abgelehnt;
-- Downloads optionaler Bausteine (KI-Modelle) – nur auf Knopfdruck.
+- Downloads optionaler Bausteine (KI-Modelle) – nur auf Knopfdruck. Das Proteinstruktur-Modell (ESMFold) wird direkt
+  von Hugging Face, PyPI und dem PyTorch-Index geladen, jede Datei mit fester Adresse, Größe und SHA-256-Prüfsumme.
 
 ## Updates
 - Die Versionsliste nennt für jede Datei Größe und SHA-256-Prüfsumme; Dateien mit falscher Prüfsumme werden verworfen.

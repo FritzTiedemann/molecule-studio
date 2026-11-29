@@ -55,7 +55,17 @@ const errorLog = new ErrorLog(path.join(app.getPath('userData'), 'logs'));
 process.on('uncaughtException', error => errorLog.write('main', error));
 process.on('unhandledRejection', error => errorLog.write('main promise', error));
 
-let window, files, recent, ai, storage, userFiles, chemistryService, quantumService, officeClipboard, updates;
+let window,
+  files,
+  recent,
+  ai,
+  storage,
+  userFiles,
+  chemistryService,
+  quantumService,
+  officeClipboard,
+  updates,
+  proteinModel;
 let allowClose = false;
 let quitting = false;
 const { language, setLanguage, tr: local } = require('./language.cjs');
@@ -791,6 +801,119 @@ function registerHandlers() {
       );
     return { target, name: path.basename(target), extension: path.extname(target).slice(1).toLowerCase() };
   };
+  // The polymer editor's coordinate files (PDB, PDBx/mmCIF; since 5.8.0): the text, read-only, at most 20 MB, since
+  // it is kept inside the project file (40 MB at most).
+  handler('readMacromolecule', async () => {
+    const r = await dialog.showOpenDialog(window, {
+      title: local('Strukturdatei öffnen', 'Open structure file'),
+      properties: ['openFile'],
+      // Since the 28.11.2026 test also sequence files, so “Laden → Datei” in the editor reads either.
+      filters: [
+        {
+          name: local('Strukturen und Sequenzen', 'Structures and sequences'),
+          extensions: ['pdb', 'ent', 'cif', 'mmcif', 'fasta', 'fa', 'faa', 'fna', 'fas', 'seq', 'helm', 'txt'],
+        },
+        {
+          name: local('Strukturen (PDB, mmCIF)', 'Structures (PDB, mmCIF)'),
+          extensions: ['pdb', 'ent', 'cif', 'mmcif'],
+        },
+        {
+          name: local('Sequenzen (FASTA, HELM, Text)', 'Sequences (FASTA, HELM, text)'),
+          extensions: ['fasta', 'fa', 'faa', 'fna', 'fas', 'seq', 'helm', 'txt'],
+        },
+      ],
+    });
+    if (r.canceled) return null;
+    const target = r.filePaths[0];
+    await userFiles.protect(target);
+    const stat = await fs.stat(target);
+    if (!stat.isFile() || stat.size > 20 * MB)
+      throw Error(
+        local(
+          'Die Strukturdatei ist größer als 20 MB oder nicht lesbar. Sehr große Komplexe (z. B. Ribosomen) gehen hier noch nicht.',
+          'The structure file is larger than 20 MB or cannot be read. Very large complexes (such as ribosomes) are not supported yet.',
+        ),
+      );
+    const text = new TextDecoder('utf-8', { fatal: false }).decode(await fs.readFile(target));
+    return { name: path.basename(target), text, size: stat.size };
+  });
+  // Public sequence and structure data for the polymer editor (desktop/online-data.cjs): only on the user's search
+  // or choice, fixed HTTPS addresses, the search text or id is all that is sent.
+  const onlineData = new (require('./online-data.cjs').OnlineData)({
+    fetch: (url, init) => net.fetch(url, init),
+    version: app.getVersion(),
+  });
+  handler('onlineData', async (action, args) => {
+    try {
+      return await onlineData.run(String(action || ''), args && typeof args === 'object' ? args : {});
+    } catch (e) {
+      const code = e?.code || '',
+        host = String(e?.message || '').split(': ')[1] || '';
+      const messages = {
+        EMPTY: ['Bitte einen Namen oder eine Kennung eingeben.', 'Please enter a name or an id.'],
+        TOO_LONG: ['Der Suchtext ist zu lang.', 'The search text is too long.'],
+        BAD_ID: ['Diese Kennung hat nicht die erwartete Form.', 'This id does not have the expected form.'],
+        NOT_FOUND: ['Dazu gibt es keinen Eintrag.', 'There is no entry for this.'],
+        OFFLINE: [
+          `Keine Verbindung zu ${host}. Ist der Rechner online?`,
+          `No connection to ${host}. Is the computer online?`,
+        ],
+        TIMEOUT: [
+          `${host} antwortet nicht rechtzeitig. Später noch einmal versuchen.`,
+          `${host} did not answer in time. Try again later.`,
+        ],
+        BUSY: [
+          `${host} ist gerade ausgelastet. In einer Minute noch einmal versuchen.`,
+          `${host} is busy. Try again in a minute.`,
+        ],
+        TOO_BIG: [
+          'Die Antwort ist zu groß (höchstens 20 MB für Strukturen).',
+          'The answer is too large (at most 20 MB for structures).',
+        ],
+        HTML: ['Der Dienst hat eine Webseite statt Daten geschickt.', 'The service sent a web page instead of data.'],
+        FORMAT: ['Die Antwort des Dienstes ist nicht lesbar.', 'The answer of the service cannot be read.'],
+        HOST: ['Diese Adresse ist nicht vorgesehen.', 'This address is not allowed.'],
+        REDIRECT: [
+          'Der Dienst leitet auf eine unerwartete Adresse um.',
+          'The service redirects to an unexpected address.',
+        ],
+        BAD_SEQUENCE: [
+          'Die Sequenz enthält Zeichen, die keine Aminosäuren sind (z. B. X).',
+          'The sequence holds characters that are not amino acids (such as X).',
+        ],
+        SHORT_SEQUENCE: [
+          'Für die Sequenzsuche braucht es mindestens 20 Aminosäuren.',
+          'The sequence search needs at least 20 amino acids.',
+        ],
+        LONG_SEQUENCE: [
+          'Die Sequenz ist für die Suche zu lang (höchstens 5000 Aminosäuren).',
+          'The sequence is too long to search (at most 5000 amino acids).',
+        ],
+        BAD_STRUCTURE: [
+          'Diese Struktur lässt sich nicht für die Suche schreiben.',
+          'This structure cannot be written for the search.',
+        ],
+        LONG_FOR_ESM: [
+          'Der Online-Dienst von ESMFold rechnet höchstens 400 Aminosäuren. Für längere Proteine das lokale Modell nutzen.',
+          'The ESMFold online service folds at most 400 amino acids. For longer proteins use the local model.',
+        ],
+      };
+      const m = messages[code];
+      throw Error(
+        m ? local(m[0], m[1]) : local('Online-Abruf fehlgeschlagen: ', 'Online lookup failed: ') + (e?.message || e),
+      );
+    }
+  });
+  // The optional local protein structure model (desktop/protein-model.cjs): status, install, cancel, remove, predict.
+  handler('proteinModel', async (action, args) => {
+    if (action === 'status') return proteinModel.status();
+    if (action === 'install') return proteinModel.install();
+    if (action === 'cancel') return proteinModel.cancel();
+    if (action === 'remove') return proteinModel.remove();
+    if (action === 'predict') return proteinModel.predict(args?.sequence);
+    if (action === 'stop') return proteinModel.stop();
+    throw Error(local('Unbekannte Aktion.', 'Unknown action.'));
+  });
   // A file's text, or a CDX file's bytes in base64 (as Octet reads them).
   const textOrCdx = async target => {
     const bytes = await fs.readFile(target);
@@ -889,7 +1012,25 @@ function registerHandlers() {
     throw Error(local('Diese Funktion ist nicht verfügbar.', 'This function is not available.'));
   });
   handler('writeChemical', async data => {
-    const allowed = ['mol', 'sdf', 'smi', 'rxn', 'json', 'oct', 'cdxml', 'cdx', 'csv', 'xyz'];
+    // fasta, helm and txt: the polymer editor's sequences and its report (since 5.8.0).
+    const allowed = [
+      'mol',
+      'sdf',
+      'smi',
+      'rxn',
+      'json',
+      'oct',
+      'cdxml',
+      'cdx',
+      'csv',
+      'xyz',
+      'fasta',
+      'helm',
+      'txt',
+      'dbn',
+      'pdb',
+      'cif',
+    ];
     if (!allowed.includes(data.extension) || typeof data.text !== 'string' || Buffer.byteLength(data.text) > 27 * MB)
       throw Error(local('Ungültiges Austauschformat.', 'Invalid exchange format.'));
     const r = await dialog.showSaveDialog(window, {
@@ -897,7 +1038,19 @@ function registerHandlers() {
       filters: [
         {
           name:
-            data.extension === 'csv' ? local('Tabelle (CSV)', 'Table (CSV)') : local('Chemiedatei', 'Chemical file'),
+            data.extension === 'csv'
+              ? local('Tabelle (CSV)', 'Table (CSV)')
+              : data.extension === 'fasta'
+                ? local('Sequenz (FASTA)', 'Sequence (FASTA)')
+                : data.extension === 'helm'
+                  ? local('Sequenz (HELM)', 'Sequence (HELM)')
+                  : data.extension === 'pdb' || data.extension === 'cif'
+                    ? local('Struktur', 'Structure') + (data.extension === 'pdb' ? ' (PDB)' : ' (mmCIF)')
+                    : data.extension === 'dbn'
+                      ? local('Sekundärstruktur (Punkt-Klammer)', 'Secondary structure (dot-bracket)')
+                      : data.extension === 'txt'
+                        ? local('Text', 'Text')
+                        : local('Chemiedatei', 'Chemical file'),
           extensions: [data.extension],
         },
       ],
@@ -1154,6 +1307,18 @@ async function ready() {
     onChange: status => send('studio:aiStatus', status),
   });
   await ai.init();
+  const proteinWork = path.join(app.getPath('userData'), 'work', 'protein');
+  proteinModel = new (require('./protein-model.cjs').ProteinModel)({
+    dataDir: userData,
+    python: path.join(root, 'runtime/python/python.exe'),
+    script: path.join(root, 'chemistry/esmfold_worker.py'),
+    env: () => {
+      fss.mkdirSync(proteinWork, { recursive: true });
+      return { ...runtimeEnv(proteinWork), OMP_NUM_THREADS: String(Math.max(2, require('node:os').cpus().length - 1)) };
+    },
+    fetcher: assistantNetwork.fetch.bind(assistantNetwork),
+    onChange: status => send('studio:proteinModel', status),
+  });
   registerHandlers();
 
   window = new BrowserWindow({

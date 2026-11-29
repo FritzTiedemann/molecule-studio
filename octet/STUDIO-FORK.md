@@ -21,7 +21,7 @@ Gegenüber Upstream geändert (Studio-Erweiterungen, Übersetzung, Einbettung):
 `src/TemplateLibrary.tsx`, `src/tools.tsx`; seit 1.1.2 auch `src/experiment.ts`, `src/riskassess.ts` (Seitentexte in der
 Programmsprache), `src/GlideLayer.tsx` (Typangabe), `src/library.ts`, `src/MassSpec.tsx`, `src/nmr.ts`, `src/Spectrum.tsx`,
 `src/SettingsWindow.tsx`; seit 23.11.2026 `src/crashlog.ts` (Fehlerberichte ins Studio-Fehlerprotokoll) und `src/seqfacts.ts` (neu, nur Studio: Kennzahlen und DNA/RNA-Werkzeuge des
-Sequenz-Werkzeugs).
+Sequenz-Werkzeugs); seit 28.11.2026 `src/seqtables.ts` (neu, nur Studio: Tabellen und Formeln dazu ohne eigene Importe, damit auch der Polymer-Editor unter `../src/polymer/` sie nutzt).
 In allen TypeScript-Dateien wurde außerdem ` with { type: "json" }` bei JSON-Importen entfernt (Vite-Kompatibilität).
 
 Der Editor greift über Aliase auf Studio-Module zu (`@studio/*`, siehe `vite.config.ts`) und importiert

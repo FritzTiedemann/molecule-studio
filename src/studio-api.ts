@@ -59,7 +59,10 @@ export type StudioCommand =
   | 'helpOpen'
   | 'recentClear'
   | 'logError'
-  | 'selfTest';
+  | 'selfTest'
+  | 'readMacromolecule'
+  | 'onlineData'
+  | 'proteinModel';
 
 export type StudioApi = Record<StudioCommand, Call>;
 
@@ -70,6 +73,8 @@ export interface StudioEvents {
   onOpenRecent(callback: (file: string) => void): () => void;
   /** Background download jobs of desktop/updates.cjs (see src/downloads.ts); null when none runs. */
   onUpdateProgress(callback: (job: any) => void): () => void;
+  /** The local protein structure model (desktop/protein-model.cjs): its status after every change. */
+  onProteinModel(callback: (status: any) => void): () => void;
 }
 
 /** desktop/updates.cjs */
@@ -116,6 +121,6 @@ export interface StartSession {
   missingPath?: string;
   recovery?: any;
   recoveryPath?: string;
-  selection?: { kind: 'molecule' | 'schema'; id: string; project: string };
+  selection?: { kind: 'molecule' | 'schema' | 'polymer'; id: string; project: string };
   warnings?: string[];
 }

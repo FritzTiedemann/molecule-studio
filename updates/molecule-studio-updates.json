@@ -3,6 +3,177 @@
   "product": "Molecule Studio",
   "versions": [
     {
+      "version": "5.8.0",
+      "date": "2026-11-29",
+      "notes": "### Polymer-Editor (neu)\n- **Polymere als dritte Zeichnungsart** neben Molekülen und Schemata: Kunststoffe (synthetische Polymere), Peptide und\n  Proteine, DNA und RNA. Sie stehen in der Projektleiste unter „Polymere“ und lassen sich wie Zeichnungen umbenennen,\n  in Ordner verschieben, löschen und rückgängig machen. Ein neues Polymer beginnt mit einem Beispiel, leer, aus Text\n  (FASTA, HELM), aus einer Datei oder mit einer Online-Suche. Ein Dokument beschreibt ein Molekül; mehrere Einträge\n  einer Datei oder eines Texts werden mehrere Dokumente, ein Komplex aus einer Strukturdatei bleibt eines.\n- **Sequenz ohne Längengrenze:** Die Zeilen brechen nach der Fensterbreite in Zehnerblöcken um, mit der Position über\n  jedem Block und Anfang und Ende jeder Zeile. Buchstaben lassen sich nach Art färben. Jede Ansicht ist zoombar (−/+\n  oder Strg+Mausrad). Weitere Ansichten: Perlenkette, bei DNA Basensymbole (eine Leiter mit farbigen, ineinander\n  greifenden Bausteinen) und Doppelstrang, bei RNA Sekundärstruktur und Basensymbole. Gesucht wird nach Position oder\n  Motiv. „Laden“ holt eine Datei oder ein Online-Ergebnis in das offene Dokument.\n- **Kennzahlen mit Herkunft:** Summenformel, mittlere und monoisotopische Masse, Ladung bei pH 7, pI und ε₂₈₀ (mit\n  Disulfidbrücken), GC-Gehalt und eine Tm-Näherung für Oligonukleotide. Jeder Wert nennt sein Verfahren.\n- **Analyse:** Hydropathie entlang der Kette (Kyte–Doolittle, mögliche Membranhelices), Nettoladung gegen pH,\n  Zusammensetzung, GRAVY, aliphatischer Index und Aromatenanteil; bei DNA und RNA GC-Verlauf, offene Leseraster in\n  allen Rahmen und Schnittstellen von 20 gängigen Restriktionsenzymen.\n- **3D für jede Art:** DNA und RNA als idealisiertes Modell und mit allen Atomen (B-DNA bzw. A-RNA aus\n  Standardgeometrie); Proteinstrukturen mit Band, Band mit Seitenketten, Rückgrat-Spur, Stäbchen, Kugel-Stab, Kalotten\n  oder Oberfläche, gefärbt nach Sekundärstruktur, Kette, Regenbogen, Hydrophobie, Element oder Vertrauen; Kunststoffe\n  als berechnetes Kettenstück (ETKDG und MMFF94) mit farbig abgesetzten Einheiten. Jede 3D-Ansicht lässt sich als\n  Bild speichern oder kopieren; unten steht klein die Herkunft der Struktur und „Molecule Studio“. Das gilt jetzt\n  auch für die 3D-Ansicht von Molekülen.\n- **Mehrere Strukturen je Molekül als Tabs:** neue Struktur mit „+“, Umbenennen per Doppelklick, Schließen mit „×“\n  (mit Rückfrage, wenn nicht exportiert); jede Struktur als PDB- oder mmCIF-Datei exportierbar. Zwei Tabs lassen sich\n  überlagert oder nebeneinander vergleichen: RMSD, Identität, abweichende Reste rot. Auch Strukturen anderer Sequenz\n  (rechts als „Andere Sequenz“ genannt). Die Struktursuche findet in der PDB Ketten gleicher Form (TM-Score).\n- **NMR-Ensembles:** Jeder Tab zeigt genau ein Modell („Modell 1 von 30“), nicht mehr alle übereinander. Die Modelle\n  und Ketten einer Datei lassen sich mit ihrer Abweichung (RMSD) auflisten und als eigene Tabs öffnen, auch die ganze\n  Datei mit allen Ketten; die Datei liegt dabei nur einmal im Projekt. In der Struktursuche steht die eigene Struktur\n  als erster Treffer, Treffer mit mehreren Modellen lassen sich aufklappen. Im Vergleich hat jede Struktur eine eigene\n  Farbe für ihre abweichenden Stellen; deren Stäbchen lassen sich abschalten.\n- **Struktur aktualisieren:** Passt eine Struktur nach einer Sequenzänderung nicht mehr, sagt das eine Meldung; „Neu\n  berechnen“ (Vorhersage), „Neu laden“ (Datenbank) bzw. „Neu zuordnen“ (Datei) bringt sie auf den Stand.\n- **Aus Datenbanken geöffnet:** Sequenz, Form und Enden sind zunächst schreibgeschützt („Bearbeitung erlauben“).\n- **Seitenleiste:** Die Überschriften Moleküle, Schemata und Polymere sind größer und klappen ihre Zeichnungen ein;\n  eingeklappte Abschnitte und Ordner bleiben es auch nach einem Neustart.\n- **Enden in 3D:** Ein 3′-Phosphat bei DNA und RNA erscheint jetzt im 3D-Modell (bisher änderte nur das 5′-Ende etwas);\n  das Modell beschriftet die Enden mit „5′-P/OH“ und „3′-P/OH“. Die RN",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "MoleculeStudio-Setup-5.8.0-x64.exe",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.8.0/MoleculeStudio-Setup-5.8.0-x64.exe",
+          "size": 670465209,
+          "sha256": "03a96077a269c522b5e26e908bbd9d4b7371dd710e4c5036ae84faab7b997353"
+        }
+      ],
+      "components": [
+        {
+          "id": "electron",
+          "set": "program",
+          "hash": "1b47ca03eaf786c69426482ed18aad955a94a13ba1d7172868b58ea23224784c",
+          "archive": {
+            "name": "program-electron-1b47ca03eaf7.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.7.0/program-electron-1b47ca03eaf7.zip",
+            "size": 49394813,
+            "sha256": "f229b6bf7757f39cbb192e26620ded69be3ec2ac733f401c5011f30b02516f00"
+          }
+        },
+        {
+          "id": "launcher",
+          "set": "program",
+          "hash": "9ceb798c8a64869909980f9a3dc785f213514dd6b61c577463956052ac674e2d",
+          "chunked": true
+        },
+        {
+          "id": "app",
+          "set": "program",
+          "hash": "5ecc577b335095144d6b36d9e246935ae385fe3000e05485e4291897560dd1b0",
+          "archive": {
+            "name": "program-app-5ecc577b3350.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.8.0/program-app-5ecc577b3350.zip",
+            "size": 21295823,
+            "sha256": "2cb551c4eae1d30502c84cf365a87bcdb51cad77bcacb86591f7e65e7ec1d6fa"
+          }
+        },
+        {
+          "id": "chemistry",
+          "set": "program",
+          "hash": "9d58d73ba6fb295b7bf08a6046230889efef838b266b1f5a8bbc5ea2ff665e45",
+          "archive": {
+            "name": "program-chemistry-9d58d73ba6fb.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.8.0/program-chemistry-9d58d73ba6fb.zip",
+            "size": 24708830,
+            "sha256": "624e9d408e9acca2bcf2adc454e0f2e14eec93e5306369a45d51ca548e5fbda8"
+          }
+        },
+        {
+          "id": "java",
+          "set": "program",
+          "hash": "4294778e145df0c4081ef0aa2aa5cc7157ca30306bfc83c5cc15efb6d144488b",
+          "archive": {
+            "name": "program-java-4294778e145d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/program-java-4294778e145d.zip",
+            "size": 49209596,
+            "sha256": "02cac73245684a91875153944093b36c69cb25d05759f1b40fc349e2a2a12440"
+          }
+        },
+        {
+          "id": "python",
+          "set": "program",
+          "hash": "7b3dc2d9b5ff19958a957275179735321955418b19b9fe491bc61659d8a3008c",
+          "archive": {
+            "name": "program-python-7b3dc2d9b5ff.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/program-python-7b3dc2d9b5ff.zip",
+            "size": 87119909,
+            "sha256": "a9e23da01027b13e97df3fe68597d8cf3edff9de2d16ef21c308bc4548be29ff"
+          }
+        },
+        {
+          "id": "quantum",
+          "set": "program",
+          "hash": "2c93e4287d2dc58d9c1a7958f4a8d0d35cb6a8e0755838955f37eabb61c6e2c9",
+          "archive": {
+            "name": "program-quantum-2c93e4287d2d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/program-quantum-2c93e4287d2d.zip",
+            "size": 355626560,
+            "sha256": "f4bbab27b55e51a9034cd1002f127f576755e69ce6c578e43249846377e1e79b"
+          }
+        },
+        {
+          "id": "ml-meta",
+          "set": "ml",
+          "hash": "0c09a3f2896e76d6cdff3bfea127807fbfb09fbfb28dd0f68fc2d6e84fa23074",
+          "archive": {
+            "name": "ml-ml-meta-0c09a3f2896e.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-meta-0c09a3f2896e.zip",
+            "size": 14018,
+            "sha256": "1f886ec865e75e04365de8d716589cde1415d9a2e54e35c22869ba8c6532d820"
+          }
+        },
+        {
+          "id": "ml-flower",
+          "set": "ml",
+          "hash": "80008e83510f65a09bb2945bf4460e2d83cbae2e437f86259e71bb2ff96e14e6",
+          "archive": {
+            "name": "ml-ml-flower-80008e83510f.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-flower-80008e83510f.zip",
+            "size": 59389220,
+            "sha256": "2a593d214e5730d126eddef70438a1fc96da23a499a10c057a3118735d87d397"
+          }
+        },
+        {
+          "id": "ml-torch",
+          "set": "ml",
+          "hash": "0bec01ccc99ad29be383835c0b20fb867a7081796dde3c9d19709351307517a2",
+          "archive": {
+            "name": "ml-ml-torch-0bec01ccc99a.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-torch-0bec01ccc99a.zip",
+            "size": 97554857,
+            "sha256": "85ad741d9ebb284a9018ad683ca552c2ca28acdbd5eca23ecd5860d5d995653d"
+          }
+        },
+        {
+          "id": "ml-deps",
+          "set": "ml",
+          "hash": "6c0990b9e4e5022dd74f47c214025d01a8cd276f5b2e5833ccd715a1dc124e9d",
+          "archive": {
+            "name": "ml-ml-deps-6c0990b9e4e5.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-deps-6c0990b9e4e5.zip",
+            "size": 14385231,
+            "sha256": "3ee55f9520409236fe273e7b968e1e9ec57aad77f05a5e50213f76200e85ecf4"
+          }
+        },
+        {
+          "id": "ml-retro",
+          "set": "ml",
+          "hash": "17d7a84aaa381adf13db2ccc2d792a26c69a0d2c30267ae3c8c054fa0740a0d3",
+          "archive": {
+            "name": "ml-ml-retro-17d7a84aaa38.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-retro-17d7a84aaa38.zip",
+            "size": 87036194,
+            "sha256": "cc09d3c0f01716e19d9bb8f4be6f54f7f3b89d60d319229896d823fcb928ffab"
+          }
+        }
+      ],
+      "chunkPacks": [
+        {
+          "name": "program-launcher-chunks-5.8.0.bin",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.8.0/program-launcher-chunks-5.8.0.bin",
+          "size": 1048576,
+          "sha256": "2f66edc182897fee733f9db279a629fb22c05eaf2d02dd547ca8c76e1e434a34",
+          "chunks": [
+            {
+              "sha256": "2f66edc182897fee733f9db279a629fb22c05eaf2d02dd547ca8c76e1e434a34",
+              "size": 1048576
+            }
+          ]
+        }
+      ],
+      "manifests": {
+        "program": {
+          "name": "program-manifest-5.8.0.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.8.0/program-manifest-5.8.0.json",
+          "size": 3763108,
+          "sha256": "12a8c630e180d345534e82baa4112bd8836c8054986f3e493a48f6b200a95132"
+        },
+        "ml": {
+          "name": "ml-manifest-5.8.0.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.8.0/ml-manifest-5.8.0.json",
+          "size": 803961,
+          "sha256": "6e9a34ad6c8c51d384c069dd6ea9c2e9f3c536bc8daae473978383962915139f"
+        }
+      }
+    },
+    {
       "version": "5.7.0",
       "date": "2026-11-28",
       "notes": "### Reaktionen und Mechanismen\n- **Mechanismen ohne KI-Assistent:** Die regelbasierte Mechanismussuche läuft jetzt auch, wenn der KI-Assistent nicht\n  eingerichtet ist. Ergebnisse ohne KI tragen kein KI-Etikett mehr.\n- **Mechanismen im Schema:** Ein eingefügter Mechanismus kommt mit echten Elektronenpfeilen des Zeichen-Editors an, mit\n  seinen Hervorhebungen an Atomen und Bindungen und mit tiefgestellten Zahlen in Formeln.\n- **Getrennte Suchen:** Der Reaktionsplaner hat getrennte Knöpfe für die regelbasierte Suche (immer verfügbar, auch\n  mit eingeschaltetem KI-Assistenten), die Suche mit dem KI-Assistenten und die Suche mit dem lokalen Reaktionsmodell\n  (FlowER, wenn die KI-Reaktionsmodelle installiert sind). Sind Assistent und Modelle da, startet „Alle Suchen“ alles\n  zusammen; der Assistent bewertet die Wege und zeigt den wahrscheinlichsten zuerst, mit Begründung.\n- **Mechanismus im Schema aufgeräumt:** Keine Atom-Mapping-Nummern mehr, wenn die Atomnummern aus sind. Wasserstoffe,\n  die kein Pfeil benutzt, stehen in der Beschriftung (OH, H₂O). C=O⁺–H ist keine gekreuzte Doppelbindung mehr.\n  Pluszeichen liegen nicht mehr unter Elektronenpfeilen.\n- **Stereochemie der Bromaddition:** Die Halogenierung von Alkenen ist eine anti-Addition. Aus Cyclohexen entsteht\n  trans-1,2-Dibromcyclohexan, aus trans-2-Buten die meso-Form, aus cis-2-Buten das Racemat. Passt nur die Konstitution\n  (etwa beim cis-Produkt), nennt die Suche den Grund.\n- **Abgleich nach Aufarbeitung:** Endet ein Regelweg bei einer anderen Protonierungs- oder Ionenform als das gezeichnete\n  Produkt, wird er trotzdem gefunden und entsprechend gekennzeichnet. Das betrifft zum Beispiel das Enolat statt des\n  β-Ketoesters bei der Claisen-Kondensation und Br⁻ statt HBr bei E1 und Sonogashira.\n- **Weitere Suchfälle:** Ein gezeichnetes Wasser oder ein Alkohol darf als Nukleophil und als Base dienen. Neu ist die\n  Regel „SN1 mit 1,2-Hydridverschiebung“.\n- **Neue Namensreaktionen** mit geprüften Einzelschritten: Dieckmann-Kondensation, Pinakol-Umlagerung,\n  Baeyer–Villiger-Oxidation, Cannizzaro-Reaktion, Benzilsäure-Umlagerung und Beckmann-Umlagerung. Heck-Reaktion und\n  Robinson-Anellierung kommen als Nettoumwandlung hinzu. Diese Fälle findet die Suche jetzt in unter einer Sekunde;\n  vorher lief sie bis zum Zeitlimit.\n- Bei einer Nettoumwandlung sagt der Planer jetzt klar, dass keine Einzelschritte erzeugt wurden, und wie man sie im\n  Schema von Hand ergänzt. Eine Regel, die E/Z oder R/S offenlässt, passt jetzt auch zu einem Produkt mit gezeichneter\n  Konfiguration; diese Konfiguration ist dann als nicht geprüft markiert.\n- **Stoff hinzufügen** im Reaktionsplaner sucht wie die Suche im lokalen Wörterbuch und auf Wunsch online (PubChem).\n\n### Analyse\n- **Spektren:** Signale ohne passende Referenzumgebung heißen „Nicht aufgelöst“; vorher zeigten etwa die drei P-Atome\n  von ATP denselben Mittelwert. Bei ³¹P steht ein Hinweis auf pH, Gegenionen und Lösungsmittel. Mögliche Überlagerungen\n  werden genannt, und beim Kopieren gehen diese Hinweise mit. Fehlt eine Vorhersage, steht der Grund da (Radikal,\n  Isotopenmarkierung, Komplexbindung).\n- **3D und Partialladungen** sagen schon vor dem Start, wenn sie eine Struktur nicht rechnen können, etwa ein Salz aus\n  getrennten Ionen, ein Metallion oder einen Komplex.\n- **Koordinationszahl:** Sie zählt alle Bindungen vom Metall zu den Liganden. Cisplatin hat jetzt 4 statt 2.\n- **Namen ohne Internet:** Salze (z. B. Natriumbenzoat, Calciumdibenzoat) und isotopenmarkierte Moleküle (z. B.\n  (2-¹³C)Ethanol) bekommen lokal geprüfte Namen. Bei Radikalen nennt die Meldung den Grund.\n- **Lange Rechnungen** zeigen nach 15 Sekunden einen Hinweis, dass lokal gerechnet wird und „Abbrechen“ sofort beendet.\n  Lokale Namen werden zwischengespeichert.\n\n### Dateien und Export\n- **cis/trans an Platin und anderen quadratisch-planaren Metallen** bleibt beim Speichern als OCT, CDXML und CDX und im\n  Zeichen-Editor erhalten. Der Export nennt bei solchen Strukture",

@@ -1,6 +1,7 @@
 import { label as tr } from './app-language';
 import { StudioSwitch } from './StudioSwitch';
 import { MlModelsInfo } from './MlModelsInfo';
+import { ProteinModelInfo } from './ProteinModelInfo';
 import React, { useEffect, useState } from 'react';
 import { Download, Trash2, Check, Square, ShieldCheck, Monitor, Cloud, Power } from 'lucide-react';
 import { Action, Field } from './App';
@@ -154,6 +155,7 @@ export function AISettings(p: PanelProps) {
         </span>
       </div>
       <MlModelsInfo onError={p.onError} onNotice={p.onNotice} />
+      <ProteinModelInfo onError={p.onError} onNotice={p.onNotice} />
       <div className="ai-body">
         <h3>{tr('KI-Sprachassistent', 'AI language assistant')}</h3>
         <p className="hint">

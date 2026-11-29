@@ -762,6 +762,9 @@ def conformer(g):
                 bonds=[dict(a=b.GetBeginAtomIdx(),b=b.GetEndAtomIdx(),order=int(b.GetBondTypeAsDouble()),aromatic=m.GetBondWithIdx(b.GetIdx()).GetIsAromatic()) for b in visual.GetBonds()])
 
 def run(req):
+    if req.get('action') in ('polymerUnit','polymerChain3D'):
+        import polymer3d
+        return polymer3d.unit(req) if req['action']=='polymerUnit' else polymer3d.chain(req)
     if req.get('action')=='coordinationAnalysis':
         import coordination
         return coordination.inspect(sys.modules[__name__],req)

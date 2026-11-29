@@ -213,3 +213,15 @@
   margin: 4px 0;
   min-width: 572px;
 }
+.nav-hint {
+  display: block;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 12px 6px 30px;
+}
+.nav-hint:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}

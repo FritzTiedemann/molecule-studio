@@ -1,0 +1,200 @@
+{
+ "version": 1,
+ "name": "ESMFold v1 (facebook/esmfold_v1)",
+ "revision": "75a3841ee059df2bf4d56688166c8fb459ddd97a",
+ "license": "MIT (ESMFold, Meta Platforms); packages under their own licences (Apache-2.0, BSD, MIT, PSF)",
+ "licenses": [
+  "https://github.com/facebookresearch/esm/blob/main/LICENSE",
+  "https://huggingface.co/facebook/esmfold_v1/blob/75a3841ee059df2bf4d56688166c8fb459ddd97a/README.md"
+ ],
+ "files": [
+  {
+   "kind": "wheel",
+   "file": "transformers-4.46.3-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/51/51/b87caa939fedf307496e4dbf412f4b909af3d9ca8b189fc3b65c1faa456f/transformers-4.46.3-py3-none-any.whl",
+   "bytes": 10034536,
+   "sha256": "a12ef6f52841fd190a3e5602145b542d03507222f2c64ebb7ee92e8788093aef"
+  },
+  {
+   "kind": "wheel",
+   "file": "huggingface_hub-0.26.5-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/44/5a/dc6af87c61f89b23439eb95521e4e99862636cfd538ae12fd36be5483e5f/huggingface_hub-0.26.5-py3-none-any.whl",
+   "bytes": 447766,
+   "sha256": "fb7386090bbe892072e64b85f7c4479fd2d65eea5f2543327c970d5169e83924"
+  },
+  {
+   "kind": "wheel",
+   "file": "safetensors-0.4.5-cp312-none-win_amd64.whl",
+   "url": "https://files.pythonhosted.org/packages/f1/5f/ab6b6cec85b40789801f35b7d2fb579ae242d8193929974a106d5ff5c835/safetensors-0.4.5-cp312-none-win_amd64.whl",
+   "bytes": 286307,
+   "sha256": "b5a8810ad6a6f933fff6c276eae92c1da217b39b4d8b1bc1c0b8af2d270dc532"
+  },
+  {
+   "kind": "wheel",
+   "file": "tokenizers-0.20.3-cp312-none-win_amd64.whl",
+   "url": "https://files.pythonhosted.org/packages/bd/68/61d85ae7ae96dde7d0974ff3538db75d5cdc29be2e4329cd7fc51a283e22/tokenizers-0.20.3-cp312-none-win_amd64.whl",
+   "bytes": 2380725,
+   "sha256": "44def74cee574d609a36e17c8914311d1b5dbcfe37c55fd29369d42591b91cf2"
+  },
+  {
+   "kind": "wheel",
+   "file": "accelerate-1.1.1-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/d1/d5/0050b2820a1e709ffa623f9a9e8ae42d0903535f2150613cbfeb7f16932a/accelerate-1.1.1-py3-none-any.whl",
+   "bytes": 333211,
+   "sha256": "61edd81762131b8d4bede008643fa1e1f3bf59bec710ebda9771443e24feae02"
+  },
+  {
+   "kind": "wheel",
+   "file": "psutil-6.1.0-cp37-abi3-win_amd64.whl",
+   "url": "https://files.pythonhosted.org/packages/11/91/87fa6f060e649b1e1a7b19a4f5869709fbf750b7c8c262ee776ec32f3028/psutil-6.1.0-cp37-abi3-win_amd64.whl",
+   "bytes": 254228,
+   "sha256": "a8fb3752b491d246034fa4d279ff076501588ce8cbcdbb62c32fd7a377d996be"
+  },
+  {
+   "kind": "wheel",
+   "file": "regex-2024.11.6-cp312-cp312-win_amd64.whl",
+   "url": "https://files.pythonhosted.org/packages/38/ec/ad2d7de49a600cdb8dd78434a1aeffe28b9d6fc42eb36afab4a27ad23384/regex-2024.11.6-cp312-cp312-win_amd64.whl",
+   "bytes": 273567,
+   "sha256": "a93c194e2df18f7d264092dc8539b8ffb86b45b899ab976aa15d48214138e81b"
+  },
+  {
+   "kind": "wheel",
+   "file": "PyYAML-6.0.2-cp312-cp312-win_amd64.whl",
+   "url": "https://files.pythonhosted.org/packages/0c/e8/4f648c598b17c3d06e8753d7d13d57542b30d56e6c2dedf9c331ae56312e/PyYAML-6.0.2-cp312-cp312-win_amd64.whl",
+   "bytes": 156338,
+   "sha256": "7e7401d0de89a9a855c839bc697c079a4af81cf878373abd7dc625847d25cbd8"
+  },
+  {
+   "kind": "wheel",
+   "file": "tqdm-4.67.1-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/d0/30/dc54f88dd4a2b5dc8a0279bdd7270e735851848b762aeb1c1184ed1f6b14/tqdm-4.67.1-py3-none-any.whl",
+   "bytes": 78540,
+   "sha256": "26445eca388f82e72884e0d580d5464cd801a3ea01e63e5601bdff9ba6a48de2"
+  },
+  {
+   "kind": "wheel",
+   "file": "colorama-0.4.6-py2.py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl",
+   "bytes": 25335,
+   "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+  },
+  {
+   "kind": "wheel",
+   "file": "requests-2.32.3-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/f9/9b/335f9764261e915ed497fcdeb11df5dfd6f7bf257d4a6a2a686d80da4d54/requests-2.32.3-py3-none-any.whl",
+   "bytes": 64928,
+   "sha256": "70761cfe03c773ceb22aa2f671b4757976145175cdfca038c02654d061d6dcc6"
+  },
+  {
+   "kind": "wheel",
+   "file": "urllib3-2.2.3-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/ce/d9/5f4c13cecde62396b0d3fe530a50ccea91e7dfc1ccf0e09c228841bb5ba8/urllib3-2.2.3-py3-none-any.whl",
+   "bytes": 126338,
+   "sha256": "ca899ca043dcb1bafa3e262d73aa25c465bfb49e0bd9dd5d59f1d0acba2f8fac"
+  },
+  {
+   "kind": "wheel",
+   "file": "idna-3.10-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/76/c6/c88e154df9c4e1a2a66ccf0005a88dfb2650c1dffb6f5ce603dfbd452ce3/idna-3.10-py3-none-any.whl",
+   "bytes": 70442,
+   "sha256": "946d195a0d259cbba61165e88e65941f16e9b36ea6ddb97f00452bae8b1287d3"
+  },
+  {
+   "kind": "wheel",
+   "file": "certifi-2024.8.30-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/12/90/3c9ff0512038035f59d279fddeb79f5f1eccd8859f06d6163c58798b9487/certifi-2024.8.30-py3-none-any.whl",
+   "bytes": 167321,
+   "sha256": "922820b53db7a7257ffbda3f597266d435245903d80737e34f8a45ff3e3230d8"
+  },
+  {
+   "kind": "wheel",
+   "file": "charset_normalizer-3.4.0-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/bf/9b/08c0432272d77b04803958a4598a51e2a4b51c06640af8b8f0f908c18bf2/charset_normalizer-3.4.0-py3-none-any.whl",
+   "bytes": 49446,
+   "sha256": "fe9f97feb71aa9896b81973a7bbada8c49501dc73e58a10fcef6663af95e5079"
+  },
+  {
+   "kind": "wheel",
+   "file": "packaging-24.2-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/88/ef/eb23f262cca3c0c4eb7ab1933c3b1f03d021f2c48f54763065b6f0e321be/packaging-24.2-py3-none-any.whl",
+   "bytes": 65451,
+   "sha256": "09abb1bccd265c01f4a3aa3f7a7db064b36514d2cba19a2f694fe6150451a759"
+  },
+  {
+   "kind": "wheel",
+   "file": "filelock-3.16.1-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/b9/f8/feced7779d755758a52d1f6635d990b8d98dc0a29fa568bbe0625f18fdf3/filelock-3.16.1-py3-none-any.whl",
+   "bytes": 16163,
+   "sha256": "2082e5703d51fbf98ea75855d9d5527e33d8ff23099bec374a134febee6946b0"
+  },
+  {
+   "kind": "wheel",
+   "file": "fsspec-2024.10.0-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/c6/b2/454d6e7f0158951d8a78c2e1eb4f69ae81beb8dca5fee9809c6c99e9d0d0/fsspec-2024.10.0-py3-none-any.whl",
+   "bytes": 179641,
+   "sha256": "03b9a6785766a4de40368b88906366755e2819e758b83705c88cd7cb5fe81871"
+  },
+  {
+   "kind": "wheel",
+   "file": "typing_extensions-4.12.2-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/26/9f/ad63fc0248c5379346306f8668cda6e2e2e9c95e01216d2b8ffd9ff037d0/typing_extensions-4.12.2-py3-none-any.whl",
+   "bytes": 37438,
+   "sha256": "04e5ca0351e0f3f85c6853954072df659d0d13fac324d0072316b67d7794700d"
+  },
+  {
+   "kind": "wheel",
+   "file": "sympy-1.13.1-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/b2/fe/81695a1aa331a842b582453b605175f419fe8540355886031328089d840a/sympy-1.13.1-py3-none-any.whl",
+   "bytes": 6189177,
+   "sha256": "db36cdc64bf61b9b24578b6f7bab1ecdd2452cf008f34faa33776680c26d66f8"
+  },
+  {
+   "kind": "wheel",
+   "file": "mpmath-1.3.0-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl",
+   "bytes": 536198,
+   "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c"
+  },
+  {
+   "kind": "wheel",
+   "file": "networkx-3.4.2-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/b9/54/dd730b32ea14ea797530a4479b2ed46a6fb250f682a9cfb997e968bf0261/networkx-3.4.2-py3-none-any.whl",
+   "bytes": 1723263,
+   "sha256": "df5d4365b724cf81b8c6a7312509d0c22386097011ad1abe274afd5e9d3bbc5f"
+  },
+  {
+   "kind": "wheel",
+   "file": "jinja2-3.1.4-py3-none-any.whl",
+   "url": "https://files.pythonhosted.org/packages/31/80/3a54838c3fb461f6fec263ebf3a3a41771bd05190238de3486aae8540c36/jinja2-3.1.4-py3-none-any.whl",
+   "bytes": 133271,
+   "sha256": "bc5dd2abb727a5319567b7a813e6a2e7318c39f4f487cfe6c89c6f9c7d25197d"
+  },
+  {
+   "kind": "wheel",
+   "file": "MarkupSafe-3.0.2-cp312-cp312-win_amd64.whl",
+   "url": "https://files.pythonhosted.org/packages/c1/80/a61f99dc3a936413c3ee4e1eecac96c0da5ed07ad56fd975f1a9da5bc630/MarkupSafe-3.0.2-cp312-cp312-win_amd64.whl",
+   "bytes": 15601,
+   "sha256": "8e06879fc22a25ca47312fbe7c8264eb0b662f6db27cb2d3bbbc74b1df4b9b87"
+  },
+  {
+   "kind": "wheel",
+   "file": "torch-2.6.0+cpu-cp312-cp312-win_amd64.whl",
+   "url": "https://download-r2.pytorch.org/whl/cpu/torch-2.6.0%2Bcpu-cp312-cp312-win_amd64.whl",
+   "bytes": 206493444,
+   "sha256": "4027d982eb2781c93825ab9527f17fbbb12dbabf422298e4b954be60016f87d8"
+  },
+  {
+   "kind": "model",
+   "file": "pytorch_model.bin",
+   "bytes": 8442062570,
+   "sha256": "2ee07356b125d1e3e57503c204111fd7323347fc4735d41d3caac57c2a78e116",
+   "url": "https://huggingface.co/facebook/esmfold_v1/resolve/75a3841ee059df2bf4d56688166c8fb459ddd97a/pytorch_model.bin"
+  }
+ ],
+ "inline": {
+  "config.json": "{\n  \"architectures\": [\n    \"EsmForProteinFolding\"\n  ],\n  \"attention_probs_dropout_prob\": 0.0,\n  \"classifier_dropout\": null,\n  \"emb_layer_norm_before\": false,\n  \"esmfold_config\": {\n    \"bypass_lm\": false,\n    \"embed_aa\": true,\n    \"esm_ablate_pairwise\": false,\n    \"esm_ablate_sequence\": false,\n    \"esm_input_dropout\": 0,\n    \"esm_type\": \"esm2_3B\",\n    \"fp16_esm\": false,\n    \"lddt_head_hid_dim\": 128,\n    \"trunk\": {\n      \"chunk_size\": null,\n      \"cpu_grad_checkpoint\": false,\n      \"dropout\": 0,\n      \"layer_drop\": 0,\n      \"max_recycles\": 4,\n      \"num_blocks\": 48,\n      \"pairwise_head_width\": 32,\n      \"pairwise_state_dim\": 128,\n      \"position_bins\": 32,\n      \"sequence_head_width\": 32,\n      \"sequence_state_dim\": 1024,\n      \"structure_module\": {\n        \"dropout_rate\": 0.1,\n        \"epsilon\": 1e-08,\n        \"inf\": 100000.0,\n        \"ipa_dim\": 16,\n        \"num_angles\": 7,\n        \"num_blocks\": 8,\n        \"num_heads_ipa\": 12,\n        \"num_qk_points\": 4,\n        \"num_resnet_blocks\": 2,\n        \"num_transition_layers\": 1,\n        \"num_v_points\": 8,\n        \"pairwise_dim\": 128,\n        \"resnet_dim\": 128,\n        \"sequence_dim\": 384,\n        \"trans_scale_factor\": 10\n      }\n    },\n    \"use_esm_attn_map\": false\n  },\n  \"hidden_act\": \"gelu\",\n  \"hidden_dropout_prob\": 0.0,\n  \"hidden_size\": 2560,\n  \"initializer_range\": 0.02,\n  \"intermediate_size\": 10240,\n  \"is_folding_model\": true,\n  \"layer_norm_eps\": 1e-05,\n  \"mask_token_id\": 32,\n  \"max_position_embeddings\": 1026,\n  \"model_type\": \"esm\",\n  \"num_attention_heads\": 40,\n  \"num_hidden_layers\": 36,\n  \"pad_token_id\": 1,\n  \"position_embedding_type\": \"rotary\",\n  \"token_dropout\": true,\n  \"torch_dtype\": \"float32\",\n  \"transformers_version\": \"4.25.0.dev0\",\n  \"use_cache\": true,\n  \"vocab_list\": [\n    \"<cls>\",\n    \"<pad>\",\n    \"<eos>\",\n    \"<unk>\",\n    \"L\",\n    \"A\",\n    \"G\",\n    \"V\",\n    \"S\",\n    \"E\",\n    \"R\",\n    \"T\",\n    \"I\",\n    \"D\",\n    \"P\",\n    \"K\",\n    \"Q\",\n    \"N\",\n    \"F\",\n    \"Y\",\n    \"M\",\n    \"H\",\n    \"W\",\n    \"C\",\n    \"X\",\n    \"B\",\n    \"U\",\n    \"Z\",\n    \"O\",\n    \".\",\n    \"-\",\n    \"<null_1>\",\n    \"<mask>\"\n  ],\n  \"vocab_size\": 33\n}\n",
+  "vocab.txt": "A\nR\nN\nD\nC\nQ\nE\nG\nH\nI\nL\nK\nM\nF\nP\nS\nT\nW\nY\nV\nX\n<pad>\n<mask>\n<cls>\n<sep>\n<eos>",
+  "tokenizer_config.json": "{\n  \"tokenizer_class\": \"EsmTokenizer\"\n}\n",
+  "special_tokens_map.json": "{\n  \"cls_token\": \"<cls>\",\n  \"eos_token\": \"<eos>\",\n  \"mask_token\": \"<mask>\",\n  \"pad_token\": \"A\",\n  \"unk_token\": \"<unk>\"\n}\n"
+ }
+}

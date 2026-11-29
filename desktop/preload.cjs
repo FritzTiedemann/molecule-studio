@@ -60,6 +60,9 @@ const commands = [
   'recentClear',
   'logError',
   'selfTest',
+  'readMacromolecule',
+  'onlineData',
+  'proteinModel',
 ];
 
 // The local worker and the optional assistant receive chemical data only: drawings' graphics and spectra stay here.
@@ -98,4 +101,5 @@ contextBridge.exposeInMainWorld('studioEvents', {
   onMenu: callback => listen('studio:menu', callback),
   onOpenRecent: callback => listen('studio:openRecent', callback),
   onUpdateProgress: callback => listen('studio:updateProgress', callback),
+  onProteinModel: callback => listen('studio:proteinModel', callback),
 });

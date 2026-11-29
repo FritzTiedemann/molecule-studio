@@ -20,7 +20,7 @@
 </head>
 <body><main>
 <h1>Molecule Studio</h1>
-<p class="lead">Manual for version 5.6 · Draw, check, calculate and publish molecules and reaction schemes</p>
+<p class="lead">Manual for version 5.8 · Draw, check, calculate and publish molecules, reaction schemes and polymers</p>
 
 <nav><ol>
   <li><a href="#start">Getting started</a></li>
@@ -28,6 +28,7 @@
   <li><a href="#saving">Saving, history and recovery</a></li>
   <li><a href="#analysis">Examining structures</a></li>
   <li><a href="#reactions">Reaction schemes</a></li>
+  <li><a href="#polymers">Polymers, peptides, DNA and RNA</a></li>
   <li><a href="#export">Exporting, copying and printing</a></li>
   <li><a href="#ai">AI features</a></li>
   <li><a href="#keys">Keyboard shortcuts</a></li>
@@ -35,7 +36,7 @@
 </ol></nav>
 
 <h2 id="start">1. Getting started</h2>
-<p>After starting, a new project with an empty molecule is open. On the left is the <b>project bar</b> with molecules, schemes and folders. In the middle is the <b>canvas</b> with the tool palette. At the top you find search, elements, structure functions, 3D and spectra. The <b>status bar</b> at the bottom shows the save state, molecular formula, molar mass and the result of the structure check.</p>
+<p>After starting, a new project with an empty molecule is open. On the left is the <b>project bar</b> with molecules, schemes, polymers and folders; a click on one of the headings folds its drawings away (the number next to it says how many there are) and back. Folded sections and folders stay folded after a restart. In the middle is the <b>canvas</b> with the tool palette. At the top you find search, elements, structure functions, 3D and spectra. The <b>status bar</b> at the bottom shows the save state, molecular formula, molar mass and the result of the structure check.</p>
 <p>The program follows the language of Windows on a new installation; switch it under <i>Settings → Language</i>.</p>
 <ul>
   <li><b>Open a project:</b> <kbd>Ctrl</kbd>+<kbd>O</kbd> or <i>Save ▾ → Recent</i>. Double-clicking a <code>.molstudio</code> file opens it too.</li>
@@ -75,7 +76,102 @@
 <h2 id="reactions">5. Reaction schemes</h2>
 <p>A scheme contains structure copies, arrows, plus signs, texts and conditions. The <i>Reaction</i> button opens the tabs reaction and mechanism (roles such as starting material, product, reagent, catalyst; with AI also mechanism and prediction), balance, amounts and yield, and atom mapping. In a scheme, <i>Analysis</i> examines the marked structure; if none is marked, you choose it from a list. Arranging and scheme layouts are under <i>Drawing</i>. Electron arrows dock to atoms and bonds. <kbd>Shift</kbd> pauses docking.</p>
 
-<h2 id="export">6. Exporting, copying and printing</h2>
+<h2 id="polymers">6. Polymers, peptides, DNA and RNA</h2>
+<p>Besides molecules and schemes there are polymers as a third kind. In the project bar under <i>Polymers</i>, click
+“+” and choose the kind: plastic (synthetic polymer), peptide/protein, DNA or RNA. Start with an example, empty, from
+text (FASTA, HELM or letters), from a file (structure or sequence) or with an online search. A document describes
+<b>one</b> molecule: several records of a FASTA text become several documents. A complex from a structure file (such
+as haemoglobin with four subunits) stays one molecule; each subunit can be created as a document of its own.</p>
+<ul>
+  <li><b>Sequence:</b> Type into the sequence, delete with <kbd>Backspace</kbd>/<kbd>Del</kbd>, select with
+  <kbd>Shift</kbd>+arrow or by dragging, paste FASTA or HELM with <kbd>Ctrl</kbd>+<kbd>V</kbd>. Rows break at the width
+  of the window, always in blocks of ten. Above each block stands its last position, left of a row its start and right
+  its end. <i>Colours</i> colours bases or amino acids by kind. With −/+ in the toolbar or <kbd>Ctrl</kbd>+wheel every
+  view gets larger or smaller. There is no length limit.</li>
+  <li><b>Views:</b> <i>Bead chain</i>; for DNA <i>Base symbols</i> (a ladder of coloured interlocking pieces: A–T
+  pointed, G–C round) and <i>Double strand</i>; for RNA <i>Secondary structure</i> and <i>Base symbols</i>. All
+  pictures fit the width and zoom; a click selects the residue. For the base symbols you choose how many base pairs a
+  section has before it breaks.</li>
+  <li><b>Form and ends (left):</b> switches that exclude each other: <i>Linear</i> or <i>Cyclic</i>/<i>Circular</i>;
+  only a linear chain has ends (protein: N-terminus free or acetylated, C-terminus free or amide; DNA/RNA: 5′ and 3′ end
+  as OH or phosphate). The ends show in 3D too: a 5′ or 3′ phosphate as an extra phosphate, labelled “5′-P”/“5′-OH” and “3′-P”/“3′-OH”. A ring has no ends: no terminal charges, formula without the water of the ends; a circular DNA is
+  bent into a ring in 3D (from 40 base pairs). For DNA the key figures are for the single or the double strand.</li>
+  <li><b>Load:</b> “Load ▾” in the toolbar brings a file (PDB, mmCIF, FASTA, HELM) or an online hit into the open
+  document, also an empty one. When it already has content, the program asks first.</li>
+  <li><b>Properties (right):</b> formula, average and monoisotopic mass; for peptides the charge at pH 7, pI and ε₂₈₀;
+  for DNA and RNA the GC content and an approximate melting temperature. Each value names how it was obtained.</li>
+  <li><b>Analysis:</b> for proteins the hydropathy along the chain after Kyte–Doolittle (window to choose; with window
+  19 possible membrane helices are marked), the net charge against pH with the pI, the composition as bars, GRAVY,
+  aliphatic index and aromaticity. For DNA and RNA the GC content along the chain, open reading frames in all frames
+  (can be created as a protein) and for DNA the sites of 20 common restriction enzymes. A click in a plot or a row
+  selects the place.</li>
+  <li><b>3D:</b> every kind has a 3D view. DNA and RNA: an idealised <i>Model</i> and <i>All atoms</i> of the idealised
+  helix (B-DNA or A-RNA from standard geometry, a teaching model). Proteins: a measured or predicted structure.
+  Plastics: a computed stretch of chain of 5 to 30 units, the units in alternating colours. Styles include cartoon,
+  cartoon with side chains, backbone trace, sticks, ball and stick, space filling and surface; colours by secondary
+  structure (legend: helix magenta, sheet yellow, loop white), chain, rainbow, hydrophobicity, element or confidence (pLDDT). The RNA helix is a simplification and does not match the secondary structure; the view says so. <i>Picture</i> and the copy icon give a
+  PNG; small in the lower right corner it names where the structure comes from and “Molecule Studio”. Copied and
+  pasted into a scheme or a molecule, the picture is about five six-membered rings high, at full resolution. A click on a
+  residue selects it, another click on it deselects it, clicks on others add to the selection; <i>Clear selection</i>
+  empties it.</li>
+  <li><b>Several structures (tabs):</b> a protein (DNA/RNA too, under <i>Structures</i>) can have several structures,
+  each on a tab: “+” adds one, a double click renames, “×” closes the tab and removes the structure from the project (if
+  it was not exported the program asks first; undo stays possible). <i>Export</i> saves the structure as a PDB or mmCIF
+  file, also via <i>Export</i> at the top. <i>Compare</i> shows two tabs on top of each other (superposed) or side by
+  side (turning together); residues further apart than the chosen limit (1–4 Å) or without partner are marked – crimson
+  in one structure, violet in the other, as sticks too (<i>Sticks of the differences</i> switches them off) –, with RMSD,
+  identity and the different stretches. Structures of another sequence are allowed, for example to compare different
+  proteins; the panel on the right then says “Different sequence”. <i>Structure search</i> finds chains of the same
+  shape in the PDB (TM-score); the tab's own structure comes first (“this structure”). For a structure not from the
+  PDB its coordinates are uploaded to RCSB for this – the view says so beforehand. A hit with several models (NMR) can be
+  expanded: each model with its deviation (RMSD) from the structure on the tab; chosen models open as new tabs.</li>
+  <li><b>Models and chains:</b> an NMR measurement gives several equally good structures (an ensemble). Each tab shows
+  exactly one model; the top says, for example, “model 1 of 30”. <i>Models</i> or <i>Chains and models</i> lists the
+  models of the file with their deviation from the model on the tab, and the chains of the file; chosen models, another
+  chain (mapped onto the chain of the same sequence) or the whole file with all chains open as tabs of their own,
+  without the file being stored twice. <i>Show the other chains too</i> adds the file's other chains (subunits,
+  partners, DNA) to the tab; otherwise it shows only the chain of this sequence.</li>
+  <li><b>Bringing a structure up to date:</b> when the sequence is edited, a structure no longer fits it, and a message
+  says so. <i>Compute again</i> (ESMFold prediction), <i>Load again</i> (PDB, AlphaFold DB) or <i>Map again</i> (file)
+  brings the tab up to the sequence; the tab's name and model stay. A database structure stays that of the original
+  protein – a structure of the edited sequence comes from a prediction (+). Online predictions ask first, as the
+  sequence is sent to Meta.</li>
+  <li><b>Opened from a database:</b> an entry from UniProt, the PDB, AlphaFold DB, ENA or RNAcentral is protected at
+  first (sequence, form and ends) so that it is not changed by accident; <i>Allow editing</i> lifts that.</li>
+  <li><b>3D for your own proteins:</b> when a protein has no structure yet, <i>Create a new structure</i> stands where
+  the 3D view would be: <i>Import a structure</i> (file, PDB id or UniProt accession for AlphaFold; an empty protein
+  takes the sequence) and three more ways: (1) <i>Search
+  databases</i> finds measured structures and AlphaFold models of the same or a similar sequence through the PDB
+  sequence search, measured ones first, with identity and coverage (from 20 amino acids); (2) <i>Predict online</i>
+  computes with ESMFold at Meta (up to 400 amino acids); (3) <i>Predict locally</i> computes with ESMFold on this
+  computer once the model is installed under Settings → AI. Ways (1) and (2) send the sequence; the view says so
+  beforehand. When no way works, the view says why. Google DeepMind’s AlphaFold Server has no interface for programs;
+  the AlphaFold models of known proteins are found by way (1).</li>
+  <li><b>Structure files:</b> a PDB or mmCIF file (up to 20 MB) brings its chains from the residues seen in the
+  structure. Missing residues are listed as gaps under <i>Origin</i>, with method and resolution. A click on the model
+  selects the residue in the sequence, and a selection in the sequence is highlighted in the model.</li>
+  <li><b>Search online:</b> a name (such as “insulin”) or an id: PDB (4HHB), UniProt (P69905), ENA (J01636) or
+  RNAcentral (URS…). The hits appear as cards, measured structures first; the filter shows only measured structures,
+  sequences or predictions. Only the search text is sent. Source, version, licence and date of retrieval are kept
+  under <i>Origin</i>.</li>
+  <li><b>Selection:</b> formula and mass of a stretch, naming a region, disulfide bridges, the complement or a
+  translation as a new document. <i>Open selection as molecule (copy)</i> draws the selection (up to 60 amino
+  acids or 30 nucleotides) with all atoms as an ordinary molecule; the whole polymer is not opened as a molecule (for
+  plastics a stretch of 2 to 12 units).</li>
+  <li><b>Plastics:</b> 14 checked repeat units (PE, PP, PS, PVC, PTFE, PAN, PMMA, PEG, PET, PLA, PLLA, PA 6, PA 6.6,
+  PDMS) and your own: <i>Own unit…</i> takes the structural formula as SMILES with two attachment points <code>*</code>
+  (head and tail) or a monomer of the project whose C=C double bond opens. The program checks the unit, shows it and
+  computes its formula and mass. Homopolymer as well as alternating, block and statistical copolymers; end groups, n
+  (also from Mn) and tacticity; Mn, Mw and Đ from a distribution. Measured values such as Tg are stored with method and
+  source, never computed.</li>
+  <li><b>Export:</b> <i>Export</i> offers the picture of the view (SVG, PNG, PDF, for Word/PowerPoint), the sequence as
+  FASTA or HELM (saying beforehand what the format does not keep) and a report of the key figures.</li>
+</ul>
+<p class="note">HELM is read for peptide, RNA and DNA chains of natural building blocks, with [ac]/[am] ends,
+phosphate ends and disulfide bridges between cysteines. Anything else is refused with a reason instead of guessed.
+Projects with polymers are saved in format 5; older versions do not open them and say so.</p>
+
+<h2 id="export">7. Exporting, copying and printing</h2>
 <ul>
   <li><b>Paste into Word or PowerPoint:</b> select the structure, <kbd>Ctrl</kbd>+<kbd>C</kbd>, then <kbd>Ctrl</kbd>+<kbd>V</kbd> in Word or PowerPoint. The drawing appears as a sharp vector graphic at its real size (as in a journal) and can be enlarged freely there. The whole drawing is copied in the export area with <i>Copy for Word and PowerPoint</i>. ChemDraw pastes the same selection as an editable structure.</li>
   <li><b>Edit later:</b> the figure carries the structure inside it. Click the figure in Word, <kbd>Ctrl</kbd>+<kbd>C</kbd>, and <kbd>Ctrl</kbd>+<kbd>V</kbd> in Molecule Studio: the structure is editable again. Then copy it again and paste it over the old figure in Word. Exported SVG, PNG and EMF files also open as drawings again with <i>Open</i>.</li>
@@ -85,16 +181,17 @@
   <li><b>Print</b> (<kbd>Ctrl</kbd>+<kbd>P</kbd>): prints the open drawing through the Windows print dialog.</li>
 </ul>
 
-<h2 id="ai">7. AI features (optional)</h2>
-<p>The AI features consist of two independent parts. Both are optional, and everything else works without them.</p>
+<h2 id="ai">8. AI features (optional)</h2>
+<p>The AI features consist of three independent parts. All are optional, and everything else works without them.</p>
 <ol>
   <li><b>AI reaction models:</b> local reaction prediction (FlowER, predicts electron flows and mechanism steps) and precursor search (retrosynthesis). Install, update and remove them under <i>Settings → AI</i>; alternatively with <code>MoleculeStudio-KI-Reaktionsmodelle-Setup.exe</code>.</li>
   <li><b>AI language assistant:</b> assesses reaction mechanisms in the reaction planner and checks structures, names and polarity. Set it up under <i>Settings → AI</i>, either as a local model (download in the program, about 5 GB) or with an online provider and your own API key. It answers in the language of the program.</li>
+  <li><b>Protein structure model (ESMFold):</b> predicts the 3D structure of a protein from its sequence in the polymer editor, on this computer and without the internet. Download under <i>Settings → AI</i> (about 8 GB, straight from the original sources Hugging Face, PyPI and PyTorch with fixed checksums); it needs 12–16 GB of memory while it runs.</li>
 </ol>
 <p>The AI features are where they are needed: <i>Analysis → Check</i>, <i>Analysis → Names</i>, <i>Analysis → More → Partial charges</i> and <i>Reaction → Reaction and mechanism</i>. If the required part is missing, the tab offers to set it up. Downloads run in the background (shown in the status bar), interrupted downloads resume, and updates download only what has changed.</p>
 <p class="note">A language model is no proof of chemical plausibility. Always check suggestions chemically.</p>
 
-<h2 id="keys">8. Keyboard shortcuts</h2>
+<h2 id="keys">9. Keyboard shortcuts</h2>
 <table>
   <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd> / <kbd>O</kbd> / <kbd>S</kbd></td><td>New project / Open / Save</td></tr>
   <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Save as</td></tr>
@@ -120,7 +217,7 @@ mass and, depending on the kind, the charge at pH 7, pI, ε₂₈₀, GC content
 and RNA have “Complement” and “Translate to peptide”. <kbd>Enter</kbd> draws the chain (up to 60 amino acids or 30
 nucleotides). The figures are the usual approximations.</p>
 
-<h2 id="problems">9. If something does not work</h2>
+<h2 id="problems">10. If something does not work</h2>
 <ul>
   <li><b>“The file was changed outside the program”:</b> save a copy with <i>Save as</i> and then compare.</li>
   <li><b>“Save failed”:</b> Is the file read-only or the drive disconnected? Your changes are kept as recovery data. Save with <i>Save as</i> in another location.</li>

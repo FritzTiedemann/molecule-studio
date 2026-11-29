@@ -15,10 +15,15 @@
   }
   const same = (a, b) => JSON.stringify(stable(a ?? null)) === JSON.stringify(stable(b ?? null));
   const scope = (project, kind, id) => project + '/' + kind + '/' + id;
+  // The lists of drawings in a project and the kind each holds (polymers since 5.8.0).
+  const LISTS = ['molecules', 'reactions', 'polymers'];
+  const KIND = { molecules: 'molecule', reactions: 'schema', polymers: 'polymer' };
   function differences(before, after) {
     const patches = [];
     for (const key of new Set([...Object.keys(before), ...Object.keys(after)])) {
       if (key === 'projects' || ['appVersion', 'formatVersion', 'analysisResults'].includes(key)) continue;
+      // The same object (attachments are replaced as a whole, never changed in place): nothing to compare.
+      if (before[key] === after[key]) continue;
       if (!same(before[key], after[key]))
         patches.push({ type: 'document', key, before: copy(before[key] ?? null), after: copy(after[key] ?? null) });
     }
@@ -37,11 +42,11 @@
         continue;
       }
       for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
-        if (['molecules', 'reactions', 'id'].includes(key)) continue;
+        if ([...LISTS, 'id'].includes(key)) continue;
         if (!same(a[key], b[key]))
           patches.push({ type: 'meta', project: id, key, before: copy(a[key] ?? null), after: copy(b[key] ?? null) });
       }
-      for (const key of ['molecules', 'reactions'])
+      for (const key of LISTS)
         for (const itemId of new Set([...(a[key] || []).map(x => x.id), ...(b[key] || []).map(x => x.id)])) {
           const old = (a[key] || []).find(x => x.id === itemId),
             next = (b[key] || []).find(x => x.id === itemId);
@@ -76,7 +81,7 @@
       throw Error(
         tr('Das zugehörige Projekt ist nicht mehr vorhanden.', 'The project it belongs to no longer exists.'),
       );
-    return p.type === 'meta' ? (project[p.key] ?? null) : (project[p.key].find(x => x.id === p.id) ?? null);
+    return p.type === 'meta' ? (project[p.key] ?? null) : ((project[p.key] || []).find(x => x.id === p.id) ?? null);
   }
   function put(doc, p, value) {
     if (p.type === 'document') {
@@ -90,7 +95,9 @@
       else project[p.key] = copy(value);
       return;
     }
-    const rows = p.type === 'project' ? doc.projects : doc.projects.find(x => x.id === p.project)[p.key],
+    const owner = p.type === 'project' ? null : doc.projects.find(x => x.id === p.project);
+    if (owner) owner[p.key] ??= [];
+    const rows = p.type === 'project' ? doc.projects : owner[p.key],
       index = rows.findIndex(x => x.id === p.id);
     if (value === null) {
       if (index >= 0) rows.splice(index, 1);
@@ -127,9 +134,7 @@
       if (!patches.length) return;
       const scopes = new Set([
         ...extraScopes,
-        ...patches
-          .filter(p => p.type === 'entity')
-          .map(p => scope(p.project, p.key === 'molecules' ? 'molecule' : 'schema', p.id)),
+        ...patches.filter(p => p.type === 'entity').map(p => scope(p.project, KIND[p.key], p.id)),
       ]);
       if (!(patches.length === 1 && patches[0].type === 'entity' && patches[0].before === null)) scopes.add(key);
       this.entries = this.entries.filter(e => e.applied || !e.scopes.some(s => scopes.has(s)));
@@ -204,7 +209,7 @@
       };
     }
   }
-  const api = { History, scope, differences, same };
+  const api = { History, scope, differences, same, KIND };
   root.StudioHistory = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

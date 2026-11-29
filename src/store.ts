@@ -4,7 +4,20 @@ import { label, label as ui } from './app-language';
 import './vendor/document-library.js';
 import './vendor/document-history.js';
 import { clone, uid, chemicalStamp, StudioFlow, StudioJoints } from './core';
-import type { Document, EditorState, Graph, Project, Reaction, Molecule, Selection } from './types';
+import type { Document, DrawingKind, EditorState, Graph, Project, Reaction, Molecule, Selection } from './types';
+import { normalizePolymer, type Polymer } from './polymer/model';
+
+/** The list of a project that holds drawings of a kind. */
+export const rowsOf = (p: Project, kind: DrawingKind): any[] =>
+  kind === 'molecule' ? p.molecules : kind === 'schema' ? p.reactions : (p.polymers ??= []);
+/** Every drawing of a project with its kind, molecules first, then schemes, then polymers. */
+export const drawingsOf = (p: Project) => [
+  ...p.molecules.map(m => ({ kind: 'molecule' as const, id: m.id, item: m as any })),
+  ...p.reactions.map(r => ({ kind: 'schema' as const, id: r.id, item: r as any })),
+  ...(p.polymers || []).map(x => ({ kind: 'polymer' as const, id: x.id, item: x as any })),
+];
+/** Projects with polymers are written as format 5; without, as format 4, which older versions still open. */
+export const formatFor = (doc: Document) => (doc.projects.some(p => p.polymers?.length) ? 5 : 4);
 export const emptyGraph = (): Graph => ({
   atoms: [],
   bonds: [],
@@ -17,6 +30,7 @@ export function newDocument(name = label('Neues Projekt', 'New project')): Docum
     name,
     molecules: [{ id: uid(), name: label('Neues Molekül', 'New molecule'), graph: emptyGraph() }],
     reactions: [{ id: uid(), name: label('Neues Schema', 'New scheme'), objects: [], joints: [] }],
+    polymers: [],
     folders: [],
     layouts: [],
   };
@@ -30,7 +44,7 @@ export function newDocument(name = label('Neues Projekt', 'New project')): Docum
   };
 }
 export function migrate(raw: any): Document {
-  if (raw.formatVersion && raw.formatVersion > 4)
+  if (raw.formatVersion && raw.formatVersion > 5)
     throw Error(
       label(
         'Dieses Projekt benötigt eine neuere Molecule-Studio-Version.',
@@ -47,6 +61,16 @@ export function migrate(raw: any): Document {
   if (!Array.isArray(doc.projects) || !doc.projects.length)
     throw Error(label('Keine Projekte in dieser Datei.', 'No projects in this file.'));
   if (doc.projects.length > 200) throw Error('Zu viele Projekte.');
+  if (doc.attachments !== undefined) {
+    const ok =
+      doc.attachments &&
+      typeof doc.attachments === 'object' &&
+      Object.entries(doc.attachments).every(
+        ([k, a]: [string, any]) =>
+          /^[0-9a-f]{64}$/.test(k) && a && typeof a.text === 'string' && typeof a.name === 'string',
+      );
+    if (!ok) throw Error(label('Die angehängten Dateien sind nicht lesbar.', 'The attached files cannot be read.'));
+  }
   for (const p of doc.projects) {
     p.molecules ??= [];
     p.reactions ??= [];
@@ -55,11 +79,15 @@ export function migrate(raw: any): Document {
         throw Error(label('Ein Molekül enthält keinen lesbaren Graphen.', 'A molecule contains no readable graph.'));
     }
     for (const r of p.reactions) r.objects ??= [];
+    if (p.polymers !== undefined && !Array.isArray(p.polymers))
+      throw Error(label('Die Polymerliste ist nicht lesbar.', 'The polymer list cannot be read.'));
+    p.polymers = (p.polymers || []).map(normalizePolymer);
+    // A coordinate file that is missing from the project: the polymer keeps its sequence, the 3D view says so.
     (window as any).StudioLibrary.normalize(p);
   }
   return {
     ...doc,
-    formatVersion: 4,
+    formatVersion: formatFor(doc),
     appVersion: studioVersion,
     templates: doc.templates || [],
     database: doc.database || [],
@@ -126,6 +154,11 @@ export class DocumentStore {
   get reaction(): Reaction | undefined {
     return this.project?.reactions.find(r => r.id === this.state.documentId);
   }
+  get polymer(): Polymer | undefined {
+    return this.state.kind === 'polymer'
+      ? this.project?.polymers?.find(x => x.id === this.state.documentId)
+      : undefined;
+  }
   get graph(): Graph | undefined {
     return this.state.editObjectId
       ? this.reaction?.objects.find(o => o.id === this.state.editObjectId)?.graph
@@ -137,7 +170,7 @@ export class DocumentStore {
     Object.assign(this.state, patch);
     this.emit();
   }
-  select(kind: 'molecule' | 'schema', id: string, projectId = this.state.projectId) {
+  select(kind: DrawingKind, id: string, projectId = this.state.projectId) {
     this.endHistoryGroup();
     this.set({ kind, documentId: id, projectId, editObjectId: undefined, selection: emptySelection(), tool: 'select' });
   }
@@ -145,9 +178,12 @@ export class DocumentStore {
     if (this.state.readonly) throw Error(ui('Dieses Projekt ist schreibgeschützt.', 'This project is read-only.'));
     const before = { projectId: this.state.projectId, kind: this.state.kind, documentId: this.state.documentId },
       old = this.state.document;
+    // Saved results and attached files are not copied for each change: they are replaced as a whole when they
+    // change (attachments: a polymer's coordinates, up to 20 MB each).
     this.state.document = {
-      ...clone({ ...old, analysisResults: undefined }),
+      ...clone({ ...old, analysisResults: undefined, attachments: undefined }),
       ...(old.analysisResults ? { analysisResults: old.analysisResults } : {}),
+      ...(old.attachments ? { attachments: old.attachments } : {}),
     };
     try {
       mutate(this.state.document);
@@ -155,7 +191,8 @@ export class DocumentStore {
       this.state.document = old;
       throw error;
     }
-    if (JSON.stringify(old) === JSON.stringify(this.state.document)) return;
+    const plain = (d: Document) => JSON.stringify({ ...d, attachments: undefined });
+    if (old.attachments === this.state.document.attachments && plain(old) === plain(this.state.document)) return;
     if (chemical) {
       for (const p of this.state.document.projects)
         for (const m of p.molecules) {
@@ -240,6 +277,41 @@ export class DocumentStore {
       chemical,
     );
   }
+  /** Replaces a polymer document (the polymer editor's edits are whole-document changes; undo restores the old one). */
+  replacePolymer(
+    next: Polymer,
+    label = 'Polymer ändern',
+    attachment?: { hash: string; file: import('./types').Attachment },
+  ) {
+    this.change(
+      label,
+      () => {
+        const rows = this.project.polymers!,
+          index = rows.findIndex(x => x.id === next.id);
+        if (index < 0) throw Error(ui('Das Polymer ist nicht mehr vorhanden.', 'The polymer no longer exists.'));
+        // A structure found or predicted for this polymer is stored with it in the same step (one undo).
+        if (attachment)
+          this.state.document.attachments = { ...this.state.document.attachments, [attachment.hash]: attachment.file };
+        rows[index] = clone(next);
+      },
+      false,
+    );
+  }
+  /** attachment: a coordinate file the polymer refers to (by its SHA-256), added in the same step. */
+  addPolymer(polymer: Polymer, folderId?: string, attachment?: { hash: string; file: import('./types').Attachment }) {
+    this.change(
+      'Polymer hinzufügen',
+      () => {
+        (window as any).StudioLibrary.checkFolder(this.project, folderId);
+        if (attachment)
+          this.state.document.attachments = { ...this.state.document.attachments, [attachment.hash]: attachment.file };
+        (this.project.polymers ??= []).push({ ...clone(polymer), ...(folderId ? { folderId } : {}) });
+      },
+      false,
+    );
+    this.select('polymer', polymer.id);
+    return polymer.id;
+  }
   replaceReaction(r: Reaction, label = 'Schema ändern', chemical = false) {
     this.change(
       label,
@@ -266,19 +338,17 @@ export class DocumentStore {
     if (restored) {
       this.state.projectId = restored.project;
       this.state.documentId = restored.id;
-      this.state.kind = restored.key === 'molecules' ? 'molecule' : 'schema';
+      this.state.kind = (window as any).StudioHistory.KIND[restored.key];
     }
     let project =
       this.state.document.projects.find(p => p.id === this.state.projectId) || this.state.document.projects[0];
     if (!project)
       throw Error(label('Mindestens ein Projekt muss erhalten bleiben.', 'At least one project must remain.'));
-    const present = (this.state.kind === 'molecule' ? project.molecules : project.reactions).some(
-      x => x.id === this.state.documentId,
-    );
+    const present = rowsOf(project, this.state.kind).some(x => x.id === this.state.documentId);
     if (!present && result.fallbackKey) {
       const [pid, kind, id] = result.fallbackKey.split('/'),
         other = this.state.document.projects.find(p => p.id === pid),
-        rows = kind === 'molecule' ? other?.molecules : other?.reactions;
+        rows = other && rowsOf(other, kind);
       if (rows?.some(x => x.id === id)) {
         this.state.projectId = pid;
         this.state.documentId = id;
@@ -286,18 +356,12 @@ export class DocumentStore {
         project = other!;
       }
     }
-    const stillPresent = (this.state.kind === 'molecule' ? project.molecules : project.reactions).some(
-      x => x.id === this.state.documentId,
-    );
-    const fallback = project.molecules[0] || project.reactions[0];
+    const stillPresent = rowsOf(project, this.state.kind).some(x => x.id === this.state.documentId);
+    const fallback = drawingsOf(project)[0];
     this.set({
       projectId: project.id,
       documentId: stillPresent ? this.state.documentId : fallback?.id || 'library',
-      kind: stillPresent
-        ? this.state.kind
-        : project.molecules.length || !project.reactions.length
-          ? 'molecule'
-          : 'schema',
+      kind: stillPresent ? this.state.kind : fallback?.kind || 'molecule',
       selection: emptySelection(),
       editObjectId: undefined,
       dirty: true,
@@ -310,13 +374,12 @@ export class DocumentStore {
     window.dispatchEvent(new Event('studio-project-loaded'));
     this.history.clear();
     const p = document.projects[0],
-      m = p.molecules[0],
-      r = p.reactions[0];
+      first = drawingsOf(p)[0];
     this.set({
       document,
       projectId: p.id,
-      documentId: m?.id || r?.id || 'library',
-      kind: r && !m ? 'schema' : 'molecule',
+      documentId: first?.id || 'library',
+      kind: first?.kind || 'molecule',
       editObjectId: undefined,
       selection: emptySelection(),
       dirty: false,
@@ -382,7 +445,7 @@ export class DocumentStore {
       false,
     );
   }
-  renameDrawing(projectId: string, kind: 'molecule' | 'schema', id: string, name: string) {
+  renameDrawing(projectId: string, kind: DrawingKind, id: string, name: string) {
     this.change(
       'Zeichnung umbenennen',
       () => {
@@ -391,7 +454,7 @@ export class DocumentStore {
       false,
     );
   }
-  moveDrawing(projectId: string, kind: 'molecule' | 'schema', id: string, folderId?: string) {
+  moveDrawing(projectId: string, kind: DrawingKind, id: string, folderId?: string) {
     this.change(
       folderId ? 'Zeichnung in Ordner verschieben' : 'Zeichnung aus Ordner nehmen',
       () => {
@@ -409,24 +472,22 @@ export class DocumentStore {
       false,
     );
   }
-  removeDrawing(projectId: string, kind: 'molecule' | 'schema', id: string) {
-    this.removeDrawings(projectId, [{ kind, id }], kind === 'molecule' ? 'Molekül löschen' : 'Schema löschen');
+  removeDrawing(projectId: string, kind: DrawingKind, id: string) {
+    this.removeDrawings(
+      projectId,
+      [{ kind, id }],
+      kind === 'molecule' ? 'Molekül löschen' : kind === 'schema' ? 'Schema löschen' : 'Polymer löschen',
+    );
   }
   removeFolder(projectId: string, folderId: string) {
     const p = this.libraryProject(projectId);
     (window as any).StudioLibrary.checkFolder(p, folderId);
-    const items = [
-      ...p.molecules.filter(m => m.folderId === folderId).map(m => ({ kind: 'molecule' as const, id: m.id })),
-      ...p.reactions.filter(r => r.folderId === folderId).map(r => ({ kind: 'schema' as const, id: r.id })),
-    ];
+    const items = drawingsOf(p)
+      .filter(x => x.item.folderId === folderId)
+      .map(({ kind, id }) => ({ kind, id }));
     this.removeDrawings(projectId, items, 'Ordner und Zeichnungen löschen', folderId);
   }
-  removeDrawings(
-    projectId: string,
-    items: { kind: 'molecule' | 'schema'; id: string }[],
-    label: string,
-    folderId?: string,
-  ) {
+  removeDrawings(projectId: string, items: { kind: DrawingKind; id: string }[], label: string, folderId?: string) {
     const p = this.libraryProject(projectId),
       removed = (kind: string, id: string) => items.some(x => x.kind === kind && x.id === id);
     for (const x of items)
@@ -434,15 +495,12 @@ export class DocumentStore {
         throw Error(ui('Die Zeichnung ist nicht mehr vorhanden.', 'The drawing no longer exists.'));
     const active = projectId === this.state.projectId && removed(this.state.kind, this.state.documentId),
       kind = this.state.kind,
-      all = [
-        ...p.molecules.map(m => ({ kind: 'molecule' as const, id: m.id })),
-        ...p.reactions.map(r => ({ kind: 'schema' as const, id: r.id })),
-      ],
+      all = drawingsOf(p).map(({ kind, id }) => ({ kind, id })),
       remaining = all.filter(x => !removed(x.kind, x.id));
     const same = remaining.filter(x => x.kind === kind),
       prior = all.filter(x => x.kind === kind).findIndex(x => x.id === this.state.documentId),
       fallback = same[Math.min(Math.max(0, prior), same.length - 1)] || remaining[0],
-      next = { kind: fallback?.kind || ('molecule' as const), id: fallback?.id || 'library' };
+      next = { kind: fallback?.kind || ('molecule' as DrawingKind), id: fallback?.id || 'library' };
     this.endHistoryGroup();
     this.change(
       label,
@@ -450,6 +508,7 @@ export class DocumentStore {
         const current = this.libraryProject(projectId);
         current.molecules = current.molecules.filter(m => !removed('molecule', m.id));
         current.reactions = current.reactions.filter(r => !removed('schema', r.id));
+        if (current.polymers) current.polymers = current.polymers.filter(x => !removed('polymer', x.id));
         if (folderId) current.folders = current.folders?.filter(f => f.id !== folderId);
         if (this.state.document.analysisResults)
           this.state.document.analysisResults = { ...this.state.document.analysisResults };

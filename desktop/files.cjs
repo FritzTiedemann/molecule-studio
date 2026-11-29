@@ -88,7 +88,8 @@ class ProjectFiles {
       token,
       path: canonical,
       document: doc,
-      readonly: Number(doc.formatVersion || 1) > 4,
+      // Format 5 (since 5.8.0): projects with polymers. A newer format opens read-only.
+      readonly: Number(doc.formatVersion || 1) > 5,
       legacy: !doc.formatVersion,
     };
   }
@@ -106,7 +107,7 @@ class ProjectFiles {
     if (!target) throw Error(tr('Bitte zuerst einen Speicherort wählen.', 'Please choose a save location first.'));
     if (
       !document ||
-      ![2, 3, 4].includes(document.formatVersion) ||
+      ![2, 3, 4, 5].includes(document.formatVersion) ||
       !Array.isArray(document.projects) ||
       document.projects.length < 1 ||
       document.projects.length > 200

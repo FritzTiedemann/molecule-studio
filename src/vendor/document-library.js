@@ -1,13 +1,19 @@
 (function (root) {
   'use strict';
   const tr = (de, en) => (root.StudioLabel ? root.StudioLabel(de, en) : de);
+  // The project's lists of drawings, by kind (polymers since 5.8.0).
+  const KEYS = { molecule: 'molecules', schema: 'reactions', polymer: 'polymers' };
+  const all = p => [...(p.molecules || []), ...(p.reactions || []), ...(p.polymers || [])];
   const rows = (p, kind) => {
-    if (!['molecule', 'schema'].includes(kind))
+    if (!['molecule', 'schema', 'polymer'].includes(kind))
       throw Error(tr('Unbekannte Zeichnungsart.', 'Unknown kind of drawing.'));
-    return p[kind === 'molecule' ? 'molecules' : 'reactions'];
+    const key = KEYS[kind];
+    p[key] ??= [];
+    return p[key];
   };
   function normalize(p) {
     p.folders ??= [];
+    p.polymers ??= [];
     if (!Array.isArray(p.folders) || p.folders.length > 2000)
       throw Error(tr('Die Ordnerliste ist nicht lesbar.', 'The folder list cannot be read.'));
     const ids = new Set();
@@ -16,8 +22,7 @@
         throw Error(tr('Ein Ordner enthält keine eindeutigen Angaben.', 'A folder has no clear details.'));
       ids.add(f.id);
     }
-    for (const item of [...p.molecules, ...p.reactions])
-      if (item.folderId && !ids.has(item.folderId)) delete item.folderId;
+    for (const item of all(p)) if (item.folderId && !ids.has(item.folderId)) delete item.folderId;
     return p;
   }
   function name(value) {
@@ -60,7 +65,7 @@
   }
   function dissolve(p, id) {
     checkFolder(p, id);
-    for (const x of [...p.molecules, ...p.reactions]) if (x.folderId === id) delete x.folderId;
+    for (const x of all(p)) if (x.folderId === id) delete x.folderId;
     p.folders = p.folders.filter(f => f.id !== id);
   }
   function uniqueFolderName(p, value) {
@@ -87,6 +92,8 @@
     return uniqueFolderName(p, base.slice(0, 140) + ' · Mechanismus');
   }
   const api = {
+    KEYS,
+    all,
     rows,
     normalize,
     name,

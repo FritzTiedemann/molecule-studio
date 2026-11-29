@@ -47,12 +47,34 @@ const EXTERNAL_TOOLS: [string, string, string, string][] = [
   ['NMR-Vorhersage', 'NMR prediction', 'Daten aus nmrshiftdb2', 'Data from nmrshiftdb2'],
   ['Orbitale und Potential', 'Orbitals and potential', 'Psi4', 'Psi4'],
   ['3D-Ansicht', '3D view', '3Dmol.js', '3Dmol.js'],
+  [
+    'Polymere: Kennzahlen und Analysen',
+    'Polymers: key figures and analyses',
+    'Atommassen IUPAC 2021; pKa-Werte nach EMBOSS; ε₂₈₀ nach Pace et al. 1995; Hydropathie nach Kyte und ' +
+      'Doolittle 1982; DNA/RNA-Geometrie nach Olson et al. 2001',
+    'Atomic masses IUPAC 2021; pKa values after EMBOSS; ε₂₈₀ after Pace et al. 1995; hydropathy after Kyte and ' +
+      'Doolittle 1982; DNA/RNA geometry after Olson et al. 2001',
+  ],
+  [
+    'Proteinstruktur-Modell (optional)',
+    'Protein structure model (optional)',
+    'ESMFold v1 (Meta, MIT) mit PyTorch und Hugging Face Transformers – getrennt herunterladbar',
+    'ESMFold v1 (Meta, MIT) with PyTorch and Hugging Face Transformers – downloaded separately',
+  ],
   ['KI-Zusatz (optional)', 'AI add-on (optional)', 'FlowER, Qwen3 mit llama.cpp', 'FlowER, Qwen3 with llama.cpp'],
   [
     'Online, nur auf Wunsch',
     'Online, only on request',
     'PubChem, ChEMBL; Suchlinks zu Reaxys, SciFinder, Google Scholar und Google Patents',
     'PubChem, ChEMBL; search links to Reaxys, SciFinder, Google Scholar and Google Patents',
+  ],
+  [
+    'Polymere online, nur auf Wunsch',
+    'Polymers online, only on request',
+    'UniProt (CC BY 4.0), RCSB PDB mit Sequenz- und Struktursuche (CC0), AlphaFold DB (CC BY 4.0), ENA, ' +
+      'RNAcentral (CC0); ESMFold-Vorhersage beim ESM Atlas (Meta)',
+    'UniProt (CC BY 4.0), RCSB PDB with sequence and structure search (CC0), AlphaFold DB (CC BY 4.0), ENA, ' +
+      'RNAcentral (CC0); ESMFold prediction at the ESM Atlas (Meta)',
   ],
   ['Programmrahmen', 'Program framework', 'Electron (Chromium), React', 'Electron (Chromium), React'],
 ];
