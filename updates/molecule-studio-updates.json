@@ -3,6 +3,177 @@
   "product": "Molecule Studio",
   "versions": [
     {
+      "version": "5.8.2",
+      "date": "2026-11-30",
+      "notes": "- **Word und PDF:** Nach Word kopierte Strukturen erscheinen beim Speichern als PDF wieder in richtiger Größe (bisher\n  etwa ein Viertel so groß). Die Abbildung zeichnet jetzt in Pixeln statt mit einer Millimeter-Seitenumrechnung, die\n  der PDF-Export von Word übergeht; das soll auch die gelegentlichen Fehler beim Drucken als PDF beheben. Bilder, die\n  schon in einem Dokument stecken, bitte neu kopieren.",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "MoleculeStudio-Setup-5.8.2-x64.exe",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.8.2/MoleculeStudio-Setup-5.8.2-x64.exe",
+          "size": 670466307,
+          "sha256": "13df0b1743bd29d027d8d10d0c562749a8837d234eeb38b4176bb00a4eb372d1"
+        }
+      ],
+      "components": [
+        {
+          "id": "electron",
+          "set": "program",
+          "hash": "1b47ca03eaf786c69426482ed18aad955a94a13ba1d7172868b58ea23224784c",
+          "archive": {
+            "name": "program-electron-1b47ca03eaf7.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.7.0/program-electron-1b47ca03eaf7.zip",
+            "size": 49394813,
+            "sha256": "f229b6bf7757f39cbb192e26620ded69be3ec2ac733f401c5011f30b02516f00"
+          }
+        },
+        {
+          "id": "launcher",
+          "set": "program",
+          "hash": "7449da4c8b639611e5d58f7c1226f60d30d95646008713fc93f383587747ca56",
+          "chunked": true
+        },
+        {
+          "id": "app",
+          "set": "program",
+          "hash": "a1d99700ed4f3457eaae8e33ec8fed5b0b8d8a2c053775cec7a76ca567e0a5a3",
+          "archive": {
+            "name": "program-app-a1d99700ed4f.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.8.2/program-app-a1d99700ed4f.zip",
+            "size": 21297143,
+            "sha256": "b67a5459544a025786d942faef9d6ce2a6a860d14272bc7f06a9797dad6b9490"
+          }
+        },
+        {
+          "id": "chemistry",
+          "set": "program",
+          "hash": "9d58d73ba6fb295b7bf08a6046230889efef838b266b1f5a8bbc5ea2ff665e45",
+          "archive": {
+            "name": "program-chemistry-9d58d73ba6fb.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.8.0/program-chemistry-9d58d73ba6fb.zip",
+            "size": 24708830,
+            "sha256": "624e9d408e9acca2bcf2adc454e0f2e14eec93e5306369a45d51ca548e5fbda8"
+          }
+        },
+        {
+          "id": "java",
+          "set": "program",
+          "hash": "4294778e145df0c4081ef0aa2aa5cc7157ca30306bfc83c5cc15efb6d144488b",
+          "archive": {
+            "name": "program-java-4294778e145d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/program-java-4294778e145d.zip",
+            "size": 49209596,
+            "sha256": "02cac73245684a91875153944093b36c69cb25d05759f1b40fc349e2a2a12440"
+          }
+        },
+        {
+          "id": "python",
+          "set": "program",
+          "hash": "7b3dc2d9b5ff19958a957275179735321955418b19b9fe491bc61659d8a3008c",
+          "archive": {
+            "name": "program-python-7b3dc2d9b5ff.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/program-python-7b3dc2d9b5ff.zip",
+            "size": 87119909,
+            "sha256": "a9e23da01027b13e97df3fe68597d8cf3edff9de2d16ef21c308bc4548be29ff"
+          }
+        },
+        {
+          "id": "quantum",
+          "set": "program",
+          "hash": "2c93e4287d2dc58d9c1a7958f4a8d0d35cb6a8e0755838955f37eabb61c6e2c9",
+          "archive": {
+            "name": "program-quantum-2c93e4287d2d.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/program-quantum-2c93e4287d2d.zip",
+            "size": 355626560,
+            "sha256": "f4bbab27b55e51a9034cd1002f127f576755e69ce6c578e43249846377e1e79b"
+          }
+        },
+        {
+          "id": "ml-meta",
+          "set": "ml",
+          "hash": "0c09a3f2896e76d6cdff3bfea127807fbfb09fbfb28dd0f68fc2d6e84fa23074",
+          "archive": {
+            "name": "ml-ml-meta-0c09a3f2896e.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-meta-0c09a3f2896e.zip",
+            "size": 14018,
+            "sha256": "1f886ec865e75e04365de8d716589cde1415d9a2e54e35c22869ba8c6532d820"
+          }
+        },
+        {
+          "id": "ml-flower",
+          "set": "ml",
+          "hash": "80008e83510f65a09bb2945bf4460e2d83cbae2e437f86259e71bb2ff96e14e6",
+          "archive": {
+            "name": "ml-ml-flower-80008e83510f.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-flower-80008e83510f.zip",
+            "size": 59389220,
+            "sha256": "2a593d214e5730d126eddef70438a1fc96da23a499a10c057a3118735d87d397"
+          }
+        },
+        {
+          "id": "ml-torch",
+          "set": "ml",
+          "hash": "0bec01ccc99ad29be383835c0b20fb867a7081796dde3c9d19709351307517a2",
+          "archive": {
+            "name": "ml-ml-torch-0bec01ccc99a.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-torch-0bec01ccc99a.zip",
+            "size": 97554857,
+            "sha256": "85ad741d9ebb284a9018ad683ca552c2ca28acdbd5eca23ecd5860d5d995653d"
+          }
+        },
+        {
+          "id": "ml-deps",
+          "set": "ml",
+          "hash": "6c0990b9e4e5022dd74f47c214025d01a8cd276f5b2e5833ccd715a1dc124e9d",
+          "archive": {
+            "name": "ml-ml-deps-6c0990b9e4e5.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-deps-6c0990b9e4e5.zip",
+            "size": 14385231,
+            "sha256": "3ee55f9520409236fe273e7b968e1e9ec57aad77f05a5e50213f76200e85ecf4"
+          }
+        },
+        {
+          "id": "ml-retro",
+          "set": "ml",
+          "hash": "17d7a84aaa381adf13db2ccc2d792a26c69a0d2c30267ae3c8c054fa0740a0d3",
+          "archive": {
+            "name": "ml-ml-retro-17d7a84aaa38.zip",
+            "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.6.8/ml-ml-retro-17d7a84aaa38.zip",
+            "size": 87036194,
+            "sha256": "cc09d3c0f01716e19d9bb8f4be6f54f7f3b89d60d319229896d823fcb928ffab"
+          }
+        }
+      ],
+      "chunkPacks": [
+        {
+          "name": "program-launcher-chunks-5.8.2.bin",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.8.2/program-launcher-chunks-5.8.2.bin",
+          "size": 1048576,
+          "sha256": "5fd84b01f57c747f6766754e4fc4606fb939a52b0a95025c8bb7d0409895a68f",
+          "chunks": [
+            {
+              "sha256": "5fd84b01f57c747f6766754e4fc4606fb939a52b0a95025c8bb7d0409895a68f",
+              "size": 1048576
+            }
+          ]
+        }
+      ],
+      "manifests": {
+        "program": {
+          "name": "program-manifest-5.8.2.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.8.2/program-manifest-5.8.2.json",
+          "size": 3763108,
+          "sha256": "7c3f8a39720a67044576f7c2a41c4088f60f3c5b7f654449db0a8fcc5b9fece9"
+        },
+        "ml": {
+          "name": "ml-manifest-5.8.2.json",
+          "url": "https://github.com/FritzTiedemann/molecule-studio/releases/download/v5.8.2/ml-manifest-5.8.2.json",
+          "size": 803961,
+          "sha256": "6e9a34ad6c8c51d384c069dd6ea9c2e9f3c536bc8daae473978383962915139f"
+        }
+      }
+    },
+    {
       "version": "5.8.1",
       "date": "2026-11-29",
       "notes": "- **Text-Werkzeug:** Neben der Palette erscheint wieder kein Periodensystem, sondern die Textoptionen: Schriftgröße für\n  das Textfeld, das gerade bearbeitet wird, für ausgewählte Textfelder oder für das nächste (mit − und +); Kursiv,\n  Hochgestellt, Tiefgestellt und „Normal“ für die markierten Zeichen; griechische Buchstaben und Sonderzeichen\n  (°, ±, ⇌, ‡, δ⁺ und weitere). Die Optionen bleiben offen, solange mit dem Text-Werkzeug geschrieben wird.",

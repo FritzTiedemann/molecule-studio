@@ -77,8 +77,11 @@ static class FigureMetafile
             using (metafile)
             using (var g = Graphics.FromImage(metafile))
             {
-                // Drawing units are millimetres; the frame is the figure.
-                g.PageUnit = GraphicsUnit.Millimeter;
+                // Drawing units are the reference device's pixels, converted here from millimetres; the frame is the
+                // figure. Not PageUnit = Millimeter: Word's PDF export (Save as PDF) ignores the EMF+ page transform
+                // that unit writes and reads the millimetres as pixels, so figures came out a quarter of their size.
+                g.PageUnit = GraphicsUnit.Pixel;
+                float scale = toMM * g.DpiX / 25.4f;
                 g.SmoothingMode = SmoothingMode.AntiAlias;
                 g.PixelOffsetMode = PixelOffsetMode.HighQuality;
                 g.TextRenderingHint = TextRenderingHint.AntiAlias;
@@ -86,8 +89,8 @@ static class FigureMetafile
                 if (!string.IsNullOrEmpty(payload)) g.AddMetafileComment(Encoding.ASCII.GetBytes("MSTUDIO1" + payload));
                 foreach (Dictionary<string, object> item in (IEnumerable)figure["items"])
                 {
-                    if ((string)item["kind"] == "path") DrawPath(g, item, toMM);
-                    else if ((string)item["kind"] == "text") DrawText(g, item, toMM);
+                    if ((string)item["kind"] == "path") DrawPath(g, item, scale);
+                    else if ((string)item["kind"] == "text") DrawText(g, item, scale);
                 }
             }
         }
@@ -116,6 +119,7 @@ static class FigureMetafile
         File.WriteAllBytes(file, emf);
     }
 
+    // toMM in DrawPath and DrawText: figure units to drawing units (pixels of the reference device).
     static void DrawPath(Graphics g, Dictionary<string, object> item, float toMM)
     {
         bool evenOdd = item.ContainsKey("evenOdd") && item["evenOdd"] is bool && (bool)item["evenOdd"];

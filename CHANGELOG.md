@@ -1,5 +1,12 @@
 # Änderungen
 
+## 5.8.2 – 30.11.2026
+
+- **Word und PDF:** Nach Word kopierte Strukturen erscheinen beim Speichern als PDF wieder in richtiger Größe (bisher
+  etwa ein Viertel so groß). Die Abbildung zeichnet jetzt in Pixeln statt mit einer Millimeter-Seitenumrechnung, die
+  der PDF-Export von Word übergeht; das soll auch die gelegentlichen Fehler beim Drucken als PDF beheben. Bilder, die
+  schon in einem Dokument stecken, bitte neu kopieren.
+
 ## 5.8.1 – 29.11.2026
 
 - **Text-Werkzeug:** Neben der Palette erscheint wieder kein Periodensystem, sondern die Textoptionen: Schriftgröße für
